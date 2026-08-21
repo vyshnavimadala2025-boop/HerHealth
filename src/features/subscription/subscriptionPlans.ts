@@ -1,95 +1,66 @@
-import {
-  FEATURE_ADVANCED_INSIGHTS,
-  FEATURE_ADVANCED_REPORTS,
-  FEATURE_AI_CHAT,
-  FEATURE_BASIC_INSIGHTS,
-  FEATURE_BASIC_PERSONALIZATION,
-  FEATURE_CORE_TRACKING,
-  FEATURE_INTERACTION_INTELLIGENCE,
-  FEATURE_PERSONALIZED_INSIGHTS,
-  type FeatureId,
-} from '@/features/subscription/entitlements'
+import type { PlanRecord } from '@/features/subscription/plansService'
 import type { PlanId } from '@/features/subscription/types'
 
-export interface SubscriptionPlan {
-  id: PlanId
-  name: string
+/**
+ * Stage 3: this file no longer holds plan business data (price, currency,
+ * features, limits — see plansService.ts, backed by public.plans /
+ * public.plan_entitlements / public.feature_catalog, 0043/0044) or any
+ * lookup function over it (getPlan/planHasFeature/getPlanLimit are
+ * removed — there is no module-level array left to search; consumers now
+ * get a fetched PlanRecord[] from usePlans() and use plain array methods
+ * against it).
+ *
+ * What remains here, deliberately: PRESENTATION-ONLY marketing copy
+ * (tagline, ctaLabel, highlighted) that has no database column by design
+ * (see 0043_subscriptions_plan_model.sql's header comment) and is not
+ * meant to move there merely to eliminate every hardcoded value. This is
+ * the frontend half of that split; mergePlanPresentation() below is where
+ * a fetched PlanRecord and this file's copy are combined into the full
+ * shape the UI renders.
+ */
+
+export interface SubscriptionPlan extends PlanRecord {
   tagline: string
-  description: string
-  /** null = not applicable (the plan has no price at this interval). */
-  monthlyPrice: number | null
-  yearlyPrice: number | null
-  currency: string
-  features: FeatureId[]
-  /**
-   * Plan-specific numeric caps, e.g. `{ aiConversationsPerMonth: 10 }`.
-   * A key that's absent for a plan means unlimited for that plan — kept
-   * sparse rather than using `Infinity` so this stays plain, easily
-   * serializable config data.
-   */
-  limits: Record<string, number>
-  highlighted: boolean
   ctaLabel: string
-  displayOrder: number
+  highlighted: boolean
+}
+
+interface PlanPresentation {
+  tagline: string
+  ctaLabel: string
+  highlighted: boolean
 }
 
 /**
- * PLACEHOLDER PRICING — not a final business decision. $9.99/mo and
- * $89/yr are round, obviously-provisional numbers so the UI has something
- * real to render; update them here (and nowhere else — no component
- * should ever hardcode a price) once pricing is actually decided.
+ * Marketing copy per plan slug — the values themselves are unchanged from
+ * what SUBSCRIPTION_PLANS used to hardcode alongside the business fields
+ * that have since moved to the database.
  */
-export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
-  {
-    id: 'free',
-    name: 'Free',
+const PLAN_PRESENTATION: Record<PlanId, PlanPresentation> = {
+  free: {
     tagline: 'Essential wellness',
-    description: "Start with SIRILA's core wellness experience — no cost, no time limit.",
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    currency: 'USD',
-    features: [FEATURE_CORE_TRACKING, FEATURE_BASIC_INSIGHTS, FEATURE_BASIC_PERSONALIZATION, FEATURE_AI_CHAT],
-    limits: { aiConversationsPerMonth: 10 },
-    highlighted: false,
     ctaLabel: 'Continue Free',
-    displayOrder: 0,
+    highlighted: false,
   },
-  {
-    id: 'premium',
-    name: 'Premium',
+  premium: {
     tagline: 'Deeper SIRILA intelligence',
-    description: 'Unlock advanced insights, deeper personalization, and Interaction Intelligence.',
-    monthlyPrice: 9.99,
-    yearlyPrice: 89,
-    currency: 'USD',
-    features: [
-      FEATURE_CORE_TRACKING,
-      FEATURE_BASIC_INSIGHTS,
-      FEATURE_BASIC_PERSONALIZATION,
-      FEATURE_AI_CHAT,
-      FEATURE_ADVANCED_INSIGHTS,
-      FEATURE_PERSONALIZED_INSIGHTS,
-      FEATURE_INTERACTION_INTELLIGENCE,
-      FEATURE_ADVANCED_REPORTS,
-    ],
-    limits: {},
-    highlighted: true,
     ctaLabel: 'Start Premium',
-    displayOrder: 1,
+    highlighted: true,
   },
-]
-
-export function getPlan(planId: PlanId): SubscriptionPlan {
-  const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId)
-  if (!plan) throw new Error(`Unknown subscription plan: ${planId}`)
-  return plan
 }
 
-export function planHasFeature(planId: PlanId, feature: FeatureId): boolean {
-  return getPlan(planId).features.includes(feature)
-}
-
-/** undefined = unlimited for this plan. */
-export function getPlanLimit(planId: PlanId, limitKey: string): number | undefined {
-  return getPlan(planId).limits[limitKey]
+/**
+ * Combines a database-fetched PlanRecord with this file's presentation
+ * copy, keyed by the record's own slug. A slug with no presentation entry
+ * (a future plan added via SQL/admin tooling before this map is updated)
+ * falls back to plain, functional-but-unstyled copy rather than throwing —
+ * the pricing page should never hard-crash over missing marketing text.
+ */
+export function mergePlanPresentation(plan: PlanRecord): SubscriptionPlan {
+  const presentation = PLAN_PRESENTATION[plan.slug] ?? {
+    tagline: plan.name,
+    ctaLabel: `Choose ${plan.name}`,
+    highlighted: false,
+  }
+  return { ...plan, ...presentation }
 }

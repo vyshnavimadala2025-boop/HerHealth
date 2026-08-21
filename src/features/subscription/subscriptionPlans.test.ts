@@ -1,79 +1,65 @@
 import { describe, expect, it } from 'vitest'
-import { FEATURE_IDS } from '@/features/subscription/entitlements'
-import { getPlan, getPlanLimit, planHasFeature, SUBSCRIPTION_PLANS } from '@/features/subscription/subscriptionPlans'
+import { mergePlanPresentation } from '@/features/subscription/subscriptionPlans'
+import type { PlanRecord } from '@/features/subscription/plansService'
 
-describe('SUBSCRIPTION_PLANS — config shape', () => {
-  it('defines free and premium, and nothing else', () => {
-    expect(SUBSCRIPTION_PLANS.map((p) => p.id).sort()).toEqual(['free', 'premium'])
+function fakePlanRecord(overrides: Partial<PlanRecord> = {}): PlanRecord {
+  return {
+    uuid: 'some-uuid',
+    slug: 'free',
+    name: 'Free',
+    description: 'A plan',
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    currency: 'USD',
+    displayOrder: 0,
+    isActive: true,
+    features: [],
+    limits: {},
+    ...overrides,
+  }
+}
+
+describe('mergePlanPresentation', () => {
+  it('attaches known presentation copy for the free slug', () => {
+    const merged = mergePlanPresentation(fakePlanRecord({ slug: 'free' }))
+    expect(merged.tagline).toBe('Essential wellness')
+    expect(merged.ctaLabel).toBe('Continue Free')
+    expect(merged.highlighted).toBe(false)
   })
 
-  it('every plan references only known feature identifiers', () => {
-    for (const plan of SUBSCRIPTION_PLANS) {
-      for (const feature of plan.features) {
-        expect(FEATURE_IDS).toContain(feature)
-      }
-    }
+  it('attaches known presentation copy for the premium slug', () => {
+    const merged = mergePlanPresentation(fakePlanRecord({ slug: 'premium' }))
+    expect(merged.tagline).toBe('Deeper SIRILA intelligence')
+    expect(merged.ctaLabel).toBe('Start Premium')
+    expect(merged.highlighted).toBe(true)
   })
 
-  it('free is priced at 0 and premium has a positive price', () => {
-    const free = getPlan('free')
-    const premium = getPlan('premium')
-    expect(free.monthlyPrice).toBe(0)
-    expect(free.yearlyPrice).toBe(0)
-    expect(premium.monthlyPrice).toBeGreaterThan(0)
-    expect(premium.yearlyPrice).toBeGreaterThan(0)
+  it('preserves every database-backed field unchanged', () => {
+    const record = fakePlanRecord({
+      uuid: 'abc-123',
+      slug: 'premium',
+      name: 'Premium',
+      description: 'Unlock more',
+      monthlyPrice: 9.99,
+      yearlyPrice: 89,
+      currency: 'USD',
+      displayOrder: 1,
+      isActive: true,
+      features: [{ key: 'ai_chat', label: 'SIRILA AI chat' }],
+      limits: { ai_chat: 10 },
+    })
+    const merged = mergePlanPresentation(record)
+    expect(merged).toMatchObject(record)
   })
 
-  it('premium is a strict superset of free features (upgrading never removes access)', () => {
-    const free = getPlan('free')
-    const premium = getPlan('premium')
-    for (const feature of free.features) {
-      expect(premium.features).toContain(feature)
-    }
-  })
-
-  it('exactly one plan is highlighted', () => {
-    expect(SUBSCRIPTION_PLANS.filter((p) => p.highlighted)).toHaveLength(1)
-  })
-
-  it('displayOrder is unique across plans', () => {
-    const orders = SUBSCRIPTION_PLANS.map((p) => p.displayOrder)
-    expect(new Set(orders).size).toBe(orders.length)
-  })
-})
-
-describe('getPlan', () => {
-  it('throws for an unknown plan id', () => {
-    // @ts-expect-error deliberately invalid input
-    expect(() => getPlan('enterprise')).toThrow()
-  })
-})
-
-describe('planHasFeature', () => {
-  it('free does not include interaction_intelligence or advanced_insights', () => {
-    expect(planHasFeature('free', 'interaction_intelligence')).toBe(false)
-    expect(planHasFeature('free', 'advanced_insights')).toBe(false)
-  })
-
-  it('premium includes interaction_intelligence and advanced_insights', () => {
-    expect(planHasFeature('premium', 'interaction_intelligence')).toBe(true)
-    expect(planHasFeature('premium', 'advanced_insights')).toBe(true)
-  })
-
-  it('both plans include core_tracking and ai_chat', () => {
-    expect(planHasFeature('free', 'core_tracking')).toBe(true)
-    expect(planHasFeature('premium', 'core_tracking')).toBe(true)
-    expect(planHasFeature('free', 'ai_chat')).toBe(true)
-    expect(planHasFeature('premium', 'ai_chat')).toBe(true)
-  })
-})
-
-describe('getPlanLimit', () => {
-  it('free has a finite aiConversationsPerMonth limit', () => {
-    expect(getPlanLimit('free', 'aiConversationsPerMonth')).toBeGreaterThan(0)
-  })
-
-  it('premium has no aiConversationsPerMonth limit (unlimited)', () => {
-    expect(getPlanLimit('premium', 'aiConversationsPerMonth')).toBeUndefined()
+  it('falls back to functional, non-throwing copy for an unrecognized slug rather than crashing', () => {
+    // Cast needed only because PlanId is intentionally a closed union today —
+    // this simulates a plan seeded via SQL/admin tooling ahead of a matching
+    // PLAN_PRESENTATION entry, which mergePlanPresentation must survive.
+    const record = fakePlanRecord({ slug: 'enterprise' as PlanRecord['slug'], name: 'Enterprise' })
+    const merged = mergePlanPresentation(record)
+    expect(merged.tagline).toBe('Enterprise')
+    expect(merged.ctaLabel).toBe('Choose Enterprise')
+    expect(merged.highlighted).toBe(false)
   })
 })

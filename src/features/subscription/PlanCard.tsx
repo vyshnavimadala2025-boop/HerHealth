@@ -1,7 +1,6 @@
 import { ArrowRight, Check, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
-import { FEATURE_LABELS } from '@/features/subscription/entitlements'
 import type { SubscriptionPlan } from '@/features/subscription/subscriptionPlans'
 import type { BillingInterval } from '@/features/subscription/types'
 
@@ -19,7 +18,7 @@ function formatPrice(amount: number, currency: string): string {
 
 function PlanCard({ plan, billingInterval, isCurrentPlan, isProcessing, onSelect }: PlanCardProps) {
   const price = billingInterval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice
-  const isFree = plan.id === 'free'
+  const isFree = plan.slug === 'free'
 
   return (
     <SirilaGlassCard
@@ -56,9 +55,9 @@ function PlanCard({ plan, billingInterval, isCurrentPlan, isProcessing, onSelect
 
       <ul className="flex flex-1 flex-col gap-2.5">
         {plan.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2.5 text-sm text-hero-panel-foreground/85">
+          <li key={feature.key} className="flex items-start gap-2.5 text-sm text-hero-panel-foreground/85">
             <Check className="mt-0.5 size-4 shrink-0 text-support" aria-hidden="true" />
-            {FEATURE_LABELS[feature]}
+            {feature.label}
           </li>
         ))}
       </ul>

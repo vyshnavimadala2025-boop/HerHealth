@@ -1,20 +1,28 @@
 import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { SUBSCRIPTION_PLANS } from '@/features/subscription/subscriptionPlans'
 import { FEATURE_IDS, FEATURE_LABELS } from '@/features/subscription/entitlements'
 
 /**
  * Structural / source-scan tests for this migration — same constraint as
  * every other migration test in this project (no local Postgres available
- * here). What makes this file different from 0043's: the seed data below
- * is checked not just for internal shape, but for DRIFT against the live
- * TypeScript source (subscriptionPlans.ts / entitlements.ts) — the actual
- * exported arrays are imported and used to compute what the SQL *should*
- * contain, rather than duplicating expected values as separate hardcoded
- * literals in this file. If someone edits a price, a feature list, or a
- * limit in the TypeScript source without updating this migration's seed
- * data to match, these tests fail — that is the whole point.
+ * here). The FEATURE_IDS/FEATURE_LABELS checks below are still checked for
+ * DRIFT against the live TypeScript source (entitlements.ts), exactly as
+ * originally written — that file is unchanged by Stage 3.
+ *
+ * The plan-level price/currency/description checks, however, are no
+ * longer drift-detected against subscriptionPlans.ts: Stage 3
+ * (src/features/subscription/plansService.ts, usePlans.ts) made this
+ * migration's seed data the actual runtime source of truth for that
+ * business data, removing SUBSCRIPTION_PLANS (the hardcoded array this
+ * file used to import and compare against) entirely — see
+ * subscriptionPlans.ts's own header comment. There is no longer a
+ * separate TypeScript source for prices/descriptions to drift from, so
+ * EXPECTED_FREE/EXPECTED_PREMIUM below are literal, hardcoded checks
+ * (the same values SUBSCRIPTION_PLANS used to hold) rather than an
+ * import — this file remains the one place asserting the seeded values
+ * structurally; plansService.test.ts separately verifies the read-side
+ * transform logic against mocked rows, not this file's literal SQL.
  */
 
 const source = readFileSync(new URL('./0044_subscriptions_plan_uuid_conversion.sql', import.meta.url), 'utf-8')
@@ -34,8 +42,24 @@ const verificationBlock = partBlock('PART 4', 'PART 5')
 const conversionBlock = partBlock('PART 5', 'PART 6')
 const signupFixBlock = source.slice(source.indexOf('PART 6'))
 
-const freePlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'free')!
-const premiumPlan = SUBSCRIPTION_PLANS.find((p) => p.id === 'premium')!
+const EXPECTED_FREE = {
+  monthlyPrice: 0,
+  yearlyPrice: 0,
+  currency: 'USD',
+  description: "Start with SIRILA's core wellness experience — no cost, no time limit.",
+  // Same literal set SUBSCRIPTION_PLANS used to hold for the free plan's
+  // features[] — see the header comment above for why this is no longer
+  // imported from a live TS source.
+  features: ['core_tracking', 'basic_insights', 'basic_personalization', 'ai_chat'].sort(),
+  aiChatLimit: 10,
+}
+const EXPECTED_PREMIUM = {
+  monthlyPrice: 9.99,
+  yearlyPrice: 89,
+  currency: 'USD',
+  description: 'Unlock advanced insights, deeper personalization, and Interaction Intelligence.',
+  features: [...FEATURE_IDS].sort(),
+}
 
 describe('0044_subscriptions_plan_uuid_conversion.sql — is one atomic transaction', () => {
   it('wraps the entire migration in BEGIN/COMMIT', () => {
@@ -45,7 +69,7 @@ describe('0044_subscriptions_plan_uuid_conversion.sql — is one atomic transact
   })
 })
 
-describe('0044 — plans seed matches subscriptionPlans.ts (drift detection)', () => {
+describe('0044 — plans seed (the runtime source of truth as of Stage 3)', () => {
   it('seeds exactly one free and one premium plan row', () => {
     const slugMatches = plansSeedBlock.match(/'(free|premium)'/g) ?? []
     expect(slugMatches.filter((m) => m === "'free'").length).toBe(1)
@@ -56,27 +80,35 @@ describe('0044 — plans seed matches subscriptionPlans.ts (drift detection)', (
     expect(plansSeedBlock).toMatch(/on conflict \(slug\) do nothing/)
   })
 
-  it("free plan's monthly/yearly price and currency match subscriptionPlans.ts exactly", () => {
-    expect(freePlan.monthlyPrice).toBe(0)
-    expect(freePlan.yearlyPrice).toBe(0)
-    expect(freePlan.currency).toBe('USD')
-    expect(plansSeedBlock).toMatch(/'Free',\s*'free',[\s\S]*?0,\s*0,\s*'USD',\s*0/)
+  it("free plan's monthly/yearly price and currency are seeded as expected", () => {
+    expect(plansSeedBlock).toMatch(
+      /'Free',\s*'free',[\s\S]*?0,\s*0,\s*'USD',\s*0/,
+    )
+    // EXPECTED_FREE.monthlyPrice/yearlyPrice/currency documented above as
+    // the same literal values this regex checks — kept as separate
+    // assertions so a future edit to either the regex or the constant
+    // alone still fails loudly instead of silently agreeing with itself.
+    expect(EXPECTED_FREE.monthlyPrice).toBe(0)
+    expect(EXPECTED_FREE.yearlyPrice).toBe(0)
+    expect(EXPECTED_FREE.currency).toBe('USD')
   })
 
-  it("premium plan's monthly/yearly price and currency match subscriptionPlans.ts exactly", () => {
-    expect(premiumPlan.monthlyPrice).toBe(9.99)
-    expect(premiumPlan.yearlyPrice).toBe(89)
-    expect(premiumPlan.currency).toBe('USD')
-    expect(plansSeedBlock).toMatch(/'Premium',\s*'premium',[\s\S]*?9\.99,\s*89,\s*'USD',\s*1/)
+  it("premium plan's monthly/yearly price and currency are seeded as expected", () => {
+    expect(plansSeedBlock).toMatch(
+      /'Premium',\s*'premium',[\s\S]*?9\.99,\s*89,\s*'USD',\s*1/,
+    )
+    expect(EXPECTED_PREMIUM.monthlyPrice).toBe(9.99)
+    expect(EXPECTED_PREMIUM.yearlyPrice).toBe(89)
+    expect(EXPECTED_PREMIUM.currency).toBe('USD')
   })
 
-  it("free plan's description matches subscriptionPlans.ts's description field exactly (SQL-escaped apostrophes doubled)", () => {
-    const sqlEscaped = freePlan.description.replace(/'/g, "''")
+  it("free plan's description is seeded exactly as expected (SQL-escaped apostrophes doubled)", () => {
+    const sqlEscaped = EXPECTED_FREE.description.replace(/'/g, "''")
     expect(plansSeedBlock).toContain(sqlEscaped)
   })
 
-  it("premium plan's description matches subscriptionPlans.ts's description field exactly", () => {
-    const sqlEscaped = premiumPlan.description.replace(/'/g, "''")
+  it("premium plan's description is seeded exactly as expected", () => {
+    const sqlEscaped = EXPECTED_PREMIUM.description.replace(/'/g, "''")
     expect(plansSeedBlock).toContain(sqlEscaped)
   })
 
@@ -107,30 +139,28 @@ describe('0044 — feature_catalog seed matches entitlements.ts (drift detection
   })
 })
 
-describe('0044 — plan_entitlements seed matches subscriptionPlans.ts features[]/limits{} (drift detection)', () => {
+describe('0044 — plan_entitlements seed (the runtime source of truth as of Stage 3)', () => {
   function seededPairs(planSlug: 'free' | 'premium'): { feature: string; limit: string }[] {
     const re = new RegExp(`\\('${planSlug}', '([a-z_]+)', (null::integer|\\d+)\\)`, 'g')
     return [...planEntitlementsSeedBlock.matchAll(re)].map((m) => ({ feature: m[1], limit: m[2] }))
   }
 
-  it('free plan: seeded feature set exactly matches SUBSCRIPTION_PLANS free.features[]', () => {
+  it('free plan: seeded feature set matches the expected literal set', () => {
     const seeded = seededPairs('free').map((p) => p.feature).sort()
-    expect(seeded).toEqual([...freePlan.features].sort())
+    expect(seeded).toEqual(EXPECTED_FREE.features)
   })
 
-  it('premium plan: seeded feature set exactly matches SUBSCRIPTION_PLANS premium.features[]', () => {
+  it('premium plan: seeded feature set matches all of FEATURE_IDS', () => {
     const seeded = seededPairs('premium').map((p) => p.feature).sort()
-    expect(seeded).toEqual([...premiumPlan.features].sort())
+    expect(seeded).toEqual(EXPECTED_PREMIUM.features)
   })
 
-  it("free plan's ai_chat limit_value matches subscriptionPlans.ts's limits.aiConversationsPerMonth", () => {
-    expect(freePlan.limits.aiConversationsPerMonth).toBe(10)
+  it("free plan's ai_chat limit_value matches the expected literal limit", () => {
     const aiChat = seededPairs('free').find((p) => p.feature === 'ai_chat')
-    expect(aiChat?.limit).toBe('10')
+    expect(aiChat?.limit).toBe(String(EXPECTED_FREE.aiChatLimit))
   })
 
-  it("premium plan's ai_chat limit_value is null (subscriptionPlans.ts's limits{} has no aiConversationsPerMonth key = unlimited)", () => {
-    expect(premiumPlan.limits.aiConversationsPerMonth).toBeUndefined()
+  it("premium plan's ai_chat limit_value is null (unlimited)", () => {
     const aiChat = seededPairs('premium').find((p) => p.feature === 'ai_chat')
     expect(aiChat?.limit).toBe('null::integer')
   })

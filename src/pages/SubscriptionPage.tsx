@@ -7,7 +7,7 @@ import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import PlanCard from '@/features/subscription/PlanCard'
 import { useSubscription } from '@/features/subscription/useSubscription'
-import { SUBSCRIPTION_PLANS } from '@/features/subscription/subscriptionPlans'
+import { usePlans } from '@/features/subscription/usePlans'
 import { activatePlan, cancelSubscription } from '@/features/subscription/subscriptionService'
 import { useAuth } from '@/features/auth/useAuth'
 import type { BillingInterval, PlanId } from '@/features/subscription/types'
@@ -17,8 +17,6 @@ const BILLING_INTERVALS: { value: BillingInterval; label: string }[] = [
   { value: 'monthly', label: 'Monthly' },
   { value: 'yearly', label: 'Yearly' },
 ]
-
-const SORTED_PLANS = [...SUBSCRIPTION_PLANS].sort((a, b) => a.displayOrder - b.displayOrder)
 
 /**
  * Self-service plan management — see subscriptionService.ts's doc comments
@@ -31,6 +29,7 @@ const SORTED_PLANS = [...SUBSCRIPTION_PLANS].sort((a, b) => a.displayOrder - b.d
 function SubscriptionPage() {
   const { user } = useAuth()
   const { subscription, status, planId, hasActiveAccess, refresh } = useSubscription()
+  const { plans, status: plansStatus, refresh: refreshPlans } = usePlans()
   const [billingInterval, setBillingInterval] = useState<BillingInterval>('monthly')
   const [processingPlanId, setProcessingPlanId] = useState<PlanId | null>(null)
 
@@ -62,9 +61,9 @@ function SubscriptionPage() {
     }
   }
 
-  if (status === 'loading') return <FullScreenLoader />
+  if (status === 'loading' || plansStatus === 'loading') return <FullScreenLoader />
 
-  if (status === 'error') {
+  if (status === 'error' || plansStatus === 'error') {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-4 bg-hero-panel px-4 py-16 text-center">
         <AlertTriangle className="size-8 text-attention" aria-hidden="true" />
@@ -74,7 +73,10 @@ function SubscriptionPage() {
         <Button
           type="button"
           variant="outline"
-          onClick={() => refresh()}
+          onClick={() => {
+            refresh()
+            refreshPlans()
+          }}
           className="border-hero-panel-foreground/25 bg-transparent text-hero-panel-foreground hover:bg-hero-panel-foreground/10"
         >
           Try again
@@ -155,14 +157,14 @@ function SubscriptionPage() {
       )}
 
       <div className="relative mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-2">
-        {SORTED_PLANS.map((plan, index) => (
-          <ScrollReveal key={plan.id} delay={index * 100}>
+        {plans.map((plan, index) => (
+          <ScrollReveal key={plan.slug} delay={index * 100}>
             <PlanCard
               plan={plan}
               billingInterval={billingInterval}
-              isCurrentPlan={plan.id === planId && (plan.id === 'free' || hasActiveAccess)}
-              isProcessing={processingPlanId === plan.id}
-              onSelect={() => handleSelectPlan(plan.id)}
+              isCurrentPlan={plan.slug === planId && (plan.slug === 'free' || hasActiveAccess)}
+              isProcessing={processingPlanId === plan.slug}
+              onSelect={() => handleSelectPlan(plan.slug)}
             />
           </ScrollReveal>
         ))}
