@@ -42,6 +42,7 @@ import ReleaseNotesPage from '@/pages/ReleaseNotesPage'
 import GoalsPage from '@/pages/GoalsPage'
 import ReportsPage from '@/pages/ReportsPage'
 import SubscriptionPage from '@/pages/SubscriptionPage'
+import InteractionIntelligencePage from '@/pages/InteractionIntelligencePage'
 import FeedbackPage from '@/pages/FeedbackPage'
 import DesignSystemPage from '@/pages/DesignSystemPage'
 import PrivacyPage from '@/pages/PrivacyPage'
@@ -56,6 +57,7 @@ import OnboardingGuard from '@/features/onboarding/OnboardingGuard'
 import RequireOnboarding from '@/features/onboarding/RequireOnboarding'
 import AdminAuthProvider from '@/features/admin/adminAuth/AdminAuthProvider'
 import RequireAdmin from '@/features/admin/adminAuth/RequireAdmin'
+import RequireEntitlement from '@/features/subscription/RequireEntitlement'
 import AdminShell from '@/components/layout/AdminShell'
 import AdminOverviewPage from '@/pages/admin/AdminOverviewPage'
 import AdminUsersPage from '@/pages/admin/AdminUsersPage'
@@ -150,6 +152,17 @@ function App() {
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/reports" element={<ReportsPage />} />
               <Route path="/subscription" element={<SubscriptionPage />} />
+              {/*
+                First real entitlement gate (Stage 4). Interaction
+                Intelligence is Premium-only (see subscriptionPlans.ts's
+                Premium description and 0044's plan_entitlements seed) —
+                RequireEntitlement checks it client-side via
+                useEntitlements() and redirects a non-entitled user to
+                /subscription rather than rendering the page.
+              */}
+              <Route element={<RequireEntitlement feature="interaction_intelligence" />}>
+                <Route path="/interaction-intelligence" element={<InteractionIntelligencePage />} />
+              </Route>
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/insights/ai" element={<InsightsAiPage />} />
               <Route path="/insights/weekly" element={<InsightsWeeklyPage />} />
