@@ -1,6 +1,7 @@
 import {
   Activity,
   BarChart3,
+  CreditCard,
   LayoutDashboard,
   MessageSquareHeart,
   ServerCog,
@@ -28,6 +29,7 @@ export interface AdminNavItem {
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { key: 'dashboard', name: 'Dashboard', icon: LayoutDashboard, href: '/admin', end: true },
   { key: 'users', name: 'Users', icon: Users, href: '/admin/users' },
+  { key: 'plans', name: 'Plans', icon: CreditCard, href: '/admin/plans' },
   { key: 'activity', name: 'Activity', icon: Activity, href: '/admin/activity' },
   { key: 'feedback', name: 'Feedback', icon: MessageSquareHeart, href: '/admin/feedback' },
   { key: 'feature-usage', name: 'Feature Usage', icon: BarChart3, href: '/admin/feature-usage' },

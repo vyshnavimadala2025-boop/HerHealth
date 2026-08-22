@@ -61,6 +61,7 @@ import RequireEntitlement from '@/features/subscription/RequireEntitlement'
 import AdminShell from '@/components/layout/AdminShell'
 import AdminOverviewPage from '@/pages/admin/AdminOverviewPage'
 import AdminUsersPage from '@/pages/admin/AdminUsersPage'
+import AdminPlansPage from '@/pages/admin/AdminPlansPage'
 import AdminUserDetailPage from '@/pages/admin/AdminUserDetailPage'
 import AdminFeatureUsagePage from '@/pages/admin/AdminFeatureUsagePage'
 import AdminActivityPage from '@/pages/admin/AdminActivityPage'
@@ -212,6 +213,7 @@ function App() {
               <Route element={<AdminShell />}>
                 <Route path="/admin" element={<AdminOverviewPage />} />
                 <Route path="/admin/users" element={<AdminUsersPage />} />
+                <Route path="/admin/plans" element={<AdminPlansPage />} />
                 <Route path="/admin/users/:userId" element={<AdminUserDetailPage />} />
                 <Route path="/admin/feature-usage" element={<AdminFeatureUsagePage />} />
                 <Route path="/admin/activity" element={<AdminActivityPage />} />
