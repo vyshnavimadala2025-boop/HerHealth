@@ -27,4 +27,6 @@ export interface Subscription {
   billingInterval: BillingInterval | null
   currentPeriodEnd: string | null
   cancelAtPeriodEnd: boolean
+  /** Only meaningful while status is 'trial' — see useSubscription.ts's resolveHasActiveAccess(). */
+  trialEnd: string | null
 }

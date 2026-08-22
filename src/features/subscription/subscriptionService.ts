@@ -21,11 +21,12 @@ interface SubscriptionRow {
   billing_interval: string | null
   current_period_end: string | null
   cancel_at_period_end: boolean
+  trial_end: string | null
   plans: { slug: string }[]
 }
 
 const SUBSCRIPTION_COLUMNS =
-  'user_id, status, billing_interval, current_period_end, cancel_at_period_end, plans(slug)'
+  'user_id, status, billing_interval, current_period_end, cancel_at_period_end, trial_end, plans(slug)'
 
 function mapRow(row: SubscriptionRow): Subscription {
   return {
@@ -43,6 +44,7 @@ function mapRow(row: SubscriptionRow): Subscription {
     billingInterval: row.billing_interval as BillingInterval | null,
     currentPeriodEnd: row.current_period_end,
     cancelAtPeriodEnd: row.cancel_at_period_end,
+    trialEnd: row.trial_end,
   }
 }
 
@@ -64,58 +66,35 @@ export async function getSubscription(userId: string): Promise<Subscription | nu
   return data ? mapRow(data) : null
 }
 
-/** now + 1 calendar month/year, matching whichever interval was chosen. */
-function computePeriodEnd(interval: BillingInterval): string {
-  const end = new Date()
-  if (interval === 'monthly') end.setMonth(end.getMonth() + 1)
-  else end.setFullYear(end.getFullYear() + 1)
-  return end.toISOString()
+/**
+ * Stage 6A: subscriptions has no client-facing INSERT/UPDATE/DELETE policy
+ * any more (0046_subscription_security_boundary.sql) — a direct
+ * `.from('subscriptions').update(...)` call from this file would now be
+ * rejected by RLS. Every mutation goes through a SECURITY DEFINER RPC
+ * instead; this function re-reads the row afterward rather than trusting
+ * the RPC's own return shape, so it can keep reusing mapRow()/
+ * SUBSCRIPTION_COLUMNS unchanged.
+ */
+async function getSubscriptionOrThrow(userId: string): Promise<Subscription> {
+  const subscription = await getSubscription(userId)
+  if (!subscription) throw new Error('We could not load your updated subscription. Please try again.')
+  return subscription
 }
 
 /**
- * Resolves the app-level plan slug to its database uuid. Writing a
- * subscription's plan_id now requires the real plans.id (uuid), and
- * Supabase-js's query builder has no way to embed that lookup as a
- * subquery inside an .update() payload — so this is a genuinely necessary
- * extra round trip, not an accidental one. plans is a 2-row, publicly
- * SELECT-able table (authenticated-only, see 0043's RLS policy), so this
- * is a cheap, indexed-by-unique-slug lookup, not a scan.
+ * Self-service plan change. Free is the only self-service target — moving
+ * to Premium requires a verified payment, which does not exist in this
+ * codebase yet (Razorpay integration is a later stage), so that path is
+ * rejected here rather than silently doing nothing or writing state that
+ * was never paid for.
  */
-async function resolvePlanUuid(planId: PlanId): Promise<string> {
-  const { data, error } = await supabase.from('plans').select('id').eq('slug', planId).single()
-  if (error || !data) throw new Error('We could not update your plan. Please try again.')
-  return data.id
-}
-
-/**
- * Self-service plan activation — see the migration's scope note: there is
- * no real payment processor in this codebase yet, so this directly writes
- * the requested plan/status rather than initiating a checkout. It is the
- * exact function a future "on successful Stripe checkout" handler would
- * replace or wrap.
- */
-export async function activatePlan(
-  userId: string,
-  planId: PlanId,
-  billingInterval: BillingInterval | null,
-): Promise<Subscription> {
-  const resolvedInterval = billingInterval ?? 'monthly'
-  const planUuid = await resolvePlanUuid(planId)
-  const { data, error } = await supabase
-    .from('subscriptions')
-    .update({
-      plan_id: planUuid,
-      status: planId === 'free' ? 'free' : 'active',
-      billing_interval: planId === 'free' ? null : billingInterval,
-      current_period_end: planId === 'free' ? null : computePeriodEnd(resolvedInterval),
-      cancel_at_period_end: false,
-    })
-    .eq('user_id', userId)
-    .select(SUBSCRIPTION_COLUMNS)
-    .single()
-
+export async function activatePlan(userId: string, planId: PlanId): Promise<Subscription> {
+  if (planId !== 'free') {
+    throw new Error('Upgrading to Premium requires checkout, which is not available yet.')
+  }
+  const { error } = await supabase.rpc('downgrade_own_subscription_to_free')
   if (error) throw new Error('We could not update your plan. Please try again.')
-  return mapRow(data)
+  return getSubscriptionOrThrow(userId)
 }
 
 /**
@@ -124,13 +103,7 @@ export async function activatePlan(
  * then, matching how real billing providers handle cancellation.
  */
 export async function cancelSubscription(userId: string): Promise<Subscription> {
-  const { data, error } = await supabase
-    .from('subscriptions')
-    .update({ cancel_at_period_end: true, status: 'cancelled' })
-    .eq('user_id', userId)
-    .select(SUBSCRIPTION_COLUMNS)
-    .single()
-
+  const { error } = await supabase.rpc('cancel_own_subscription')
   if (error) throw new Error('We could not cancel your subscription. Please try again.')
-  return mapRow(data)
+  return getSubscriptionOrThrow(userId)
 }

@@ -19,10 +19,12 @@ const BILLING_INTERVALS: { value: BillingInterval; label: string }[] = [
 ]
 
 /**
- * Self-service plan management — see subscriptionService.ts's doc comments
- * for the honest scope note: no real payment processor is wired up yet,
- * so "Start Premium" writes the subscription row directly rather than
- * starting a checkout. Everything else here (the entitlement gating, the
+ * Self-service plan management. As of Stage 6A
+ * (0046_subscription_security_boundary.sql), only the Free plan is a
+ * self-service target — selecting Premium surfaces
+ * subscriptionService.ts's "requires checkout" error, since there is no
+ * real payment processor wired up yet and subscriptions can no longer be
+ * self-granted directly. Everything else here (the entitlement gating, the
  * plan config, the subscription state model) is the real, durable
  * architecture a future checkout integration would plug into.
  */
@@ -37,7 +39,7 @@ function SubscriptionPage() {
     if (!user) return
     setProcessingPlanId(targetPlanId)
     try {
-      await activatePlan(user.id, targetPlanId, targetPlanId === 'free' ? null : billingInterval)
+      await activatePlan(user.id, targetPlanId)
       await refresh()
       toast.success(targetPlanId === 'free' ? "You're on the Free plan." : 'Welcome to SIRILA Premium.')
     } catch (error) {
