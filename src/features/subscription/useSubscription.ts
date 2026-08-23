@@ -133,14 +133,21 @@ export function useSubscription() {
   const { plans } = usePlans()
 
   const load = useCallback(async () => {
-    if (!user) return
+    if (!user) return undefined
     setStatus('loading')
     try {
       const result = await getSubscription(user.id)
       setSubscription(result)
       setStatus('ready')
+      // Stage 6E-5 — returning the freshly-fetched row (not just triggering
+      // the state update) lets a caller read post-refresh state immediately
+      // within the same async flow, without waiting for a re-render. Existing
+      // callers that only trigger a refresh and don't use the return value
+      // (e.g. the error-state "Try again" button) are unaffected.
+      return result
     } catch {
       setStatus('error')
+      return undefined
     }
   }, [user])
 

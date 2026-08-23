@@ -7,11 +7,12 @@ import FullScreenLoader from '@/components/shared/FullScreenLoader'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import PlanCard from '@/features/subscription/PlanCard'
-import { useSubscription } from '@/features/subscription/useSubscription'
+import { resolveHasActiveAccess, useSubscription } from '@/features/subscription/useSubscription'
 import { usePlans } from '@/features/subscription/usePlans'
 import { activatePlan, cancelSubscription } from '@/features/subscription/subscriptionService'
 import { prepareRazorpayCheckout, verifyRazorpayPayment } from '@/features/subscription/razorpayCheckoutService'
 import { loadRazorpayCheckout, type RazorpayCheckoutSuccessResponse } from '@/features/subscription/loadRazorpayCheckout'
+import { classifyCheckoutFailure, RazorpayCheckoutError } from '@/features/subscription/checkoutFailureMessaging'
 import { useAuth } from '@/features/auth/useAuth'
 import type { BillingInterval, PlanId } from '@/features/subscription/types'
 import { cn } from '@/lib/utils'
@@ -52,7 +53,7 @@ function SubscriptionPage() {
     await loadRazorpayCheckout()
 
     if (!window.Razorpay) {
-      throw new Error('Checkout is unavailable right now. Please try again.')
+      throw new RazorpayCheckoutError('checkout_initialization_failed')
     }
 
     // Distinguishes "user cancelled" from "server verified the payment" —
@@ -87,7 +88,7 @@ function SubscriptionPage() {
       })
 
       checkout.on('payment.failed', (response) => {
-        reject(new Error(response.error?.description || 'Payment failed. Please try again.'))
+        reject(new RazorpayCheckoutError('payment_failed', response.error?.description))
       })
 
       checkout.open()
@@ -114,7 +115,28 @@ function SubscriptionPage() {
       await refresh()
       toast.success('Welcome to SIRILA Premium.')
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Something went wrong.')
+      // Stage 6E-5 — only the premium/checkout path is reclassified through
+      // classifyCheckoutFailure(); the free-plan downgrade path (above)
+      // keeps its existing plain-Error handling unchanged, since it never
+      // goes through Razorpay at all and this stage is scoped to payment
+      // failure messaging only.
+      if (targetPlanId === 'premium') {
+        // Re-reads state fresh (never trusts a stale closure value) so a
+        // race — e.g. the webhook already activated this row while the
+        // synchronous verify call above was erroring out — is reflected
+        // accurately rather than shown as a false failure (Step 4: a
+        // client-side observation may explain what just happened, but only
+        // useSubscription()'s own re-read may ever justify an "already
+        // active" claim).
+        const latest = await refresh()
+        const isAlreadyActive = !!latest && latest.planId === 'premium' && resolveHasActiveAccess(latest, 'premium')
+        const failure = classifyCheckoutFailure({ error, isAlreadyActive })
+        if (failure.message) {
+          toast.error(failure.retryAdvice ? `${failure.message} ${failure.retryAdvice}` : failure.message)
+        }
+      } else {
+        toast.error(error instanceof Error ? error.message : 'Something went wrong.')
+      }
     } finally {
       setProcessingPlanId(null)
       setIsVerifyingPayment(false)

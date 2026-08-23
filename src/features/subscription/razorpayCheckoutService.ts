@@ -1,5 +1,46 @@
+import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabaseClient'
+import { RazorpayCheckoutError, type CheckoutFailureCategory } from '@/features/subscription/checkoutFailureMessaging'
 import type { BillingInterval, PlanId } from '@/features/subscription/types'
+
+/**
+ * Stage 6E-5 (P0) — the only place an Edge Function's raw error/HTTP status
+ * is inspected. Reads ONLY the HTTP status code (never the response body's
+ * `error` string, which stays deliberately unread and unsurfaced — see
+ * checkoutFailureMessaging.ts's header comment) and maps it to the fixed
+ * category set both Edge Functions' own status codes already correspond
+ * to (see razorpay-checkout/index.ts's and razorpay-verify-payment/
+ * index.ts's response branches). A network-level failure (the request
+ * never reached an Edge Function at all) is distinguished from an HTTP
+ * error response the Edge Function itself returned.
+ */
+function categorizeEdgeFunctionError(error: unknown, statusMap: Partial<Record<number, CheckoutFailureCategory>>): CheckoutFailureCategory {
+  if (error instanceof FunctionsFetchError || error instanceof FunctionsRelayError) return 'network_error'
+  if (error instanceof FunctionsHttpError) {
+    const status = error.context?.status
+    if (typeof status === 'number' && statusMap[status]) return statusMap[status]
+  }
+  return 'unknown_error'
+}
+
+const CHECKOUT_STATUS_MAP: Partial<Record<number, CheckoutFailureCategory>> = {
+  400: 'checkout_initialization_failed',
+  401: 'checkout_initialization_failed',
+  404: 'checkout_initialization_failed',
+  429: 'provider_unavailable',
+  500: 'server_error',
+  502: 'provider_unavailable',
+  503: 'provider_unavailable',
+}
+
+const VERIFY_STATUS_MAP: Partial<Record<number, CheckoutFailureCategory>> = {
+  400: 'verification_failed',
+  401: 'verification_failed',
+  409: 'verification_pending',
+  500: 'server_error',
+  502: 'provider_unavailable',
+  503: 'provider_unavailable',
+}
 
 /**
  * Stage 6B — thin frontend caller for the razorpay-checkout Edge Function
@@ -34,7 +75,7 @@ export async function prepareRazorpayCheckout(
   })
 
   if (error || !data) {
-    throw new Error('We could not start checkout. Please try again.')
+    throw new RazorpayCheckoutError(categorizeEdgeFunctionError(error, CHECKOUT_STATUS_MAP))
   }
 
   return data
@@ -62,7 +103,7 @@ export async function verifyRazorpayPayment(
   })
 
   if (error || !data) {
-    throw new Error('We could not verify your payment. Please contact support if the amount was charged.')
+    throw new RazorpayCheckoutError(categorizeEdgeFunctionError(error, VERIFY_STATUS_MAP))
   }
 
   return data
