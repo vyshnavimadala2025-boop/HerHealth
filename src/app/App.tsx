@@ -42,6 +42,7 @@ import ReleaseNotesPage from '@/pages/ReleaseNotesPage'
 import GoalsPage from '@/pages/GoalsPage'
 import ReportsPage from '@/pages/ReportsPage'
 import SubscriptionPage from '@/pages/SubscriptionPage'
+import BillingHistoryPage from '@/pages/BillingHistoryPage'
 import InteractionIntelligencePage from '@/pages/InteractionIntelligencePage'
 import FeedbackPage from '@/pages/FeedbackPage'
 import DesignSystemPage from '@/pages/DesignSystemPage'
@@ -154,6 +155,7 @@ function App() {
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/reports" element={<ReportsPage />} />
               <Route path="/subscription" element={<SubscriptionPage />} />
+              <Route path="/subscription/history" element={<BillingHistoryPage />} />
               {/*
                 First real entitlement gate (Stage 4). Interaction
                 Intelligence is Premium-only (see subscriptionPlans.ts's

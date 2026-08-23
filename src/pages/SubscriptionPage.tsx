@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AlertTriangle, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -295,11 +296,17 @@ function SubscriptionPage() {
         </p>
       )}
 
-      <div className="relative mx-auto max-w-2xl px-4 pb-20 text-center sm:px-6">
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-2 px-4 pb-20 text-center sm:px-6">
         <p className="text-caption text-hero-panel-foreground/45">
           You can change or cancel your plan at any time. SIRILA never shares or sells your personal
           wellness data, regardless of plan.
         </p>
+        <Link
+          to="/subscription/history"
+          className="text-caption text-hero-panel-foreground/60 underline-offset-2 hover:text-hero-panel-foreground/90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60 rounded"
+        >
+          View billing history
+        </Link>
       </div>
     </main>
   )
