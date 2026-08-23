@@ -160,4 +160,20 @@ describe('resolveHasFeature — mandatory security regression coverage', () => {
     const active = subscription({ status: 'active', currentPeriodEnd: futureIso(24) })
     expect(resolveHasFeature(active, 'premium', undefined, FEATURE_INTERACTION_INTELLIGENCE)).toBe(false)
   })
+
+  it('STAGE 6C REGRESSION: a Razorpay checkout having been PREPARED (but never verified) grants no access — prepareRazorpayCheckout only ever records provider_subscription_id/pending_plan_id (fields the Subscription type does not even expose to this resolver); the row itself is still status=free/planId=free until verify_and_activate_own_subscription (0048) succeeds, so the free plan\'s own (feature-less) entitlements are all this resolver can see', () => {
+    const unverifiedCheckoutInProgress = subscription({ status: 'free', planId: 'free', currentPeriodEnd: null })
+    const FREE_PLAN_FEATURES: Pick<PlanRecord, 'features'> = { features: [] }
+    expect(
+      resolveHasFeature(unverifiedCheckoutInProgress, 'free', FREE_PLAN_FEATURES, FEATURE_INTERACTION_INTELLIGENCE),
+    ).toBe(false)
+  })
+
+  it('STAGE 6C REGRESSION: a forged/invalid signature never reaches this resolver at all — verify_and_activate_own_subscription (0048) rejects before any subscriptions row changes, so the row (and therefore hasFeature) stays exactly as it was pre-checkout', () => {
+    const rejectedVerification = subscription({ status: 'free', planId: 'free', currentPeriodEnd: null })
+    const FREE_PLAN_FEATURES: Pick<PlanRecord, 'features'> = { features: [] }
+    expect(
+      resolveHasFeature(rejectedVerification, 'free', FREE_PLAN_FEATURES, FEATURE_INTERACTION_INTELLIGENCE),
+    ).toBe(false)
+  })
 })

@@ -156,11 +156,19 @@ Deno.serve(async (req: Request) => {
       { keyId, keySecret },
     )
 
-    // Records ONLY provider/provider_subscription_id/provider_customer_id
-    // (see 0047's RPC comment) — this call cannot grant paid access.
+    // Records provider identifiers AND which HerHealth plan/interval this
+    // checkout is for (0048 extended this RPC's signature) — still never
+    // touches plan_id/status/any period field itself (see 0047/0048's RPC
+    // comments), so this call cannot grant paid access on its own.
+    // pending_plan_id/pending_billing_interval are what let
+    // verify_and_activate_own_subscription() (0048) later activate the
+    // EXACT plan validated here, without trusting a plan id supplied at
+    // verification time.
     const { error: rpcError } = await supabase.rpc('record_own_subscription_provider_mapping', {
       p_provider: 'razorpay',
       p_provider_subscription_id: subscription.id,
+      p_pending_plan_id: planRow!.id,
+      p_pending_billing_interval: billingInterval,
       p_provider_customer_id: null,
     })
 

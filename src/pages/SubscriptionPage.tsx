@@ -9,6 +9,8 @@ import PlanCard from '@/features/subscription/PlanCard'
 import { useSubscription } from '@/features/subscription/useSubscription'
 import { usePlans } from '@/features/subscription/usePlans'
 import { activatePlan, cancelSubscription } from '@/features/subscription/subscriptionService'
+import { prepareRazorpayCheckout, verifyRazorpayPayment } from '@/features/subscription/razorpayCheckoutService'
+import { loadRazorpayCheckout, type RazorpayCheckoutSuccessResponse } from '@/features/subscription/loadRazorpayCheckout'
 import { useAuth } from '@/features/auth/useAuth'
 import type { BillingInterval, PlanId } from '@/features/subscription/types'
 import { cn } from '@/lib/utils'
@@ -19,14 +21,17 @@ const BILLING_INTERVALS: { value: BillingInterval; label: string }[] = [
 ]
 
 /**
- * Self-service plan management. As of Stage 6A
- * (0046_subscription_security_boundary.sql), only the Free plan is a
- * self-service target — selecting Premium surfaces
- * subscriptionService.ts's "requires checkout" error, since there is no
- * real payment processor wired up yet and subscriptions can no longer be
- * self-granted directly. Everything else here (the entitlement gating, the
- * plan config, the subscription state model) is the real, durable
- * architecture a future checkout integration would plug into.
+ * Self-service plan management. As of Stage 6C
+ * (razorpay-checkout / razorpay-verify-payment Edge Functions +
+ * 0048_razorpay_payment_verification.sql), selecting Premium opens a real
+ * Razorpay Checkout flow: the server creates the Razorpay Subscription and
+ * returns only safe checkout data (prepareRazorpayCheckout), the browser
+ * never decides anything about price/plan/access itself, and a successful
+ * Checkout authorization is sent to the server for independent signature
+ * verification (verifyRazorpayPayment) BEFORE this page ever calls
+ * refresh() — the trusted mutation happens entirely server-side
+ * (verify_and_activate_own_subscription, 0048); this component only
+ * re-reads state afterward, it never sets it.
  */
 function SubscriptionPage() {
   const { user } = useAuth()
@@ -35,13 +40,71 @@ function SubscriptionPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>('monthly')
   const [processingPlanId, setProcessingPlanId] = useState<PlanId | null>(null)
 
+  const startPremiumCheckout = async () => {
+    const preparation = await prepareRazorpayCheckout('premium', billingInterval)
+    await loadRazorpayCheckout()
+
+    if (!window.Razorpay) {
+      throw new Error('Checkout is unavailable right now. Please try again.')
+    }
+
+    // Distinguishes "user cancelled" from "server verified the payment" —
+    // both resolve without throwing, but only the latter should ever
+    // trigger a "Welcome to Premium" success message or imply access
+    // changed (Step 14: closing/cancelling Checkout must never look like
+    // a successful upgrade).
+    return new Promise<'verified' | 'cancelled'>((resolve, reject) => {
+      const checkout = new window.Razorpay!({
+        key: preparation.keyId,
+        subscription_id: preparation.subscriptionId,
+        name: 'SIRILA',
+        description: 'SIRILA Premium subscription',
+        prefill: user?.email ? { email: user.email } : undefined,
+        theme: { color: '#7C3AED' },
+        // The browser never marks anything active itself — a successful
+        // authorization is just a signal to ask the server to verify.
+        // Verification failure here means NO access, same as any other
+        // rejection (Step 14) — resolve('verified') only runs after
+        // verifyRazorpayPayment() has actually succeeded server-side.
+        handler: (response: RazorpayCheckoutSuccessResponse) => {
+          verifyRazorpayPayment(response.razorpay_payment_id, response.razorpay_signature)
+            .then(() => resolve('verified'))
+            .catch(reject)
+        },
+        modal: {
+          // User closed Checkout without completing it — no activation,
+          // no error toast; they simply return to the pricing page.
+          ondismiss: () => resolve('cancelled'),
+        },
+      })
+
+      checkout.on('payment.failed', (response) => {
+        reject(new Error(response.error?.description || 'Payment failed. Please try again.'))
+      })
+
+      checkout.open()
+    })
+  }
+
   const handleSelectPlan = async (targetPlanId: PlanId) => {
     if (!user) return
     setProcessingPlanId(targetPlanId)
     try {
-      await activatePlan(user.id, targetPlanId)
+      if (targetPlanId === 'free') {
+        await activatePlan(user.id, targetPlanId)
+        await refresh()
+        toast.success("You're on the Free plan.")
+        return
+      }
+
+      const outcome = await startPremiumCheckout()
+      if (outcome === 'cancelled') return
+
+      // refresh() re-reads the server's own state — it is the only source
+      // of truth for whether access actually changed (Step 13). Only
+      // reached once verifyRazorpayPayment() has already succeeded.
       await refresh()
-      toast.success(targetPlanId === 'free' ? "You're on the Free plan." : 'Welcome to SIRILA Premium.')
+      toast.success('Welcome to SIRILA Premium.')
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Something went wrong.')
     } finally {

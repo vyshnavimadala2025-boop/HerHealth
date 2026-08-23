@@ -1,10 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  computeRazorpayHmacHex,
   createRazorpaySubscription,
+  fetchRazorpaySubscription,
   mapRazorpayHttpStatus,
+  mapRazorpaySubscriptionStatus,
+  parseRazorpayLiveSubscriptionResponse,
   parseRazorpaySubscriptionResponse,
   RazorpayProviderError,
   resolvePlanEligibility,
+  verifyRazorpaySignature,
   type EligiblePlanRow,
 } from './razorpayClient.ts'
 
@@ -190,5 +195,130 @@ describe('createRazorpaySubscription (real fetch logic, exercised only against a
   it('429 -> rate_limited', async () => {
     fetchSpy.mockResolvedValueOnce(fakeFetchResponse(429, {}))
     await expect(createRazorpaySubscription(PARAMS, CREDENTIALS)).rejects.toMatchObject({ category: 'rate_limited' })
+  })
+})
+
+describe('mapRazorpaySubscriptionStatus — what a verified authorization is allowed to activate (Step 9/11)', () => {
+  it('active -> active', () => {
+    expect(mapRazorpaySubscriptionStatus('active')).toBe('active')
+  })
+
+  it('authenticated -> trial (payment method verified, billing not yet begun)', () => {
+    expect(mapRazorpaySubscriptionStatus('authenticated')).toBe('trial')
+  })
+
+  it('SECURITY: every other Razorpay state is rejected (null), never guessed at', () => {
+    for (const status of ['created', 'pending', 'halted', 'cancelled', 'completed', 'expired']) {
+      expect(mapRazorpaySubscriptionStatus(status)).toBeNull()
+    }
+  })
+
+  it('an unrecognized/unknown status string is also rejected, not defaulted to access', () => {
+    expect(mapRazorpaySubscriptionStatus('some_future_razorpay_state')).toBeNull()
+  })
+})
+
+describe('computeRazorpayHmacHex / verifyRazorpaySignature — Stage 6C correction: real crypto, exercised with no network at all', () => {
+  it('computeRazorpayHmacHex is deterministic — same message/secret always produces the same hex digest', async () => {
+    const a = await computeRazorpayHmacHex('pay_123|sub_456', 'a-fake-test-secret')
+    const b = await computeRazorpayHmacHex('pay_123|sub_456', 'a-fake-test-secret')
+    expect(a).toBe(b)
+    expect(a).toMatch(/^[0-9a-f]{64}$/) // SHA-256 hex digest length
+  })
+
+  it('a different secret produces a different digest for the same message', async () => {
+    const a = await computeRazorpayHmacHex('pay_123|sub_456', 'secret-one')
+    const b = await computeRazorpayHmacHex('pay_123|sub_456', 'secret-two')
+    expect(a).not.toBe(b)
+  })
+
+  it('a different message produces a different digest for the same secret', async () => {
+    const a = await computeRazorpayHmacHex('pay_123|sub_456', 'same-secret')
+    const b = await computeRazorpayHmacHex('pay_999|sub_456', 'same-secret')
+    expect(a).not.toBe(b)
+  })
+
+  describe('verifyRazorpaySignature', () => {
+    const MESSAGE = 'pay_123|sub_456'
+    const SECRET = 'a-fake-test-secret-not-real'
+
+    it('SECURITY: accepts the genuine signature computed with the real message/secret', async () => {
+      const realSignature = await computeRazorpayHmacHex(MESSAGE, SECRET)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, realSignature)).resolves.toBe(true)
+    })
+
+    it('SECURITY: rejects a signature computed with the WRONG secret (simulates an attacker who does not know RAZORPAY_KEY_SECRET)', async () => {
+      const wrongSecretSignature = await computeRazorpayHmacHex(MESSAGE, 'attacker-chosen-secret')
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, wrongSecretSignature)).resolves.toBe(false)
+    })
+
+    it('SECURITY: rejects a signature computed for a different message (e.g. a different payment/subscription id pair)', async () => {
+      const otherMessageSignature = await computeRazorpayHmacHex('pay_999|sub_456', SECRET)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, otherMessageSignature)).resolves.toBe(false)
+    })
+
+    it('rejects a signature with a single altered character', async () => {
+      const realSignature = await computeRazorpayHmacHex(MESSAGE, SECRET)
+      const tampered = (realSignature[0] === 'a' ? 'b' : 'a') + realSignature.slice(1)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, tampered)).resolves.toBe(false)
+    })
+
+    it('rejects malformed hex (odd length, non-hex characters, empty string) without throwing', async () => {
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, 'not-hex-at-all')).resolves.toBe(false)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, 'abc')).resolves.toBe(false)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, '')).resolves.toBe(false)
+    })
+
+    it('rejects a signature of the wrong length (e.g. truncated) without throwing', async () => {
+      const realSignature = await computeRazorpayHmacHex(MESSAGE, SECRET)
+      await expect(verifyRazorpaySignature(MESSAGE, SECRET, realSignature.slice(0, 10))).resolves.toBe(false)
+    })
+  })
+})
+
+describe('parseRazorpayLiveSubscriptionResponse', () => {
+  it('valid response -> normalized live state', () => {
+    const result = parseRazorpayLiveSubscriptionResponse({ status: 'active', current_start: 1700000000, current_end: 1702592000 })
+    expect(result).toEqual({ status: 'active', currentStart: 1700000000, currentEnd: 1702592000 })
+  })
+
+  it('missing current_start/current_end (e.g. a fresh subscription) -> nulls, not an error', () => {
+    const result = parseRazorpayLiveSubscriptionResponse({ status: 'authenticated' })
+    expect(result).toEqual({ status: 'authenticated', currentStart: null, currentEnd: null })
+  })
+
+  it('non-object or missing status -> malformed_response', () => {
+    expect(() => parseRazorpayLiveSubscriptionResponse('not an object')).toThrow(RazorpayProviderError)
+    expect(() => parseRazorpayLiveSubscriptionResponse({})).toThrow(RazorpayProviderError)
+  })
+})
+
+describe('fetchRazorpaySubscription (real fetch logic, exercised only against a mocked fetch)', () => {
+  const CREDENTIALS = { keyId: 'rzp_test_fake_key_id', keySecret: 'fake_test_secret_not_real' }
+
+  it('GETs the exact subscription-by-id endpoint with Basic Auth, no body', async () => {
+    fetchSpy.mockResolvedValueOnce(fakeFetchResponse(200, { status: 'active', current_start: 1, current_end: 2 }))
+
+    const result = await fetchRazorpaySubscription('sub_123', CREDENTIALS)
+
+    expect(result).toEqual({ status: 'active', currentStart: 1, currentEnd: 2 })
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchSpy.mock.calls[0]
+    expect(url).toBe('https://api.razorpay.com/v1/subscriptions/sub_123')
+    expect((init as RequestInit).method).toBe('GET')
+    expect((init as RequestInit).body).toBeUndefined()
+    const headers = (init as RequestInit).headers as Record<string, string>
+    expect(headers.Authorization).toMatch(/^Basic /)
+    expect(headers.Authorization).not.toContain(CREDENTIALS.keySecret)
+  })
+
+  it('401 -> auth_failed', async () => {
+    fetchSpy.mockResolvedValueOnce(fakeFetchResponse(401, {}))
+    await expect(fetchRazorpaySubscription('sub_123', CREDENTIALS)).rejects.toMatchObject({ category: 'auth_failed' })
+  })
+
+  it('network failure -> network_error', async () => {
+    fetchSpy.mockRejectedValueOnce(new TypeError('fetch failed'))
+    await expect(fetchRazorpaySubscription('sub_123', CREDENTIALS)).rejects.toMatchObject({ category: 'network_error' })
   })
 })

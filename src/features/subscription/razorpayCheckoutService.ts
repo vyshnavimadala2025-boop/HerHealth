@@ -39,3 +39,31 @@ export async function prepareRazorpayCheckout(
 
   return data
 }
+
+/**
+ * Stage 6C — thin frontend caller for the razorpay-verify-payment Edge
+ * Function. Sends only what Razorpay Checkout's success callback actually
+ * returned (payment id + signature) — never a status, plan, or amount;
+ * the server independently re-verifies the signature and decides
+ * everything else (see that function's own doc comment). This call's
+ * resolved promise is a signal to re-fetch subscription state (refresh()),
+ * never itself treated as proof of paid access.
+ */
+export interface RazorpayVerificationResult {
+  status: string
+}
+
+export async function verifyRazorpayPayment(
+  razorpayPaymentId: string,
+  razorpaySignature: string,
+): Promise<RazorpayVerificationResult> {
+  const { data, error } = await supabase.functions.invoke<RazorpayVerificationResult>('razorpay-verify-payment', {
+    body: { razorpayPaymentId, razorpaySignature },
+  })
+
+  if (error || !data) {
+    throw new Error('We could not verify your payment. Please contact support if the amount was charged.')
+  }
+
+  return data
+}
