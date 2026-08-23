@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveHasActiveAccess, resolveHasFeature } from '@/features/subscription/useSubscription'
+import { resolveHasActiveAccess, resolveHasFeature, resolveHasPendingCheckout } from '@/features/subscription/useSubscription'
 import type { PlanRecord } from '@/features/subscription/plansService'
 import type { Subscription } from '@/features/subscription/types'
 import { FEATURE_INTERACTION_INTELLIGENCE } from '@/features/subscription/entitlements'
@@ -32,6 +32,8 @@ function subscription(overrides: Partial<Subscription>): Subscription {
     currentPeriodEnd: futureIso(24),
     cancelAtPeriodEnd: false,
     trialEnd: null,
+    pendingPlanId: null,
+    pendingBillingInterval: null,
     ...overrides,
   }
 }
@@ -161,8 +163,14 @@ describe('resolveHasFeature — mandatory security regression coverage', () => {
     expect(resolveHasFeature(active, 'premium', undefined, FEATURE_INTERACTION_INTELLIGENCE)).toBe(false)
   })
 
-  it('STAGE 6C REGRESSION: a Razorpay checkout having been PREPARED (but never verified) grants no access — prepareRazorpayCheckout only ever records provider_subscription_id/pending_plan_id (fields the Subscription type does not even expose to this resolver); the row itself is still status=free/planId=free until verify_and_activate_own_subscription (0048) succeeds, so the free plan\'s own (feature-less) entitlements are all this resolver can see', () => {
-    const unverifiedCheckoutInProgress = subscription({ status: 'free', planId: 'free', currentPeriodEnd: null })
+  it('STAGE 6C REGRESSION, extended by STAGE 6E-3: a Razorpay checkout having been PREPARED (but never verified) grants no access — prepareRazorpayCheckout only ever records provider_subscription_id/pending_plan_id; resolveHasActiveAccess/resolveHasFeature never reference pendingPlanId at all (see resolveHasPendingCheckout below, which is deliberately a separate, unconsulted signal); the row itself is still status=free/planId=free until verify_and_activate_own_subscription (0048) succeeds, so the free plan\'s own (feature-less) entitlements are all this resolver can see', () => {
+    const unverifiedCheckoutInProgress = subscription({
+      status: 'free',
+      planId: 'free',
+      currentPeriodEnd: null,
+      pendingPlanId: 'plan-premium-uuid',
+      pendingBillingInterval: 'monthly',
+    })
     const FREE_PLAN_FEATURES: Pick<PlanRecord, 'features'> = { features: [] }
     expect(
       resolveHasFeature(unverifiedCheckoutInProgress, 'free', FREE_PLAN_FEATURES, FEATURE_INTERACTION_INTELLIGENCE),
@@ -175,5 +183,34 @@ describe('resolveHasFeature — mandatory security regression coverage', () => {
     expect(
       resolveHasFeature(rejectedVerification, 'free', FREE_PLAN_FEATURES, FEATURE_INTERACTION_INTELLIGENCE),
     ).toBe(false)
+  })
+})
+
+describe('resolveHasPendingCheckout', () => {
+  it('false when there is no subscription row', () => {
+    expect(resolveHasPendingCheckout(null)).toBe(false)
+  })
+
+  it('false when pendingPlanId is null (the common case — no checkout in flight)', () => {
+    expect(resolveHasPendingCheckout(subscription({ pendingPlanId: null }))).toBe(false)
+  })
+
+  it('true when pendingPlanId is set, regardless of the row\'s own status/planId', () => {
+    expect(
+      resolveHasPendingCheckout(subscription({ status: 'free', planId: 'free', pendingPlanId: 'plan-premium-uuid' })),
+    ).toBe(true)
+  })
+
+  it('SECURITY: a pending checkout never implies active access — the two resolvers are independent', () => {
+    const pendingButUnverified = subscription({
+      status: 'free',
+      planId: 'free',
+      currentPeriodEnd: null,
+      pendingPlanId: 'plan-premium-uuid',
+      pendingBillingInterval: 'monthly',
+    })
+    expect(resolveHasPendingCheckout(pendingButUnverified)).toBe(true)
+    expect(resolveHasActiveAccess(pendingButUnverified, 'free')).toBe(true) // free plan's own baseline access, not premium
+    expect(resolveHasActiveAccess(pendingButUnverified, 'premium')).toBe(false)
   })
 })

@@ -22,11 +22,13 @@ interface SubscriptionRow {
   current_period_end: string | null
   cancel_at_period_end: boolean
   trial_end: string | null
+  pending_plan_id: string | null
+  pending_billing_interval: string | null
   plans: { slug: string }[]
 }
 
 const SUBSCRIPTION_COLUMNS =
-  'user_id, status, billing_interval, current_period_end, cancel_at_period_end, trial_end, plans(slug)'
+  'user_id, status, billing_interval, current_period_end, cancel_at_period_end, trial_end, pending_plan_id, pending_billing_interval, plans(slug)'
 
 function mapRow(row: SubscriptionRow): Subscription {
   return {
@@ -45,6 +47,8 @@ function mapRow(row: SubscriptionRow): Subscription {
     currentPeriodEnd: row.current_period_end,
     cancelAtPeriodEnd: row.cancel_at_period_end,
     trialEnd: row.trial_end,
+    pendingPlanId: row.pending_plan_id,
+    pendingBillingInterval: row.pending_billing_interval as BillingInterval | null,
   }
 }
 

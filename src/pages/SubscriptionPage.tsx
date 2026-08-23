@@ -35,10 +35,16 @@ const BILLING_INTERVALS: { value: BillingInterval; label: string }[] = [
  */
 function SubscriptionPage() {
   const { user } = useAuth()
-  const { subscription, status, planId, hasActiveAccess, refresh } = useSubscription()
+  const { subscription, status, planId, hasActiveAccess, hasPendingCheckout, refresh } = useSubscription()
   const { plans, status: plansStatus, refresh: refreshPlans } = usePlans()
   const [billingInterval, setBillingInterval] = useState<BillingInterval>('monthly')
   const [processingPlanId, setProcessingPlanId] = useState<PlanId | null>(null)
+  // Stage 6E-3 — true only for the phase between "Checkout widget closed
+  // with an authorization" and "server has independently verified it" (or
+  // rejected it). Distinct from processingPlanId, which also covers
+  // "Checkout widget is still open" — that earlier phase must not claim
+  // verification is underway, since no payment has happened yet.
+  const [isVerifyingPayment, setIsVerifyingPayment] = useState(false)
 
   const startPremiumCheckout = async () => {
     const preparation = await prepareRazorpayCheckout('premium', billingInterval)
@@ -67,6 +73,7 @@ function SubscriptionPage() {
         // rejection (Step 14) — resolve('verified') only runs after
         // verifyRazorpayPayment() has actually succeeded server-side.
         handler: (response: RazorpayCheckoutSuccessResponse) => {
+          setIsVerifyingPayment(true)
           verifyRazorpayPayment(response.razorpay_payment_id, response.razorpay_signature)
             .then(() => resolve('verified'))
             .catch(reject)
@@ -109,6 +116,7 @@ function SubscriptionPage() {
       toast.error(error instanceof Error ? error.message : 'Something went wrong.')
     } finally {
       setProcessingPlanId(null)
+      setIsVerifyingPayment(false)
     }
   }
 
@@ -157,6 +165,11 @@ function SubscriptionPage() {
   // disagree with each other about whether access is actually live.
   const isLapsedPremium = planId === 'premium' && !hasActiveAccess
   const isPremiumActive = planId === 'premium' && hasActiveAccess && !subscription?.cancelAtPeriodEnd
+  // Stage 6E-3 — a checkout was started (this tab or another) and never
+  // resolved either way. Suppressed while this tab is actively mid-flow
+  // (processingPlanId === 'premium') so it doesn't appear alongside, and
+  // contradict, the live "Verifying your payment…" button state above.
+  const showPendingCheckoutBanner = hasPendingCheckout && processingPlanId !== 'premium'
 
   return (
     <main className="relative flex-1 overflow-hidden bg-hero-panel">
@@ -208,6 +221,27 @@ function SubscriptionPage() {
         </div>
       </div>
 
+      {showPendingCheckoutBanner && (
+        <div className="relative mx-auto flex w-full max-w-4xl items-start gap-3 px-4 pb-6 sm:px-6">
+          <div className="flex w-full flex-col items-start gap-3 rounded-2xl border border-hero-panel-foreground/15 bg-hero-panel-foreground/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-body text-hero-panel-foreground/85">
+              We&rsquo;re still waiting to hear back about a recent Premium checkout. If you completed payment, this
+              usually resolves within a few minutes — no need to pay again. If it doesn&rsquo;t update shortly, you
+              can safely try again below.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={refresh}
+              className="shrink-0 border-hero-panel-foreground/25 bg-transparent text-hero-panel-foreground hover:bg-hero-panel-foreground/10"
+            >
+              Check status
+            </Button>
+          </div>
+        </div>
+      )}
+
       {isLapsedPremium && (
         <div className="relative mx-auto flex w-full max-w-4xl items-start gap-3 px-4 pb-6 sm:px-6">
           <div className="flex w-full items-start gap-3 rounded-2xl border border-attention/30 bg-attention/10 p-4">
@@ -229,6 +263,9 @@ function SubscriptionPage() {
               billingInterval={billingInterval}
               isCurrentPlan={plan.slug === planId && (plan.slug === 'free' || hasActiveAccess)}
               isProcessing={processingPlanId === plan.slug}
+              processingLabel={
+                isVerifyingPayment && processingPlanId === plan.slug ? 'Verifying your payment…' : undefined
+              }
               onSelect={() => handleSelectPlan(plan.slug)}
             />
           </ScrollReveal>

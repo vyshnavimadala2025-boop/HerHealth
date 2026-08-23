@@ -38,6 +38,8 @@ const ROW = {
   current_period_end: null,
   cancel_at_period_end: false,
   trial_end: null,
+  pending_plan_id: null,
+  pending_billing_interval: null,
   plans: [{ slug: 'free' }],
 }
 
@@ -64,6 +66,8 @@ describe('getSubscription', () => {
       currentPeriodEnd: null,
       cancelAtPeriodEnd: false,
       trialEnd: null,
+      pendingPlanId: null,
+      pendingBillingInterval: null,
     })
   })
 
@@ -82,6 +86,16 @@ describe('getSubscription', () => {
     maybeSingleMock.mockResolvedValue({ data: { ...ROW, plans: [] }, error: null })
     const result = await getSubscription('user-1')
     expect(result?.planId).toBe('free')
+  })
+
+  it('Stage 6E-3: maps a non-null pending_plan_id/pending_billing_interval — the signal a checkout was started but not yet confirmed', async () => {
+    maybeSingleMock.mockResolvedValue({
+      data: { ...ROW, pending_plan_id: 'plan-premium-uuid', pending_billing_interval: 'monthly' },
+      error: null,
+    })
+    const result = await getSubscription('user-1')
+    expect(result?.pendingPlanId).toBe('plan-premium-uuid')
+    expect(result?.pendingBillingInterval).toBe('monthly')
   })
 })
 

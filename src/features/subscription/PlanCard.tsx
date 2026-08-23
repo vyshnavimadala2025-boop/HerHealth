@@ -10,13 +10,15 @@ interface PlanCardProps {
   isCurrentPlan: boolean
   isProcessing: boolean
   onSelect: () => void
+  /** Stage 6E-3 — overrides the button label while isProcessing, e.g. "Verifying your payment…" once Checkout has closed and server verification is in flight. Ignored unless isProcessing is true. */
+  processingLabel?: string
 }
 
 function formatPrice(amount: number, currency: string): string {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: amount % 1 === 0 ? 0 : 2 }).format(amount)
 }
 
-function PlanCard({ plan, billingInterval, isCurrentPlan, isProcessing, onSelect }: PlanCardProps) {
+function PlanCard({ plan, billingInterval, isCurrentPlan, isProcessing, onSelect, processingLabel }: PlanCardProps) {
   const price = billingInterval === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice
   const isFree = plan.slug === 'free'
 
@@ -78,7 +80,7 @@ function PlanCard({ plan, billingInterval, isCurrentPlan, isProcessing, onSelect
           }
         >
           {isProcessing && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-          {plan.ctaLabel}
+          {isProcessing && processingLabel ? processingLabel : plan.ctaLabel}
           {!isFree && <ArrowRight className="size-4" aria-hidden="true" />}
         </Button>
       )}

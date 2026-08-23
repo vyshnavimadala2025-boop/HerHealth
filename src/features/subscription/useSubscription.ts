@@ -72,6 +72,17 @@ export function resolveHasActiveAccess(subscription: Subscription | null, planId
 }
 
 /**
+ * Stage 6E-3 — "is there a Razorpay checkout that was started but never
+ * resolved" (see Subscription.pendingPlanId's doc comment for exactly what
+ * this can and cannot tell you). Deliberately separate from, and never
+ * consulted by, resolveHasActiveAccess/resolveHasFeature — a pending
+ * checkout must never grant, hint at, or short-circuit toward access.
+ */
+export function resolveHasPendingCheckout(subscription: Subscription | null): boolean {
+  return subscription?.pendingPlanId != null
+}
+
+/**
  * hasFeature's actual decision, pulled out alongside resolveHasActiveAccess
  * so both halves of the required flow (subscription access currently
  * valid? -> plan entitlement exists?) are independently unit-testable —
@@ -140,6 +151,7 @@ export function useSubscription() {
   const planId = subscription?.planId ?? 'free'
   const plan = plans.find((p) => p.slug === planId)
   const hasActiveAccess = resolveHasActiveAccess(subscription, planId)
+  const hasPendingCheckout = resolveHasPendingCheckout(subscription)
 
   return {
     subscription,
@@ -147,6 +159,7 @@ export function useSubscription() {
     planId,
     plan,
     hasActiveAccess,
+    hasPendingCheckout,
     // Gated on hasActiveAccess as of Stage 6A — a plan's entitlement list
     // is no longer sufficient on its own. An expired/cancelled/past-due
     // subscription still has plan_id pointing at its (former) plan, since
