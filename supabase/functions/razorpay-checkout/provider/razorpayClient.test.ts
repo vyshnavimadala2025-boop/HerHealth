@@ -203,8 +203,8 @@ describe('mapRazorpaySubscriptionStatus — what a verified authorization is all
     expect(mapRazorpaySubscriptionStatus('active')).toBe('active')
   })
 
-  it('authenticated -> trial (payment method verified, billing not yet begun)', () => {
-    expect(mapRazorpaySubscriptionStatus('authenticated')).toBe('trial')
+  it('SECURITY (Stage 6E P0-1): authenticated is rejected (null), not mapped to trial — no reliable provider-derived expiry exists for this state, and the prior trial mapping is what allowed unbounded access when Razorpay supplied no current_end', () => {
+    expect(mapRazorpaySubscriptionStatus('authenticated')).toBeNull()
   })
 
   it('SECURITY: every other Razorpay state is rejected (null), never guessed at', () => {

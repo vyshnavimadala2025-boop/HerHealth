@@ -146,7 +146,7 @@ export interface RazorpayLiveSubscriptionState {
   currentEnd: number | null
 }
 
-export type HerHealthActivationStatus = 'active' | 'trial'
+export type HerHealthActivationStatus = 'active'
 
 function hexToBytes(hex: string): Uint8Array | null {
   if (hex.length === 0 || hex.length % 2 !== 0) return null
@@ -216,15 +216,35 @@ export async function verifyRazorpaySignature(
  * but not by itself which lifecycle state the Subscription is now in — a
  * delayed-start subscription could be 'authenticated' (payment method
  * verified, billing not yet begun) rather than 'active' (recurring
- * billing underway). Every Razorpay state NOT in this map (created,
- * pending, halted, cancelled, completed, expired) is explicitly rejected
- * — null, not a guess — so razorpay-verify-payment/index.ts never
- * activates HerHealth access for a state Razorpay itself doesn't consider
- * sufficient.
+ * billing underway). Every Razorpay state NOT in this map is explicitly
+ * rejected — null, not a guess — so razorpay-verify-payment/index.ts
+ * never activates HerHealth access for a state Razorpay itself doesn't
+ * consider sufficient.
+ *
+ * SECURITY CORRECTION (Stage 6E P0-1): 'authenticated' used to map to
+ * 'trial'. It no longer does. A live 'authenticated' status carries no
+ * reliable, provider-derived expiry this codebase reads (Stage 6B never
+ * sets start_at on the subscriptions it creates) — activating a 'trial'
+ * row from it depended on razorpay-verify-payment/index.ts happening to
+ * receive a non-null current_end for a state that does not reliably carry
+ * one, and the one time it didn't, verify_and_activate_own_subscription
+ * (0049) had no field to fall back to, leaving both trial_end and
+ * current_period_end null — which resolveHasActiveAccess (useSubscription.ts)
+ * reads as "valid indefinitely," granting unbounded access. This is the
+ * exact reasoning mapRazorpayLiveStatusToLifecycleAction (the webhook
+ * path's equivalent function, webhookEvents.ts) already applied when it
+ * routed 'authenticated' to 'audit_only' instead of 'trial' during the
+ * Stage 6D security remediation — this function now makes the same call
+ * for the same underlying reason, on the checkout-verification path.
+ * 'authenticated' returning null here means razorpay-verify-payment
+ * responds 409 ("payment is not yet in a state that grants access"),
+ * which the frontend already renders as "still processing, check back
+ * shortly" (Stage 6E-5's verification_pending category) rather than a
+ * failure — the subscription activates for real once Razorpay's webhook
+ * later reports 'active', through the already-hardened 0051 path.
  */
 export function mapRazorpaySubscriptionStatus(razorpayStatus: string): HerHealthActivationStatus | null {
   if (razorpayStatus === 'active') return 'active'
-  if (razorpayStatus === 'authenticated') return 'trial'
   return null
 }
 
