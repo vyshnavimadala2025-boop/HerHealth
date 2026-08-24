@@ -25,3 +25,18 @@ export function setInteractionIntelligenceEnabled(enabled: boolean): void {
     // preference doesn't persist for next time; never a functional failure.
   }
 }
+
+/**
+ * Stage 7A (P1-2) — called on logout so a subsequent user on a shared
+ * device sees no trace of the previous user's consent state. Removes the
+ * key entirely (not merely sets it to 'false'), matching baselineStore.ts's
+ * clearBaseline() approach — a fresh user should see the same first-time
+ * state as someone who never touched this feature, not an explicit "off".
+ */
+export function resetInteractionIntelligenceConsent(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Non-fatal — same reasoning as setInteractionIntelligenceEnabled above.
+  }
+}
