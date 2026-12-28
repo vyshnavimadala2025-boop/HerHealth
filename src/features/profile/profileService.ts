@@ -4,7 +4,7 @@ import type { AgeRange, Profile, TrackingPreference } from '@/features/profile/t
 interface ProfileRow {
   id: string
   full_name: string
-  email: string
+  email: string | null
   age_range: string | null
   tracking_preferences: string[]
   onboarding_completed: boolean
@@ -16,7 +16,7 @@ function mapRow(row: ProfileRow): Profile {
   return {
     id: row.id,
     fullName: row.full_name,
-    email: row.email,
+    email: row.email ?? null,
     ageRange: (row.age_range as AgeRange | null) ?? null,
     trackingPreferences: (row.tracking_preferences ?? []) as TrackingPreference[],
     onboardingCompleted: row.onboarding_completed,

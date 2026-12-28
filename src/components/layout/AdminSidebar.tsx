@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { ArrowLeftRight, LogOut } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { ADMIN_NAV_ITEMS } from '@/components/layout/adminNavCatalog'
+import { getVisibleAdminNavItems } from '@/components/layout/adminNavCatalog'
 import { useAuth } from '@/features/auth/useAuth'
 import { useLogout } from '@/features/auth/useLogout'
 import { cn } from '@/lib/utils'
@@ -32,7 +32,7 @@ function AdminSidebar({ onNavigate }: AdminSidebarProps) {
   return (
     <div className="flex flex-1 flex-col gap-6">
       <nav aria-label="Admin" className="flex flex-1 flex-col gap-1">
-        {ADMIN_NAV_ITEMS.map((item) =>
+        {getVisibleAdminNavItems().map((item) =>
           item.href ? (
             <NavLink
               key={item.key}

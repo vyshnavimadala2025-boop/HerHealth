@@ -26,6 +26,8 @@ interface ConversationListProps {
   onArchive: (id: string) => Promise<unknown>
   onDelete: (id: string) => Promise<unknown>
   onRetry: () => void
+  /** Overrides the empty-state hint (e.g. while chat is unavailable and nothing can be started). */
+  emptyDescription?: string
 }
 
 function capabilityLabel(capability: AiConversation['capability']): string {
@@ -133,7 +135,15 @@ function ConversationRow({
   )
 }
 
-function ConversationList({ status, conversations, onRename, onArchive, onDelete, onRetry }: ConversationListProps) {
+function ConversationList({
+  status,
+  conversations,
+  onRename,
+  onArchive,
+  onDelete,
+  onRetry,
+  emptyDescription = 'Start with Ask SIRILA or Symptom Insight above.',
+}: ConversationListProps) {
   if (status === 'loading') {
     return (
       <div className="flex flex-col gap-2">
@@ -166,7 +176,7 @@ function ConversationList({ status, conversations, onRename, onArchive, onDelete
       <EmptyState
         icon={MessageCircle}
         title="No conversations yet"
-        description="Start with Ask SIRILA or Symptom Insight above."
+        description={emptyDescription}
       />
     )
   }

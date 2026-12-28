@@ -45,7 +45,9 @@ function LifestyleScore({
   stressRecoveryStatus,
   stressRecoverySummary,
 }: LifestyleScoreProps) {
-  const offset = CIRCUMFERENCE - (consistencyScore / 100) * CIRCUMFERENCE
+  // A failed check-in load must never render as a 0% score — it's unknown, not zero.
+  const scoreUnavailable = status === 'error'
+  const offset = CIRCUMFERENCE - ((scoreUnavailable ? 0 : consistencyScore) / 100) * CIRCUMFERENCE
 
   const sleepConsistency = describeTrackedFactor(
     sleepStatus,
@@ -75,10 +77,10 @@ function LifestyleScore({
   const dimensions = [
     { key: 'sleep-consistency', label: 'Sleep Consistency', tracked: true, valueText: sleepConsistency.statusText },
     { key: 'recovery', label: 'Recovery', tracked: true, valueText: recovery.statusText },
-    { key: 'movement', label: 'Movement', tracked: false, valueText: 'Not yet tracked' },
+    { key: 'movement', label: 'Movement', tracked: false, valueText: 'Not recorded in SIRILA' },
     { key: 'hydration', label: 'Hydration', tracked: true, valueText: hydration.statusText },
     { key: 'stress-balance', label: 'Stress Balance', tracked: true, valueText: stressBalance.statusText },
-    { key: 'environmental-comfort', label: 'Environmental Comfort', tracked: false, valueText: 'Not yet tracked' },
+    { key: 'environmental-comfort', label: 'Environmental Comfort', tracked: false, valueText: 'Not recorded in SIRILA' },
   ]
 
   return (
@@ -112,8 +114,12 @@ function LifestyleScore({
                 />
               </svg>
               <div className="absolute flex flex-col items-center">
-                <span className="font-display text-3xl text-foreground">{consistencyScore}%</span>
-                <span className="text-caption text-muted-foreground">Check-In Consistency</span>
+                <span className="font-display text-3xl text-foreground">
+                  {scoreUnavailable ? '—' : `${consistencyScore}%`}
+                </span>
+                <span className="text-caption text-muted-foreground">
+                  {scoreUnavailable ? 'Couldn’t load check-ins' : 'Check-In Consistency'}
+                </span>
               </div>
             </div>
 
@@ -124,8 +130,12 @@ function LifestyleScore({
                 score.
               </p>
               <div className="flex flex-wrap gap-2 text-caption text-muted-foreground">
-                <span className="rounded-full bg-muted/50 px-2.5 py-1">Mood trend: {moodTrend}</span>
-                <span className="rounded-full bg-muted/50 px-2.5 py-1">Energy trend: {energyTrend}</span>
+                <span className="rounded-full bg-muted/50 px-2.5 py-1">
+                  Mood trend: {scoreUnavailable ? 'Unavailable' : moodTrend}
+                </span>
+                <span className="rounded-full bg-muted/50 px-2.5 py-1">
+                  Energy trend: {scoreUnavailable ? 'Unavailable' : energyTrend}
+                </span>
               </div>
               <ul className="flex flex-col gap-1.5">
                 {dimensions.map((dimension) => (

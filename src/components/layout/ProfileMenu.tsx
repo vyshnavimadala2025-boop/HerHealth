@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/features/auth/useAuth'
 import { useLogout } from '@/features/auth/useLogout'
+import { isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
 
 function getInitials(name: string | undefined, email: string | undefined): string {
   const source = name?.trim() || email?.trim() || ''
@@ -39,7 +40,9 @@ const ITEM_CLASS = 'text-hero-panel-foreground hover:bg-hero-panel-foreground/8 
  * real export card on /reports#export, Delete Data → the same real
  * data-deletion section on /profile — rather than a placeholder, since
  * all of this functionality already exists. Sign Out reuses the existing
- * useLogout() hook unchanged.
+ * useLogout() hook unchanged. Subscription is only listed while payments
+ * are available (central feature-availability config) — while paused, it
+ * would lead only to a "paused" notice.
  */
 function ProfileMenu() {
   const { profile, user } = useAuth()
@@ -77,12 +80,14 @@ function ProfileMenu() {
             Account Settings
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ITEM_CLASS}>
-          <Link to="/subscription" className="flex items-center gap-2">
-            <Crown className="size-4 text-peach" aria-hidden="true" />
-            Subscription
-          </Link>
-        </DropdownMenuItem>
+        {isFeatureVisible('payments') && (
+          <DropdownMenuItem asChild className={ITEM_CLASS}>
+            <Link to="/subscription" className="flex items-center gap-2">
+              <Crown className="size-4 text-peach" aria-hidden="true" />
+              Subscription
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem asChild className={ITEM_CLASS}>
           <Link to="/goals#reminders" className="flex items-center gap-2">
             <Bell className="size-4 text-peach" aria-hidden="true" />

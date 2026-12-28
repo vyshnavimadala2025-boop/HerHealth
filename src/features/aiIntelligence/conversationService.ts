@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient'
+import { assertFeatureEnabled } from '@/features/featureAvailability/featureAvailability'
 import type {
   AiCapability,
   AiConversation,
@@ -70,6 +71,8 @@ export async function createConversation(
   capability: AiCapability,
   memoryEnabled: boolean,
 ): Promise<AiConversation> {
+  // Defense in depth: no new conversation while chat is unavailable (central feature-availability config).
+  assertFeatureEnabled('aiConversation')
   const { data, error } = await supabase
     .from('ai_conversations')
     .insert({ user_id: userId, capability, memory_enabled: memoryEnabled })
@@ -167,6 +170,9 @@ export async function sendMessage(
   modelUsed: string,
   signal?: AbortSignal,
 ): Promise<SendMessageResult> {
+  // Defense in depth: the UI never offers sending while chat is unavailable,
+  // and this guarantees no code path reaches ai_send_message() either.
+  assertFeatureEnabled('aiConversation')
   let query = supabase.rpc('ai_send_message', {
     p_conversation_id: conversationId,
     p_user_content: userContent,

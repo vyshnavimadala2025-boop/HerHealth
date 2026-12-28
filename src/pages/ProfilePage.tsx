@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import ProfileInfoForm from '@/features/account/ProfileInfoForm'
 import ChangePasswordForm from '@/features/account/ChangePasswordForm'
 import AccountSection from '@/features/account/AccountSection'
@@ -8,6 +9,10 @@ import AiConsentSettings from '@/features/aiIntelligence/AiConsentSettings'
 import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 
 function ProfilePage() {
+  // Remounts the profile summary after wellness data is deleted, so the reset
+  // age range and tracking preferences are re-read from the server.
+  const [profileVersion, setProfileVersion] = useState(0)
+
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <PageHeader
@@ -19,12 +24,12 @@ function ProfilePage() {
       <PrivacyBadge label="Visible only to you — never shared or made public" />
 
       <div id="account-settings" className="flex scroll-mt-24 flex-col gap-6">
-        <ProfileInfoForm />
+        <ProfileInfoForm key={profileVersion} />
         <ChangePasswordForm />
         <AccountSection />
       </div>
       <div id="privacy" className="flex scroll-mt-24 flex-col gap-6">
-        <DataPrivacySection />
+        <DataPrivacySection onWellnessDataDeleted={() => setProfileVersion((v) => v + 1)} />
         {FEATURE_SIRILA_CHAT && <AiConsentSettings />}
       </div>
     </main>

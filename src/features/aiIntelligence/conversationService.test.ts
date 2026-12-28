@@ -51,6 +51,15 @@ vi.mock('@/lib/supabaseClient', () => ({
   supabase: { rpc: (...args: unknown[]) => rpcMock(...args) },
 }))
 
+// These tests cover sendMessage()'s handling of the RPC response once the
+// chat feature is enabled. Chat is currently 'unavailable' in the central
+// feature-availability config, so the availability guard is stubbed open
+// here; the guard itself is covered in conversationService.availability.test.ts.
+vi.mock('@/features/featureAvailability/featureAvailability', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/featureAvailability/featureAvailability')>()),
+  assertFeatureEnabled: vi.fn(),
+}))
+
 const { sendMessage } = await import('@/features/aiIntelligence/conversationService')
 
 beforeEach(() => {

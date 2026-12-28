@@ -73,7 +73,7 @@ function LifestyleIntelligencePage() {
         stressRecoverySummary={stressRecoverySummary}
       />
 
-      <EnvironmentalWellness status={status} />
+      <EnvironmentalWellness />
 
       <LifestyleFactorsSection
         sleepStatus={sleepData.status}

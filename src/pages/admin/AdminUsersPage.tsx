@@ -243,7 +243,7 @@ function AdminUsersPage() {
               {rows.map((row) => (
                 <tr key={row.id} className="border-b border-border last:border-b-0 hover:bg-muted/50">
                   <td className="px-4 py-3 font-medium text-foreground">{row.fullName || '—'}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{row.email}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.email || 'No email on file'}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatAdminDate(row.createdAt)}</td>
                   <td className="px-4 py-3">
                     <OnboardingBadge completed={row.onboardingCompleted} />

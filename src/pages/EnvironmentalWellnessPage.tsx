@@ -9,7 +9,8 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
  * explicit instructions: no backend logic, no service, and no schema
  * changes without separate approval. "Today's Environment" and "Lifestyle
  * Suggestions" don't depend on any tracked data, so they're fully built
- * here. Daily Exposure Check-in, Environment Timeline, Pattern Discovery,
+ * here — "Today's Environment" shows no readings at all (there is no
+ * environmental data source) and points to what SIRILA can already record. Daily Exposure Check-in, Environment Timeline, Pattern Discovery,
  * Weekly Environmental Summary, and AI Wellness Reflection all need a new
  * table SIRILA doesn't have yet (see UpcomingTrackingPanel) — per
  * instruction, that requires a stop-and-report rather than new SQL.
@@ -21,7 +22,7 @@ function EnvironmentalWellnessPage() {
 
       <PrivacyBadge label="Your wellness information is private to your account" />
 
-      <TodaysEnvironment status="ready" />
+      <TodaysEnvironment />
 
       <UpcomingTrackingPanel />
 

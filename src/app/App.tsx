@@ -58,7 +58,8 @@ import OnboardingGuard from '@/features/onboarding/OnboardingGuard'
 import RequireOnboarding from '@/features/onboarding/RequireOnboarding'
 import AdminAuthProvider from '@/features/admin/adminAuth/AdminAuthProvider'
 import RequireAdmin from '@/features/admin/adminAuth/RequireAdmin'
-import RequireEntitlement from '@/features/subscription/RequireEntitlement'
+import RequireFeature from '@/features/featureAvailability/RequireFeature'
+import PaymentsPausedPage from '@/features/featureAvailability/PaymentsPausedPage'
 import AdminShell from '@/components/layout/AdminShell'
 import AdminOverviewPage from '@/pages/admin/AdminOverviewPage'
 import AdminUsersPage from '@/pages/admin/AdminUsersPage'
@@ -154,17 +155,25 @@ function App() {
               <Route path="/wellness-score" element={<WellnessScorePage />} />
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/subscription" element={<SubscriptionPage />} />
-              <Route path="/subscription/history" element={<BillingHistoryPage />} />
               {/*
-                First real entitlement gate (Stage 4). Interaction
-                Intelligence is Premium-only (see subscriptionPlans.ts's
-                Premium description and 0044's plan_entitlements seed) —
-                RequireEntitlement checks it client-side via
-                useEntitlements() and redirects a non-entitled user to
-                /subscription rather than rendering the page.
+                Payments are paused (src/features/featureAvailability/
+                featureAvailability.ts): both subscription routes render a
+                calm "paused" notice instead of plan, checkout or billing
+                UI, so no held subscription/payment backend is called. The
+                page components themselves are kept, not deleted.
               */}
-              <Route element={<RequireEntitlement feature="interaction_intelligence" />}>
+              <Route element={<RequireFeature feature="payments" fallback={<PaymentsPausedPage />} />}>
+                <Route path="/subscription" element={<SubscriptionPage />} />
+                <Route path="/subscription/history" element={<BillingHistoryPage />} />
+              </Route>
+              {/*
+                Interaction Intelligence is disabled by default (central
+                feature-availability config). The former client-side
+                RequireEntitlement gate was removed here: it read the held
+                subscription schema (0042–0046) and was never a security
+                boundary. RequireEntitlement itself is kept in the codebase.
+              */}
+              <Route element={<RequireFeature feature="interactionIntelligence" redirectTo="/dashboard" />}>
                 <Route path="/interaction-intelligence" element={<InteractionIntelligencePage />} />
               </Route>
               <Route path="/insights" element={<InsightsPage />} />
@@ -183,10 +192,12 @@ function App() {
               <Route path="/coming-soon/:slug" element={<ComingSoonPage />} />
 
               {/*
-                SIRILA Intelligence — launch scope: chat is enabled
-                (FEATURE_SIRILA_CHAT), Visual Insight is disabled
-                (FEATURE_VISUAL_INSIGHT) as a separate, independently
-                gated post-launch feature. See
+                SIRILA Intelligence — conversational chat is
+                'unavailable' (central feature-availability config): these
+                pages stay reachable to explain that and to keep existing
+                conversations and saved items viewable, but never offer
+                sending. Visual Insight (FEATURE_VISUAL_INSIGHT) stays
+                separately disabled. See
                 src/features/aiIntelligence/constants.ts.
               */}
               <Route element={<RequireAiPreview />}>
@@ -216,8 +227,11 @@ function App() {
               <Route element={<AdminShell />}>
                 <Route path="/admin" element={<AdminOverviewPage />} />
                 <Route path="/admin/users" element={<AdminUsersPage />} />
-                <Route path="/admin/plans" element={<AdminPlansPage />} />
-                <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
+                {/* Plan management and subscription views depend on the held 0042–0046 schema — hidden while payments are paused. */}
+                <Route element={<RequireFeature feature="payments" redirectTo="/admin" />}>
+                  <Route path="/admin/plans" element={<AdminPlansPage />} />
+                  <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
+                </Route>
                 <Route path="/admin/users/:userId" element={<AdminUserDetailPage />} />
                 <Route path="/admin/feature-usage" element={<AdminFeatureUsagePage />} />
                 <Route path="/admin/activity" element={<AdminActivityPage />} />

@@ -6,7 +6,8 @@ export type ActivityStatus = 'active' | 'inactive' | 'unknown'
 export interface AdminUserRow {
   id: string
   fullName: string
-  email: string
+  /** Null for accounts without an email address (profiles.email is nullable since 0027a). */
+  email: string | null
   createdAt: string
   onboardingCompleted: boolean
   onboardingCompletedAt: string | null

@@ -4,7 +4,7 @@ import type { AdminUserDetail, AdminUserRow, AdminUsersPageResult, AdminUsersQue
 interface AdminUserRowFields {
   id: string
   full_name: string
-  email: string
+  email: string | null
   created_at: string
   onboarding_completed: boolean
   onboarding_completed_at: string | null
@@ -23,7 +23,7 @@ function mapRow(row: AdminUserRowFields): AdminUserRow {
   return {
     id: row.id,
     fullName: row.full_name,
-    email: row.email,
+    email: row.email ?? null,
     createdAt: row.created_at,
     onboardingCompleted: row.onboarding_completed,
     onboardingCompletedAt: row.onboarding_completed_at,

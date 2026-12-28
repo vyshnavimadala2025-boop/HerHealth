@@ -14,12 +14,6 @@ export const DATA_CATEGORIES = [
 
 export type DataCategory = (typeof DATA_CATEGORIES)[number]['value']
 
-export interface DeletionOutcome {
-  category: DataCategory
-  success: boolean
-  error?: string
-}
-
 export const DELETE_ALL_CONFIRMATION_PHRASE = 'DELETE'
 
 /** The master delete-everything action stays disabled until this returns true. */

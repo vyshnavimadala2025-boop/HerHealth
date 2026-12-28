@@ -5,6 +5,16 @@ import { useInteractionCapture } from './useInteractionCapture'
 import { getBaselineSummary } from './baselineStore'
 import { setInteractionIntelligenceEnabled } from './consent'
 
+// The hook also requires Interaction Intelligence to be enabled in the
+// central feature-availability config (currently 'disabled'). The
+// consent-gating tests below exercise the hook as if the feature were
+// enabled; the final describe block proves the feature gate itself.
+const featureState = vi.hoisted(() => ({ enabled: true }))
+vi.mock('@/features/featureAvailability/featureAvailability', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/featureAvailability/featureAvailability')>()),
+  isFeatureEnabled: () => featureState.enabled,
+}))
+
 function pressKey(code: string) {
   window.dispatchEvent(new KeyboardEvent('keydown', { code }))
   window.dispatchEvent(new KeyboardEvent('keyup', { code }))
@@ -12,6 +22,7 @@ function pressKey(code: string) {
 
 beforeEach(() => {
   window.localStorage.clear()
+  featureState.enabled = true
 })
 
 afterEach(() => {
@@ -68,5 +79,19 @@ describe('useInteractionCapture — consent gating', () => {
     // A down with no matching "real" down (the repeat was ignored) pairs
     // with nothing, so no session summary should have been recorded.
     expect(getBaselineSummary().status).toBe('no-data')
+  })
+})
+
+describe('useInteractionCapture — central feature availability', () => {
+  it('records nothing while the feature is disabled, even if consent was previously granted on this device', () => {
+    featureState.enabled = false
+    setInteractionIntelligenceEnabled(true)
+    const { unmount } = renderHook(() => useInteractionCapture())
+
+    for (let i = 0; i < 5; i++) pressKey('KeyA')
+    unmount()
+
+    expect(getBaselineSummary().status).toBe('no-data')
+    expect(getBaselineSummary().sessionCount).toBe(0)
   })
 })

@@ -22,7 +22,12 @@ export type TrackingPreference = (typeof TRACKING_PREFERENCES)[number]['value']
 export interface Profile {
   id: string
   fullName: string
-  email: string
+  /**
+   * Nullable since 0027a_core_hardening.sql (D4): accounts created without an
+   * email address (e.g. phone or anonymous sign-in, if ever enabled) have no
+   * email on their profile. Never substitute a placeholder address.
+   */
+  email: string | null
   ageRange: AgeRange | null
   trackingPreferences: TrackingPreference[]
   onboardingCompleted: boolean

@@ -1,57 +1,55 @@
 import { Apple, ChevronDown, Dumbbell, Droplet, Heart, Moon, Scale, Sparkles, Waves } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { LifestyleFactorCard } from '@/features/lifestyleIntelligence/types'
+import UntrackedFactorsPanel, { type UntrackedFactor } from '@/components/shared/UntrackedFactorsPanel'
 import type { SourceStatus } from '@/components/shared/dataStateText'
 import { describeTrackedFactor } from '@/components/shared/dataStateText'
 import type { SleepSummary } from '@/features/sleepIntelligence/sleepCalculations'
 import type { NutritionSummary } from '@/features/nutritionCompanion/nutritionCalculations'
 import type { StressRecoverySummary } from '@/features/stressRecovery/stressRecoveryCalculations'
 
-const NOT_TRACKED = 'Not yet tracked'
-
 /**
  * Exercise, Mindfulness, Social Connection, and Work-Life Balance have no
- * dedicated tracked field anywhere in SIRILA today, so they stay
- * honestly "not yet tracked". Sleep, Nutrition, Hydration, and Stress are
- * built from LifestyleIntelligencePage's real Stage 3 data below.
+ * dedicated tracked field anywhere in SIRILA today. They're listed once as
+ * general context (UntrackedFactorsPanel) instead of expandable cards that
+ * read "Current consistency: Not yet tracked", which could be mistaken for
+ * zero. Sleep, Nutrition, Hydration, and Stress are built from
+ * LifestyleIntelligencePage's real Stage 3 data below.
  */
-const UNTRACKED_FACTORS: LifestyleFactorCard[] = [
+const UNTRACKED_FACTORS: UntrackedFactor[] = [
   {
     key: 'exercise',
     icon: Dumbbell,
-    title: 'Exercise',
-    description: 'Gentle, regular movement supports overall wellbeing.',
-    consistency: NOT_TRACKED,
-    observation: 'Short, frequent movement breaks can be as supportive as longer sessions.',
-    tracked: false,
+    label: 'Exercise',
+    caption: 'Short, frequent movement breaks can be as supportive as longer sessions.',
   },
   {
     key: 'mindfulness',
     icon: Sparkles,
-    title: 'Mindfulness',
-    description: 'A few quiet, present moments can support overall balance.',
-    consistency: NOT_TRACKED,
-    observation: 'Even a minute of slow, intentional breathing can shift how a moment feels.',
-    tracked: false,
+    label: 'Mindfulness',
+    caption: 'Even a minute of slow, intentional breathing can shift how a moment feels.',
   },
   {
     key: 'social-connection',
     icon: Heart,
-    title: 'Social Connection',
-    description: 'Meaningful connection with others supports emotional wellbeing.',
-    consistency: NOT_TRACKED,
-    observation: 'Even brief, genuine check-ins with people you care about can be grounding.',
-    tracked: false,
+    label: 'Social Connection',
+    caption: 'Even brief, genuine check-ins with people you care about can be grounding.',
   },
   {
     key: 'work-life-balance',
     icon: Scale,
-    title: 'Work-Life Balance',
-    description: 'Clear boundaries between work and rest support overall wellbeing.',
-    consistency: NOT_TRACKED,
-    observation: 'Small, protected pockets of downtime can help sustain balance over time.',
-    tracked: false,
+    label: 'Work-Life Balance',
+    caption: 'Small, protected pockets of downtime can help sustain balance over time.',
   },
 ]
+
+/** Where each tracked factor is actually logged in SIRILA. */
+const LOG_LINKS: Record<string, { label: string; href: string }> = {
+  sleep: { label: 'Open Sleep Intelligence', href: '/sleep-intelligence' },
+  nutrition: { label: 'Open Nutrition Companion', href: '/nutrition-companion' },
+  hydration: { label: 'Open Nutrition Companion', href: '/nutrition-companion' },
+  stress: { label: 'Open Stress & Recovery', href: '/stress-recovery' },
+}
 
 interface LifestyleFactorsSectionProps {
   sleepStatus: SourceStatus
@@ -127,7 +125,6 @@ function LifestyleFactorsSection({
       observation: 'Keeping water nearby throughout the day is a simple way to build the habit.',
       tracked: true,
     },
-    UNTRACKED_FACTORS[0],
     {
       key: 'stress',
       icon: Waves,
@@ -137,9 +134,6 @@ function LifestyleFactorsSection({
       observation: 'Small, repeatable moments of calm can support how you navigate stress over time.',
       tracked: true,
     },
-    UNTRACKED_FACTORS[1],
-    UNTRACKED_FACTORS[2],
-    UNTRACKED_FACTORS[3],
   ]
 
   const weeklyProgress: Record<string, string> = {
@@ -183,13 +177,27 @@ function LifestyleFactorsSection({
               </div>
               <div className="flex items-center justify-between text-caption">
                 <span className="text-muted-foreground">Weekly progress</span>
-                <span className="font-medium text-foreground">{weeklyProgress[factor.key] ?? NOT_TRACKED}</span>
+                <span className="font-medium text-foreground">{weeklyProgress[factor.key]}</span>
               </div>
               <p className="text-caption text-muted-foreground">{factor.observation}</p>
+              {LOG_LINKS[factor.key] && (
+                <Link
+                  to={LOG_LINKS[factor.key].href}
+                  className="w-fit text-caption font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {LOG_LINKS[factor.key].label} →
+                </Link>
+              )}
             </div>
           </details>
         ))}
       </div>
+      <UntrackedFactorsPanel
+        title="Not recorded in SIRILA yet"
+        description="There’s no way to log these in SIRILA yet, so nothing is shown for them — that’s not the same as zero."
+        factors={UNTRACKED_FACTORS}
+        columnsClassName="lg:grid-cols-4"
+      />
     </section>
   )
 }

@@ -8,7 +8,7 @@ import { WELLNESS_ITEMS } from '@/components/layout/wellnessCatalog'
 import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { heroNavLinkClass } from '@/components/layout/navLinkClass'
 import { useAuth } from '@/features/auth/useAuth'
-import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
+import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
 
 /**
  * Authenticated-app navbar. Renders nothing while auth status is
@@ -61,7 +61,7 @@ function AuthenticatedNav() {
           <NavLink to="/learn" className={heroNavLinkClass}>
             Learn
           </NavLink>
-          {FEATURE_SIRILA_CHAT && (
+          {SIRILA_CHAT_VISIBLE && (
             <NavLink to="/ai" className={heroNavLinkClass}>
               SIRILA Intelligence
             </NavLink>

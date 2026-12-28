@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Skeleton from '@/components/shared/Skeleton'
 
 export interface MetricCard {
@@ -10,6 +11,8 @@ export interface MetricCard {
   caption: string
   accentClassName: string
   tracked: boolean
+  /** Optional link to where this factor is actually recorded in SIRILA (e.g. when there isn't enough data yet). */
+  action?: { label: string; href: string }
 }
 
 interface MetricCardGridProps {
@@ -59,6 +62,14 @@ function MetricCardGrid({ status, cards, columnsClassName }: MetricCardGridProps
             <p className="text-caption text-muted-foreground">{card.trend}</p>
           </div>
           <p className="text-caption text-muted-foreground">{card.caption}</p>
+          {card.action && (
+            <Link
+              to={card.action.href}
+              className="mt-auto w-fit text-caption font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {card.action.label} →
+            </Link>
+          )}
         </div>
       ))}
     </div>

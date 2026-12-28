@@ -1,33 +1,36 @@
 import type { AiCapability } from '@/features/aiIntelligence/types'
+import { isFeatureEnabled, isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
 
 /**
- * Launch scope decision: SIRILA Intelligence conversational chat is
- * ENABLED for the initial production launch — an explicit product
- * decision, made with full knowledge of the item below, not a claim
- * that it's been resolved.
+ * SIRILA Intelligence conversational chat — now driven by the central
+ * feature-availability config (src/features/featureAvailability/
+ * featureAvailability.ts, key 'aiConversation'), not a local constant.
  *
- * KNOWN, ACCEPTED, STILL-OPEN GAP (found during the Phase 5
- * safety-wording audit, NOT fixed by this flag or anything else in this
- * codebase): the emergency-tier override in
- * supabase/migrations/0029_ai_send_message.sql substitutes a literal,
- * explicitly-unreviewed placeholder string ("[Placeholder — pending
- * clinical/legal sign-off, not approved emergency guidance] ...") for
- * any message classified emergency-tier. No later migration replaces
- * it — it is what ai_send_message() returns today, to real users, now
- * that this flag is true. Replacing it requires a new migration
- * carrying reviewed, approved wording (never invent that wording in
- * code) — out of scope for this change, which only touches this flag.
+ * Current decision: 'unavailable'. ai_send_message() (0029) returns only
+ * scripted test replies, and no AI provider or secure server-side
+ * implementation has been approved. The /ai pages stay reachable to say so
+ * honestly and to keep existing conversations, saved journal entries and
+ * remembered items viewable — but sending, starting conversations and the
+ * per-message write prompts are not offered.
  *
- * The Privacy Page journal-analysis contradiction (the other Phase 0
- * blocker) was confirmed resolved separately.
+ * - FEATURE_SIRILA_CHAT: true only when chat is fully enabled. Gates every
+ *   action that would call the chat backend.
+ * - SIRILA_CHAT_VISIBLE: true while the pages should be shown at all
+ *   ('enabled' or 'unavailable'). Gates nav links and routes.
+ *
+ * KNOWN, STILL-OPEN GAP (Phase 5 safety-wording audit — unchanged by this
+ * file): the emergency-tier override in
+ * supabase/migrations/0029_ai_send_message.sql substitutes an explicitly
+ * unreviewed placeholder string for emergency-tier messages. Replacing it
+ * requires a new migration carrying reviewed, approved wording (never
+ * invent that wording in code). It must be resolved before chat is enabled.
  *
  * Visual Insight (image upload/analysis) is a SEPARATE flag —
- * FEATURE_VISUAL_INSIGHT below — and remains disabled regardless of
- * this flag's state, developed further as a post-launch feature. It is
- * deliberately not bundled with this constant: the two features have no
- * UI coupling and no reason to share one on/off switch.
+ * FEATURE_VISUAL_INSIGHT below — and remains disabled regardless.
  */
-export const FEATURE_SIRILA_CHAT = true
+export const FEATURE_SIRILA_CHAT = isFeatureEnabled('aiConversation')
+
+export const SIRILA_CHAT_VISIBLE = isFeatureVisible('aiConversation')
 
 /**
  * Visual Insight — disabled for the initial launch. The full

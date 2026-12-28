@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { computeTimingSamples, summarizeTimingSamples, type TimedEvent } from './timingMath'
 import { recordSessionSummary } from './baselineStore'
 import { isInteractionIntelligenceEnabled } from './consent'
+import { isFeatureEnabled } from '@/features/featureAvailability/featureAvailability'
 
 const FLUSH_ON_EVENT_COUNT = 60
 
@@ -14,12 +15,16 @@ const FLUSH_ON_EVENT_COUNT = 60
  * touched, so there is no code path here that can see what was typed.
  * Flushes an aggregated session summary (never raw events) to
  * baselineStore periodically and on page unload/hide.
+ *
+ * Also requires the feature itself to be enabled in the central
+ * feature-availability config — prior consent stored on the device is not
+ * enough while Interaction Intelligence is disabled.
  */
 export function useInteractionCapture(): void {
   const bufferRef = useRef<TimedEvent[]>([])
 
   useEffect(() => {
-    if (!isInteractionIntelligenceEnabled()) return
+    if (!isFeatureEnabled('interactionIntelligence') || !isInteractionIntelligenceEnabled()) return
 
     const flush = () => {
       if (bufferRef.current.length === 0) return

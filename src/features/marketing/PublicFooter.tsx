@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { HeartPulse } from 'lucide-react'
 import AmbientOrb from '@/components/shared/AmbientOrb'
+import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
 
 interface FooterColumn {
   heading: string
@@ -12,7 +13,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Product',
     links: [
       { label: 'Daily Check-In', href: '/dashboard#checkin' },
-      { label: 'SIRILA Intelligence', href: '/ai' },
+      ...(SIRILA_CHAT_VISIBLE ? [{ label: 'SIRILA Intelligence', href: '/ai' }] : []),
       { label: 'Cycle Tracker', href: '/cycle-tracker' },
       { label: 'Wellness Insights', href: '/dashboard#insights' },
       { label: 'Private Journal', href: '/journal' },
