@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import dashboardHeroImage from '@/assets/images/herhealth-dashboard-hero.png'
+import { dashboardHero } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
 
 interface DashboardWelcomeHeroProps {
   firstName: string
@@ -40,8 +41,8 @@ function DashboardWelcomeHero({ firstName }: DashboardWelcomeHeroProps) {
       </div>
 
       <div className="animate-in fade-in duration-700 motion-reduce:animate-none">
-        <img
-          src={dashboardHeroImage}
+        <ResponsiveImage
+          image={dashboardHero}
           alt="An illustrated overlay of mood, energy, cycle, and sleep panels beside a woman checking in on her phone in a warm, calm setting"
           width={1672}
           height={941}

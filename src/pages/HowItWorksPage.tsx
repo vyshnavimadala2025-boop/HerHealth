@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
-import howItWorksImage from '@/assets/images/how-it-works-hero.png'
+import { howItWorksHero } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
 
 const STEPS = [
   {
@@ -47,8 +48,8 @@ function HowItWorksPage() {
 
       <figure className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-1 duration-500 motion-reduce:animate-none">
         <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
-          <img
-            src={howItWorksImage}
+          <ResponsiveImage
+            image={howItWorksHero}
             alt="Three moments in a SIRILA routine: journaling by candlelight, reviewing personal insights on the SIRILA app, and a quiet mindfulness practice"
             width={1672}
             height={941}

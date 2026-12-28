@@ -17,7 +17,8 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import AmbientOrb from '@/components/shared/AmbientOrb'
-import aboutImage from '@/assets/images/herhealth-about-hero.png'
+import { aboutHero } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
 
 const VALUE_POINTS: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -129,13 +130,13 @@ function AboutPage() {
 
         <div
           aria-hidden="true"
-          className="h-[360px] w-full animate-in fade-in bg-cover bg-[32%_30%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
-          style={{ backgroundImage: `url(${aboutImage})` }}
+          className="hero-bg h-[360px] w-full animate-in fade-in bg-cover bg-[32%_30%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
+          style={heroBackgroundStyle(aboutHero)}
         />
         <div
           aria-hidden="true"
-          className="hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[12%_34%] xl:bg-[18%_center]"
-          style={{ backgroundImage: `${HERO_OVERLAY}, url(${aboutImage})` }}
+          className="hero-bg hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[12%_34%] xl:bg-[18%_center]"
+          style={heroBackgroundStyle(aboutHero, HERO_OVERLAY)}
         />
       </section>
 

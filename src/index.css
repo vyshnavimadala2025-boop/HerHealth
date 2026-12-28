@@ -478,3 +478,20 @@
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
+
+/**
+ * Redesign M3 — responsive hero backgrounds (see heroBackgroundStyle()).
+ * JPEG first; browsers that understand typed image-set() get AVIF instead.
+ * The @supports gate matters: an unsupported image-set() inside a var()
+ * would be invalid at computed-value time and paint NO image at all.
+ */
+.hero-bg {
+  background-image: var(--hero-overlay, linear-gradient(transparent, transparent)), var(--hero-img-jpg);
+}
+@supports (background-image: image-set(url("x.avif") type("image/avif"))) {
+  .hero-bg {
+    background-image:
+      var(--hero-overlay, linear-gradient(transparent, transparent)),
+      image-set(var(--hero-img-avif) type("image/avif"), var(--hero-img-jpg) type("image/jpeg"));
+  }
+}

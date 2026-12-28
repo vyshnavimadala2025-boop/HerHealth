@@ -14,7 +14,8 @@ import {
 import { Button } from '@/components/ui/button'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
-import privacyImage from '@/assets/images/herhealth-privacy-personal-space.png'
+import { privacyPersonalSpace } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
 
 const PRINCIPLES: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -85,8 +86,8 @@ function PrivacyPage() {
 
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-700 delay-150 motion-reduce:animate-none">
             <div className="overflow-hidden rounded-2xl shadow-md">
-              <img
-                src={privacyImage}
+              <ResponsiveImage
+                image={privacyPersonalSpace}
                 alt="Woman relaxing comfortably on a sofa in a warm, private living room, looking at her phone — representing a calm personal space where her wellness information stays her own"
                 width={1672}
                 height={941}

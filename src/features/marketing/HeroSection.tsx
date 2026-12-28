@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import heroImage from '@/assets/images/banner landscape.png'
+import { bannerLandscape } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
 
 /**
  * The hero artwork (banner landscape.png) already carries the SIRILA
@@ -37,8 +38,11 @@ import heroImage from '@/assets/images/banner landscape.png'
 function HeroSection() {
   return (
     <section className="relative flex min-h-[calc(100svh-57px)] flex-col overflow-hidden bg-hero-panel">
-      <img
-        src={heroImage}
+      <ResponsiveImage
+        image={bannerLandscape}
+        width={1672}
+        height={941}
+        fetchPriority="high"
         alt="A woman smiling gently while checking in on her wellness using her phone, beside a calm sunset lake with a glowing lotus, with the SIRILA wordmark"
         className="absolute inset-0 size-full object-cover object-[26%_center] animate-hero-image-in motion-reduce:animate-none sm:object-[34%_center] lg:object-[46%_center]"
       />

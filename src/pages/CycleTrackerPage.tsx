@@ -10,7 +10,8 @@ import CycleOverview from '@/features/periods/CycleOverview'
 import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PeriodRecord } from '@/features/periods/types'
-import cycleTrackerImage from '@/assets/images/herhealth-cycle-tracker-hero.png'
+import { cycleTrackerHero } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
 
 const FEATURE_HIGHLIGHTS: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -62,8 +63,8 @@ function CycleTrackerPage() {
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[56fr_44fr] lg:items-center lg:gap-14 lg:py-20">
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
             <div className="overflow-hidden rounded-2xl shadow-md">
-              <img
-                src={cycleTrackerImage}
+              <ResponsiveImage
+                image={cycleTrackerHero}
                 alt="SIRILA cycle tracking calendar displayed on a phone in a calm personal wellness setting"
                 width={1536}
                 height={1024}

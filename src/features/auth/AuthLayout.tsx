@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { HeartPulse } from 'lucide-react'
-import authImage from '@/assets/images/herhealth-auth-wellness.png'
+import { authWellness } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
 
@@ -24,14 +25,14 @@ function AuthLayout({ children }: AuthLayoutProps) {
       <div
         role="img"
         aria-label="A woman using her phone in a calm, private wellness space"
-        className="h-[200px] w-full shrink-0 animate-in fade-in bg-cover bg-[66%_30%] duration-700 sm:h-[240px] lg:hidden"
-        style={{ backgroundImage: `url(${authImage})` }}
+        className="hero-bg h-[200px] w-full shrink-0 animate-in fade-in bg-cover bg-[66%_30%] duration-700 sm:h-[240px] lg:hidden"
+        style={heroBackgroundStyle(authWellness)}
       />
       <div
         role="img"
         aria-label="A woman using her phone in a calm, private wellness space"
-        className="hidden animate-in fade-in duration-700 lg:block lg:w-[56%] lg:shrink-0 lg:bg-cover lg:bg-[62%_18%]"
-        style={{ backgroundImage: `url(${authImage})` }}
+        className="hero-bg hidden animate-in fade-in duration-700 lg:block lg:w-[56%] lg:shrink-0 lg:bg-cover lg:bg-[62%_18%]"
+        style={heroBackgroundStyle(authWellness)}
       />
 
       <main className="relative flex flex-1 flex-col overflow-hidden bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[44%] lg:px-12 lg:py-10">

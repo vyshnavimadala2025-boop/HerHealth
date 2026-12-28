@@ -1,4 +1,6 @@
 import { Link, Outlet } from 'react-router-dom'
+import { Suspense } from 'react'
+import RouteFallback from '@/components/shared/RouteFallback'
 import { ShieldCheck } from 'lucide-react'
 import AdminSidebar from '@/components/layout/AdminSidebar'
 import AdminTopHeader from '@/components/layout/AdminTopHeader'
@@ -41,7 +43,9 @@ function AdminShell() {
         >
           <div className="mx-auto w-full max-w-6xl">
             <PageTransition>
-              <Outlet />
+              <Suspense fallback={<RouteFallback />}>
+                <Outlet />
+              </Suspense>
             </PageTransition>
           </div>
         </main>
