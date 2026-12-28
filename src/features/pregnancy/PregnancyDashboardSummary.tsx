@@ -1,4 +1,4 @@
-import { Heart, Sparkles } from 'lucide-react'
+import { Heart, Leaf } from 'lucide-react'
 import GrowthBloomSlot from '@/features/visuals/GrowthBloomSlot'
 import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
 import Skeleton from '@/components/shared/Skeleton'
@@ -65,7 +65,7 @@ function PregnancyDashboardSummary({ status, progress, wellnessScore }: Pregnanc
         </div>
 
         <div className="flex items-start gap-2.5 rounded-xl bg-muted/30 p-3">
-          <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Leaf className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <div>
             <p className="text-caption font-medium text-foreground">Today&apos;s self-care focus</p>
             <p className="text-caption text-muted-foreground">{content.wellnessFocus}</p>

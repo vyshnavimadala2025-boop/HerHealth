@@ -16,7 +16,10 @@ function setMatchMedia(matching: string[]) {
 }
 
 class ImmediateObserver {
-  constructor(private cb: IntersectionObserverCallback) {}
+  private cb: IntersectionObserverCallback
+  constructor(cb: IntersectionObserverCallback) {
+    this.cb = cb
+  }
   observe() {
     this.cb([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
   }

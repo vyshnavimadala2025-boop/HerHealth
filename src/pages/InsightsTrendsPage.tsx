@@ -5,11 +5,12 @@ import {
   Compass,
   Moon,
   NotebookPen,
-  Sparkles,
+  Lightbulb,
   Target,
   TrendingUp,
   Wind,
 } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
@@ -160,8 +161,9 @@ function InsightsTrendsPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="size-4 text-primary" aria-hidden="true" />
+                    <Lightbulb className="size-4 text-primary" aria-hidden="true" />
                     <CardTitle>Trend Highlights</CardTitle>
+                    <InsightProvenance kind="rule-based" className="ml-auto" />
                   </div>
                   <CardDescription>Deterministic, rule-based observations from your own recorded numbers — not an AI conclusion.</CardDescription>
                 </CardHeader>

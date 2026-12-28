@@ -1,4 +1,5 @@
 import { Heart } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import Skeleton from '@/components/shared/Skeleton'
 import type { HormoneSuggestion } from '@/features/hormoneBalance/hormoneInsightEngine'
@@ -9,10 +10,11 @@ interface WellnessSuggestionsProps {
 }
 
 /**
- * "AI Wellness Suggestions" per the spec — gentle, generic lifestyle
+ * Shown as "Wellness Suggestions" (redesign M6 dropped the former "AI"
+ * prefix — these are rule-based) — gentle, generic lifestyle
  * nudges only. Never diagnoses, never names a condition, never claims to
  * treat anything. Framed the same honest, rule-based way as every other
- * "AI"-labeled surface in SIRILA.
+ * insight surface in SIRILA.
  */
 function WellnessSuggestions({ status, suggestions }: WellnessSuggestionsProps) {
   return (
@@ -22,7 +24,8 @@ function WellnessSuggestions({ status, suggestions }: WellnessSuggestionsProps) 
           <div className="flex size-9 items-center justify-center rounded-full bg-blush text-blush-foreground">
             <Heart className="size-4" aria-hidden="true" />
           </div>
-          <CardTitle>AI Wellness Suggestions</CardTitle>
+          <CardTitle>Wellness Suggestions</CardTitle>
+          <InsightProvenance kind="rule-based" className="ml-auto" />
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">

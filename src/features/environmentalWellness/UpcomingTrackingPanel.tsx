@@ -1,4 +1,4 @@
-import { ClipboardList, Compass, LineChart, NotebookPen, Sparkles } from 'lucide-react'
+import { ClipboardList, Compass, LineChart, NotebookPen, CalendarRange } from 'lucide-react'
 
 const UPCOMING_SECTIONS = [
   {
@@ -21,7 +21,7 @@ const UPCOMING_SECTIONS = [
   },
   {
     key: 'weekly-environmental-summary',
-    icon: Sparkles,
+    icon: CalendarRange,
     title: 'Weekly Environmental Summary',
     description: 'Charts and trend indicators summarizing a week of logged environmental context.',
   },

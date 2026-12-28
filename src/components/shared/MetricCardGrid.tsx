@@ -58,7 +58,7 @@ function MetricCardGrid({ status, cards, columnsClassName }: MetricCardGridProps
           </div>
           <div>
             <p className="text-caption font-medium tracking-wide text-muted-foreground uppercase">{card.label}</p>
-            <p className="text-sm font-medium text-foreground">{card.status}</p>
+            <p className="metric text-sm font-medium text-foreground">{card.status}</p>
             <p className="text-caption text-muted-foreground">{card.trend}</p>
           </div>
           <p className="text-caption text-muted-foreground">{card.caption}</p>

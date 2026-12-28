@@ -1,4 +1,6 @@
-import { NotebookPen, ClipboardCheck, Smile, Zap, Target, Moon, HeartPulse, Flame, Compass, Sparkles } from 'lucide-react'
+import {
+  Lightbulb, NotebookPen, ClipboardCheck, Smile, Zap, Target, Moon, HeartPulse, Flame, Compass } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Link } from 'react-router-dom'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
@@ -337,7 +339,7 @@ function InsightsWeeklyPage() {
             <CardContent>
               {achievements.length === 0 ? (
                 <EmptyState
-                  icon={Sparkles}
+                  icon={Lightbulb}
                   title="Your first achievement is just around the corner"
                   description="Keep checking in, journaling, or making progress on a goal, and it'll appear here."
                 />
@@ -357,8 +359,9 @@ function InsightsWeeklyPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-primary" aria-hidden="true" />
-                  <CardTitle>AI Weekly Reflection</CardTitle>
+                  <Lightbulb className="size-4 text-primary" aria-hidden="true" />
+                  <CardTitle>Weekly Reflection</CardTitle>
+                  <InsightProvenance kind="rule-based" className="ml-auto" />
                 </div>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">

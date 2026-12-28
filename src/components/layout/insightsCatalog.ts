@@ -11,7 +11,7 @@ import {
   Printer,
   Share2,
   Smile,
-  Sparkles,
+  Lightbulb,
   Target,
   TrendingUp,
   Wind,
@@ -36,9 +36,9 @@ export interface InsightGroup {
 export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     key: 'ai',
-    label: 'AI Insights',
+    label: 'Pattern Insights',
     description: 'Rule-based, educational observations across every part of SIRILA you use.',
-    icon: Sparkles,
+    icon: Lightbulb,
     href: '/insights/ai',
   },
   {
@@ -51,7 +51,7 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     key: 'overview',
     label: 'Monthly Summary',
-    description: 'A premium, in-depth wellness report for the last 30 days — score, trends, and an AI reflection.',
+    description: 'A premium, in-depth wellness report for the last 30 days — score, trends, and a rule-based reflection.',
     icon: CalendarRange,
     href: '/insights/overview',
   },
@@ -96,12 +96,12 @@ export interface InsightCardConfig {
 
 /** Single source of truth for every card shown on the Insights landing page, grouped per INSIGHT_GROUPS. */
 export const INSIGHT_CARDS: InsightCardConfig[] = [
-  // AI Insights
+  // Pattern Insights (route stays /insights/ai)
   {
     key: 'ai-health-insights',
-    name: 'AI Health Insights',
+    name: 'Health Pattern Insights',
     description: 'Rule-based observations drawn from your recorded check-ins.',
-    icon: Sparkles,
+    icon: Lightbulb,
     group: 'ai',
   },
   // Weekly
@@ -116,7 +116,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
   {
     key: 'monthly-summary',
     name: 'Monthly Summary',
-    description: 'A premium wellness score, trends, and AI reflection for the last 30 days.',
+    description: 'A premium wellness score, trends, and a rule-based reflection for the last 30 days.',
     icon: CalendarRange,
     group: 'overview',
   },
@@ -191,7 +191,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
     key: 'personalized-suggestions',
     name: 'Personalized Suggestions',
     description: 'Gentle suggestions based on your recent patterns.',
-    icon: Sparkles,
+    icon: Lightbulb,
     group: 'recommendations',
     anchor: 'suggestions',
   },

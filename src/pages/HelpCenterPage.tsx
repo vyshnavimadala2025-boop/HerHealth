@@ -34,9 +34,9 @@ const HELP_TOPICS: HelpTopic[] = [
   },
   {
     key: 'ai-insights',
-    question: 'Are the "AI Insights" powered by real AI?',
+    question: 'Are SIRILA’s insights powered by AI?',
     answer:
-      'The insights across SIRILA are deterministic, rule-based observations about the information you have personally recorded — not output from a machine-learning model. They are labeled honestly as pattern-based observations for exactly this reason.',
+      'The insights across SIRILA are deterministic, rule-based observations about the information you have personally recorded — not output from a machine-learning model. That’s why every insight is labeled “Rule-based”, and none is labeled as AI.',
   },
   {
     key: 'local-only-tools',

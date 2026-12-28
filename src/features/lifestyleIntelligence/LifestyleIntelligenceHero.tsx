@@ -14,7 +14,7 @@ function LifestyleIntelligenceHero() {
         <h1 className="text-title font-display text-foreground">Lifestyle Intelligence</h1>
         <p className="max-w-md text-body text-muted-foreground">
           Discover how your everyday lifestyle and surroundings may influence your overall
-          wellness through thoughtful tracking and AI-powered observations.
+          wellness through thoughtful tracking and rule-based observations.
         </p>
         <p className="text-caption text-muted-foreground">
           Educational only. SIRILA never diagnoses illness, offers medical advice, or predicts

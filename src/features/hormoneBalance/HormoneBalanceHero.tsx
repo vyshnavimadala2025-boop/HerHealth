@@ -14,7 +14,7 @@ function HormoneBalanceHero() {
         <h1 className="text-title font-display text-foreground">Hormone Balance</h1>
         <p className="max-w-md text-body text-muted-foreground">
           Understand your body&apos;s natural hormonal patterns through daily wellness tracking,
-          educational insights, and AI-powered observations.
+          educational insights, and rule-based observations.
         </p>
         <p className="text-caption text-muted-foreground">
           Educational and wellness-focused only. SIRILA never diagnoses conditions, predicts

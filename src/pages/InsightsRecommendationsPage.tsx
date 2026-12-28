@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Baby, Compass, Feather, HeartPulse, Sparkles, Target, TrendingUp, Waves, Wind } from 'lucide-react'
+import { Baby, Compass, Feather, HeartPulse, Lightbulb, Target, TrendingUp, Waves, Wind } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import PageHeader from '@/components/shared/PageHeader'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
@@ -49,9 +50,10 @@ function InsightsRecommendationsPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
-                <Sparkles className="size-4" aria-hidden="true" />
+                <Lightbulb className="size-4" aria-hidden="true" />
               </div>
               <CardTitle>Personalized Suggestions</CardTitle>
+              <InsightProvenance kind="rule-based" className="ml-auto" />
             </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 text-sm">

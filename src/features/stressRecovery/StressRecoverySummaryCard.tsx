@@ -1,4 +1,4 @@
-import { CalendarCheck, HeartHandshake, Sparkles, TrendingUp, Waves } from 'lucide-react'
+import { CalendarCheck, HeartHandshake, Lightbulb, TrendingUp, Waves } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import EmptyState from '@/components/shared/EmptyState'
 import MetricCardGrid, { type MetricCard } from '@/components/shared/MetricCardGrid'
@@ -80,7 +80,7 @@ function StressRecoverySummaryCard({ status, summary, chartEntries, sleepObserva
     },
     {
       key: 'recent-recovery',
-      icon: Sparkles,
+      icon: Lightbulb,
       label: 'Most recent recovery level',
       status: optionLabel(RECOVERY_LEVEL_OPTIONS, summary.recentRecoveryLevel),
       trend: 'Latest recorded entry',
@@ -146,7 +146,7 @@ function StressRecoverySummaryCard({ status, summary, chartEntries, sleepObserva
             </div>
             {sleepObservation && (
               <div className="flex items-start gap-2 rounded-lg bg-support/25 p-2.5">
-                <Sparkles className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
                 <p className="text-sm text-foreground">{sleepObservation}</p>
               </div>
             )}

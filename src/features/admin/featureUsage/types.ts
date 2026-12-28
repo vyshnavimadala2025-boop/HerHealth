@@ -59,7 +59,7 @@ export const UNTRACKED_FEATURES: { key: string; label: string; reason: string }[
     label: 'Health Trends',
     reason: 'Computed from other features’ data — no table of its own',
   },
-  { key: 'ai_health_insights', label: 'AI Health Insights', reason: 'Computed client-side — no table of its own' },
+  { key: 'ai_health_insights', label: 'Health Pattern Insights', reason: 'Computed client-side — no table of its own' },
   { key: 'weekly_summary', label: 'Weekly Summary', reason: 'Computed client-side — no table of its own' },
   { key: 'monthly_overview', label: 'Monthly Overview', reason: 'Computed client-side — no table of its own' },
   {

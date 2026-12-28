@@ -3,10 +3,11 @@ import {
   CalendarHeart,
   ClipboardCheck,
   Heart,
-  Sparkles,
+  Lightbulb,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import Skeleton from '@/components/shared/Skeleton'
 import type { Insight, InsightCategory, InsightPriority } from '@/features/insights/types'
@@ -16,7 +17,7 @@ const CATEGORY_ICONS: Record<InsightCategory, LucideIcon> = {
   mood: Heart,
   energy: Zap,
   cycle: CalendarHeart,
-  general: Sparkles,
+  general: Lightbulb,
 }
 
 const PRIORITY_STYLES: Record<InsightPriority, string> = {
@@ -36,9 +37,10 @@ function WellnessInsightsCard({ status, insights }: WellnessInsightsCardProps) {
       <CardHeader>
         <div className="flex items-center gap-2">
           <div className="flex size-9 items-center justify-center rounded-full bg-accent text-accent-foreground">
-            <Sparkles className="size-4" aria-hidden="true" />
+            <Lightbulb className="size-4" aria-hidden="true" />
           </div>
           <CardTitle>Wellness Insights</CardTitle>
+          <InsightProvenance kind="rule-based" className="ml-auto" />
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">

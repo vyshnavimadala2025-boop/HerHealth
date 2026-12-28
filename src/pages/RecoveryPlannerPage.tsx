@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Feather, Sparkles } from 'lucide-react'
+import { Feather, Lightbulb } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { useGoalsData } from '@/features/goals/useGoalsData'
@@ -65,7 +65,7 @@ function RecoveryPlannerPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Sparkles className="size-4 text-primary" aria-hidden="true" />
+            <Lightbulb className="size-4 text-primary" aria-hidden="true" />
             <CardTitle>Your Recovery Focus</CardTitle>
           </div>
           <CardDescription>Based only on what you&apos;ve tracked in Sleep Intelligence and Stress &amp; Recovery.</CardDescription>

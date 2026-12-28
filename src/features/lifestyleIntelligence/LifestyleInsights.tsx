@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import Skeleton from '@/components/shared/Skeleton'
 import type { LifestyleInsight } from '@/features/lifestyleIntelligence/lifestyleInsightEngine'
@@ -9,7 +10,8 @@ interface LifestyleInsightsProps {
 }
 
 /**
- * "AI Lifestyle Insights" per the feature spec — in practice the same
+ * Shown as "Lifestyle Insights" (redesign M6: the former "AI" prefix was
+ * dropped — this was never AI). The same
  * deterministic, rule-based pattern used everywhere else in SIRILA,
  * never a real model call. Every message already ends with "Educational
  * observation only." from the insight engine itself.
@@ -20,9 +22,10 @@ function LifestyleInsights({ status, insights }: LifestyleInsightsProps) {
       <CardHeader>
         <div className="flex items-center gap-2">
           <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
-            <Sparkles className="size-4" aria-hidden="true" />
+            <Lightbulb className="size-4" aria-hidden="true" />
           </div>
-          <CardTitle>AI Lifestyle Insights</CardTitle>
+          <CardTitle>Lifestyle Insights</CardTitle>
+          <InsightProvenance kind="rule-based" className="ml-auto" />
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">
@@ -44,7 +47,7 @@ function LifestyleInsights({ status, insights }: LifestyleInsightsProps) {
                   className="flex gap-3 rounded-xl border border-border bg-gradient-to-br from-lavender/30 to-transparent p-3.5 transition-shadow hover:shadow-sm"
                 >
                   <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-card text-primary">
-                    <Sparkles className="size-3.5" aria-hidden="true" />
+                    <Lightbulb className="size-3.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="font-medium text-foreground">{insight.title}</p>
