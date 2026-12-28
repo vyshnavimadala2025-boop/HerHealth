@@ -16,9 +16,9 @@ import ProgressRing from '@/components/shared/ProgressRing'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
-import CycleHalo2D from '@/features/visuals/CycleHalo2D'
+import CycleHaloSlot from '@/features/visuals/CycleHaloSlot'
 import MoodTide2D from '@/features/visuals/MoodTide2D'
-import GrowthBloom2D from '@/features/visuals/GrowthBloom2D'
+import GrowthBloomSlot from '@/features/visuals/GrowthBloomSlot'
 import InsightProvenance from '@/components/shared/InsightProvenance'
 import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
 import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
@@ -274,10 +274,10 @@ function DesignSystemPage() {
         <p className="eyebrow text-attention-foreground">Illustrative example — not real data</p>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <CycleHalo2D model={exampleHalo} />
+            <CycleHaloSlot model={exampleHalo} />
           </div>
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <GrowthBloom2D model={exampleBloom} />
+            <GrowthBloomSlot model={exampleBloom} />
             <p className="text-caption text-muted-foreground">Growth Bloom · week 22</p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm md:col-span-2">

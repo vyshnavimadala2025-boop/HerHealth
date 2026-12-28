@@ -55,7 +55,7 @@ function DashboardCycleCard({
           <div className="flex items-center gap-5">
           {(() => {
             const halo = buildCycleHaloModel(records, getLocalDateString())
-            return halo ? <CycleHaloSlot model={halo} size={132} showLegend={false} className="hidden shrink-0 sm:grid" /> : null
+            return halo ? <CycleHaloSlot model={halo} size={132} showLegend={false} className="hidden shrink-0 sm:flex" /> : null
           })()}
           <div className="flex flex-1 flex-col gap-2">
             <p>Last period started on {formatFriendlyDate(latest.startDate)}.</p>

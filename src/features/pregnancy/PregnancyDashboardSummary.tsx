@@ -1,6 +1,5 @@
 import { Heart, Sparkles } from 'lucide-react'
-import SceneSlot from '@/features/visuals/SceneSlot'
-import GrowthBloom2D from '@/features/visuals/GrowthBloom2D'
+import GrowthBloomSlot from '@/features/visuals/GrowthBloomSlot'
 import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
 import Skeleton from '@/components/shared/Skeleton'
 import ProgressRing from '@/components/shared/ProgressRing'
@@ -44,7 +43,7 @@ function PregnancyDashboardSummary({ status, progress, wellnessScore }: Pregnanc
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
       <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:flex-row sm:items-center lg:col-span-8">
-        <SceneSlot className="shrink-0 self-center" twin={<GrowthBloom2D model={buildGrowthBloomModel(progress)} size={180} />} />
+        <GrowthBloomSlot className="shrink-0 self-center" model={buildGrowthBloomModel(progress)} size={180} />
         <div className="flex flex-1 flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-primary">

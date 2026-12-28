@@ -11,8 +11,13 @@ export interface SceneLifecycle {
 }
 
 interface SceneSlotProps {
-  /** Canonical 2D/SVG view — always rendered, always in the accessibility tree. */
-  twin: ReactNode
+  /**
+   * Canonical 2D/SVG view — always rendered, always in the accessibility
+   * tree. Pass a function to receive `sceneVisible` and hide only the parts
+   * the 3D layer replaces (e.g. keep a dial's centre text, hide its ring);
+   * a plain node is cross-faded out as a whole.
+   */
+  twin: ReactNode | ((sceneVisible: boolean) => ReactNode)
   /** Optional 3D layer (a React.lazy scene). Never receives focus; aria-hidden. */
   scene?: (lifecycle: SceneLifecycle) => ReactNode
   className?: string
@@ -25,8 +30,9 @@ interface SceneSlotProps {
  * reduced-motion users, low-end devices and small screens get. A 3D scene
  * is only mounted when useSceneMode() allows it AND the slot is on screen;
  * its chunk loads lazily, and any error or lost WebGL context drops back
- * to the twin. Both layers share one grid cell, so the twin's size defines
- * the box and swapping never shifts layout. When the scene is ready the
+ * to the twin. The scene layer is absolutely positioned over the twin, so
+ * the twin alone defines the box (a canvas's intrinsic 300px width can't
+ * stretch it) and swapping never shifts layout. When the scene is ready the
  * twin fades to transparent but stays in the DOM, so its text remains the
  * accessible content.
  */
@@ -59,20 +65,20 @@ function SceneSlot({ twin, scene, className }: SceneSlotProps) {
   const sceneVisible = showScene && ready
 
   return (
-    <div ref={ref} className={cn('grid', className)}>
+    <div ref={ref} className={cn('relative', className)}>
       <div
         className={cn(
-          '[grid-area:1/1] transition-opacity duration-500 ease-soft',
-          sceneVisible ? 'opacity-0' : 'opacity-100',
+          'relative z-10 transition-opacity duration-500 ease-soft',
+          typeof twin !== 'function' && sceneVisible ? 'opacity-0' : 'opacity-100',
         )}
       >
-        {twin}
+        {typeof twin === 'function' ? twin(sceneVisible) : twin}
       </div>
       {showScene && scene && (
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none [grid-area:1/1] transition-opacity duration-700 ease-soft',
+            'pointer-events-none absolute inset-0 z-0 transition-opacity duration-700 ease-soft',
             sceneVisible ? 'opacity-100' : 'opacity-0',
           )}
         >
