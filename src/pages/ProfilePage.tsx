@@ -7,6 +7,7 @@ import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import AiConsentSettings from '@/features/aiIntelligence/AiConsentSettings'
 import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
+import AppearanceSettings from '@/features/theme/AppearanceSettings'
 
 function ProfilePage() {
   // Remounts the profile summary after wellness data is deleted, so the reset
@@ -25,6 +26,7 @@ function ProfilePage() {
 
       <div id="account-settings" className="flex scroll-mt-24 flex-col gap-6">
         <ProfileInfoForm key={profileVersion} />
+        <AppearanceSettings />
         <ChangePasswordForm />
         <AccountSection />
       </div>

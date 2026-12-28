@@ -30,6 +30,13 @@ const colorTokens = [
   { swatchClass: 'bg-destructive', label: 'Destructive' },
 ] as const
 
+const phaseTokens = [
+  { swatchClass: 'bg-phase-menstrual text-phase-menstrual-foreground', label: 'Menstrual' },
+  { swatchClass: 'bg-phase-follicular text-phase-follicular-foreground', label: 'Follicular' },
+  { swatchClass: 'bg-phase-ovulatory text-phase-ovulatory-foreground', label: 'Ovulatory' },
+  { swatchClass: 'bg-phase-luteal text-phase-luteal-foreground', label: 'Luteal' },
+] as const
+
 const shadowLevels = [
   { shadowClass: 'shadow-xs', label: 'xs' },
   { shadowClass: 'shadow-sm', label: 'sm' },
@@ -72,6 +79,21 @@ function DesignSystemPage() {
             </div>
           ))}
         </div>
+        <h3 className="mt-2 text-body-lg font-display">Cycle phases</h3>
+        <p className="max-w-xl text-caption text-muted-foreground">
+          Semantic aliases over the existing palette (no new hues). Every foreground/background pair is
+          checked against WCAG AA in both themes by <code className="text-foreground">src/styles/tokenContrast.test.ts</code>.
+        </p>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {phaseTokens.map((token) => (
+            <div
+              key={token.label}
+              className={`${token.swatchClass} flex h-16 items-center justify-center rounded-lg text-sm font-medium`}
+            >
+              {token.label}
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -82,6 +104,12 @@ function DesignSystemPage() {
           <p className="text-body-lg">Body large</p>
           <p className="text-body">Body</p>
           <p className="text-caption text-muted-foreground">Caption</p>
+          <p className="eyebrow text-muted-foreground">Eyebrow · Rule-based · Last 28 days</p>
+          <div className="flex items-baseline gap-6">
+            <p className="metric text-metric-xl font-light">28</p>
+            <p className="metric text-metric font-medium">72%</p>
+            <p className="text-caption text-muted-foreground">Metric numerals are tabular — digits never shift as values change.</p>
+          </div>
         </div>
       </section>
 
@@ -96,6 +124,11 @@ function DesignSystemPage() {
               {level.label}
             </div>
           ))}
+        </div>
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blush via-lavender to-support p-6">
+          <div className="surface-glass rounded-xl p-4 text-caption text-foreground">
+            <code>surface-glass</code> — the single theme-aware glass tier.
+          </div>
         </div>
       </section>
 
@@ -206,8 +239,13 @@ function DesignSystemPage() {
           <code className="text-foreground">motion-reduce:animate-none</code>, and the app additionally
           disables all animation/transition duration globally under{' '}
           <code className="text-foreground">prefers-reduced-motion: reduce</code> (see{' '}
-          <code className="text-foreground">src/index.css</code>). No page-transition library, no
-          parallax, no particle effects.
+          <code className="text-foreground">src/index.css</code>). No parallax on text, no confetti.
+        </p>
+        <p className="max-w-xl text-caption text-muted-foreground">
+          Tempo tokens: <code className="text-foreground">--dur-instant</code> 120ms ·{' '}
+          <code className="text-foreground">--dur-quick</code> 200ms · <code className="text-foreground">--dur-base</code>{' '}
+          320ms · <code className="text-foreground">--dur-slow</code> 600ms; easings{' '}
+          <code className="text-foreground">ease-soft</code> and <code className="text-foreground">ease-calm</code>.
         </p>
       </section>
     </div>
