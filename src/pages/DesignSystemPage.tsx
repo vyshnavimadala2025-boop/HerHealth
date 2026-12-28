@@ -1,3 +1,4 @@
+import type React from 'react'
 import { CalendarHeart, FlaskConical, HeartPulse } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -24,6 +25,8 @@ import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
 import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
 import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
 import ThemeSwitcher from '@/features/theme/ThemeSwitcher'
+import WomanLineArt from '@/components/brand/WomanLineArt'
+import { LINE_ART, LINE_ART_VARIANTS } from '@/components/brand/lineArtVariants'
 
 const colorTokens = [
   { swatchClass: 'bg-primary', label: 'Primary (plum)' },
@@ -259,6 +262,33 @@ function DesignSystemPage() {
         </div>
       </section>
 
+
+
+      <section className="flex flex-col gap-6">
+        <div>
+          <h2 className="text-heading font-display">Woman line art</h2>
+          <p className="max-w-xl text-caption text-muted-foreground">
+            Editorial continuous-line outlines in <code className="text-foreground">currentColor</code>. Strokes draw
+            in once, then may breathe gently; with reduced motion they render complete and still. Decorative by
+            default (<code className="text-foreground">aria-hidden</code>).
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          {LINE_ART_VARIANTS.map((variant, i) => (
+            <figure
+              key={variant}
+              className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 shadow-sm"
+              style={{ '--line-accent': 'var(--hero-panel-accent)' } as React.CSSProperties}
+            >
+              <WomanLineArt variant={variant} motion="draw-breathe" delayMs={i * 120} className="h-48 w-auto text-primary" />
+              <figcaption className="text-center">
+                <p className="text-sm font-medium text-foreground">{variant}</p>
+                <p className="text-caption text-muted-foreground">{LINE_ART[variant].surfaces.join(' · ')}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3">

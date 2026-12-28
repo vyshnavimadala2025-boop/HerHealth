@@ -7,14 +7,14 @@
  * data, so it intentionally survives sign-out (unlike consent/session
  * state, which useLogout clears).
  *
- * Default is 'light' so no existing user's appearance changes until they
- * opt in; 'system' follows prefers-color-scheme.
+ * Default is 'system' (follows prefers-color-scheme) per the M2 brief; a
+ * stored 'light' / 'dark' choice overrides it.
  */
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'sirila-theme'
-export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'light'
+export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'system'
 
 const VALID: readonly ThemePreference[] = ['light', 'dark', 'system']
 

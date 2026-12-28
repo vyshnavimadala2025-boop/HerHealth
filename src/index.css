@@ -495,3 +495,55 @@
       image-set(var(--hero-img-avif) type("image/avif"), var(--hero-img-jpg) type("image/jpeg"));
   }
 }
+
+/**
+ * Redesign M2 — WomanLineArt motion primitives (CSS-only, zero deps).
+ *
+ * .line-art-draw: each <path> has pathLength="1", so a dash of 1 with an
+ *   offset of 1 hides it; animating the offset to 0 "draws" the stroke.
+ *   Strokes are staggered by --line-art-i, after --line-art-delay.
+ * .line-art-breathe: after drawing, a barely-perceptible 6s float.
+ * Reduced motion: no dash at all and no animation — the outline is crisp
+ *   and complete from the first frame (not merely sped up).
+ */
+@keyframes line-art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes line-art-breathe {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1.5%) rotate(-0.6deg);
+  }
+}
+
+.line-art-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: line-art-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--line-art-delay, 0ms) + var(--line-art-i, 0) * 140ms);
+}
+
+.line-art-breathe {
+  transform-origin: 50% 90%;
+  animation: line-art-breathe var(--dur-ambient, 6s) ease-in-out 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-art-draw path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .line-art-breathe {
+    animation: none;
+  }
+}

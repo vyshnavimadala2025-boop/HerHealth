@@ -1,9 +1,10 @@
-import { lazy } from 'react'
+import { lazy, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { HeartPulse, Leaf, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import SceneSlot from '@/features/visuals/SceneSlot'
 import LivingOrb2D from '@/features/visuals/LivingOrb2D'
+import WomanLineArt from '@/components/brand/WomanLineArt'
 
 const LivingOrbScene = lazy(() => import('@/features/visuals/three/LivingOrbScene'))
 
@@ -78,10 +79,19 @@ function HeroSection() {
           </div>
         </div>
 
-        <div className="order-1 mx-auto w-full max-w-[13rem] sm:max-w-sm lg:order-2 lg:max-w-none">
+        <div className="relative order-1 mx-auto w-full max-w-[13rem] sm:max-w-sm lg:order-2 lg:max-w-none">
           <SceneSlot
             twin={<LivingOrb2D />}
             scene={(lifecycle) => <LivingOrbScene lifecycle={lifecycle} />}
+          />
+          {/* Editorial contour in front of the orb (redesign M2): decorative, theme-independent on this dark panel. */}
+          <WomanLineArt
+            variant="hero-poise"
+            motion="draw-breathe"
+            delayMs={500}
+            strokeWidth={1.5}
+            className="pointer-events-none absolute inset-x-0 top-[6%] z-20 mx-auto h-[88%] w-auto text-hero-panel-foreground/85"
+            style={{ '--line-accent': 'var(--peach)' } as CSSProperties}
           />
         </div>
       </div>

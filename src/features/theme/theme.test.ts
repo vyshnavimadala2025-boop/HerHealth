@@ -21,15 +21,15 @@ function memoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe('theme preference', () => {
-  it('defaults to light so existing users see no change until they opt in', () => {
-    expect(DEFAULT_THEME_PREFERENCE).toBe('light')
-    expect(readThemePreference(memoryStorage())).toBe('light')
-    expect(readThemePreference(undefined)).toBe('light')
+  it('defaults to system (follows the OS) when nothing valid is stored', () => {
+    expect(DEFAULT_THEME_PREFERENCE).toBe('system')
+    expect(readThemePreference(memoryStorage())).toBe('system')
+    expect(readThemePreference(undefined)).toBe('system')
   })
 
   it('rejects unknown stored values instead of trusting them', () => {
-    expect(parseThemePreference('neon')).toBe('light')
-    expect(parseThemePreference(42)).toBe('light')
+    expect(parseThemePreference('neon')).toBe('system')
+    expect(parseThemePreference(42)).toBe('system')
     expect(parseThemePreference('dark')).toBe('dark')
   })
 
@@ -49,7 +49,7 @@ describe('theme preference', () => {
         throw new Error('denied')
       },
     }
-    expect(readThemePreference(throwing)).toBe('light')
+    expect(readThemePreference(throwing)).toBe('system')
     expect(() => writeThemePreference(throwing, 'dark')).not.toThrow()
   })
 
