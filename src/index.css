@@ -81,6 +81,11 @@
   --scene-fill: oklch(0.86 0.05 325);
   --scene-fog: oklch(0.975 0.008 55);
 
+  /* Lotus emblem gold — rich antique gold (light mode). */
+  --lotus-gold-1: oklch(0.56 0.09 74);
+  --lotus-gold-2: oklch(0.7 0.105 80);
+  --lotus-gold-3: oklch(0.84 0.085 88);
+
   color-scheme: light;
 }
 
@@ -129,6 +134,11 @@
   --scene-key-light: oklch(0.9 0.03 325);
   --scene-fill: oklch(0.45 0.08 325);
   --scene-fog: oklch(0.17 0.014 40);
+
+  /* Lotus emblem gold — luminous champagne gold (dark mode). */
+  --lotus-gold-1: oklch(0.74 0.08 80);
+  --lotus-gold-2: oklch(0.86 0.075 86);
+  --lotus-gold-3: oklch(0.95 0.04 92);
 
   color-scheme: dark;
 }
@@ -544,6 +554,92 @@
     animation: none;
   }
   .line-art-breathe {
+    animation: none;
+  }
+}
+
+/* Champagne gold on surfaces that are dark in every theme (the landing hero panel). */
+.lotus-tone-luminous {
+  --lotus-gold-1: oklch(0.74 0.08 80);
+  --lotus-gold-2: oklch(0.86 0.075 86);
+  --lotus-gold-3: oklch(0.95 0.04 92);
+}
+
+/**
+ * SIRILA Lotus Woman Profile — entrance bloom + float (CSS only).
+ * Layers (--lotus-i, back to front) first trace their outline (pathLength
+ * dash), then bloom into the gold fill; afterwards the emblem floats.
+ * Reduced motion: filled, outlined and still from the first frame.
+ */
+@keyframes lotus-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lotus-fill {
+  from {
+    fill-opacity: 0;
+  }
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes lotus-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2%);
+  }
+}
+
+.lotus-bloom g[data-layer] > g > path:first-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    lotus-trace 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    lotus-fill 0.9s ease-out forwards;
+  animation-delay:
+    calc(var(--lotus-delay, 0ms) + var(--lotus-i, 0) * 260ms),
+    calc(var(--lotus-delay, 0ms) + var(--lotus-i, 0) * 260ms + 900ms);
+}
+
+.lotus-bloom .lotus-sheen {
+  opacity: 0;
+  animation: lotus-fill 0.9s ease-out forwards;
+  animation-name: lotus-sheen-in;
+  animation-delay: calc(var(--lotus-delay, 0ms) + 2.2s);
+}
+
+@keyframes lotus-sheen-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.lotus-float {
+  animation: lotus-float 7s ease-in-out calc(var(--lotus-delay, 0ms) + 2.6s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus-bloom g[data-layer] > g > path:first-child {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    animation: none;
+  }
+  .lotus-bloom .lotus-sheen {
+    opacity: 1;
+    animation: none;
+  }
+  .lotus-float {
     animation: none;
   }
 }

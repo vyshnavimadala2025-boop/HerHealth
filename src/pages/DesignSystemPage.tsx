@@ -26,6 +26,7 @@ import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
 import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
 import ThemeSwitcher from '@/features/theme/ThemeSwitcher'
 import WomanLineArt from '@/components/brand/WomanLineArt'
+import SirilaLotusProfile2D from '@/components/brand/SirilaLotusProfile2D'
 import { LINE_ART, LINE_ART_VARIANTS } from '@/components/brand/lineArtVariants'
 
 const colorTokens = [
@@ -262,7 +263,26 @@ function DesignSystemPage() {
         </div>
       </section>
 
-
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-heading font-display">Lotus Woman Profile emblem</h2>
+          <p className="max-w-xl text-caption text-muted-foreground">
+            One canonical geometry shared by the 2D SVG and the 3D extrusion. Antique gold in light mode, champagne
+            gold in dark mode (and on always-dark surfaces via <code className="text-foreground">lotus-tone-luminous</code>).
+            Blooms in, then floats; static with reduced motion.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <figure className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <SirilaLotusProfile2D className="mx-auto block h-auto w-full max-w-sm" />
+            <figcaption className="mt-2 text-center text-caption text-muted-foreground">Theme surface</figcaption>
+          </figure>
+          <figure className="lotus-tone-luminous rounded-2xl bg-hero-panel p-6 shadow-sm">
+            <SirilaLotusProfile2D delayMs={200} className="mx-auto block h-auto w-full max-w-sm" />
+            <figcaption className="mt-2 text-center text-caption text-hero-panel-foreground/70">Hero panel (luminous)</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section className="flex flex-col gap-6">
         <div>

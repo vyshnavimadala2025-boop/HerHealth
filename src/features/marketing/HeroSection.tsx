@@ -1,12 +1,7 @@
-import { lazy, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { HeartPulse, Leaf, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import SceneSlot from '@/features/visuals/SceneSlot'
-import LivingOrb2D from '@/features/visuals/LivingOrb2D'
-import WomanLineArt from '@/components/brand/WomanLineArt'
-
-const LivingOrbScene = lazy(() => import('@/features/visuals/three/LivingOrbScene'))
+import SirilaLotusSlot from '@/features/visuals/SirilaLotusSlot'
 
 const WORDMARK = 'SIRILA'
 
@@ -26,8 +21,10 @@ const PILLARS = [
 /**
  * Landing hero (redesign M5). Real HTML heading and copy (previously baked
  * into a 2.2 MB image and invisible to screen readers and translation),
- * with the S0 Living Orb: a lazy WebGL scene on capable desktops, a CSS
- * orb everywhere else (reduced motion, mobile, no WebGL, Save-Data).
+ * with the S0 SIRILA Lotus Woman Profile emblem: an extruded brushed-gold
+ * WebGL scene on capable desktops, the identical 2D SVG everywhere else
+ * (reduced motion, mobile, no WebGL, Save-Data). Both draw one canonical
+ * geometry (components/brand/sirilaLotusProfileGeometry.ts).
  */
 function HeroSection() {
   return (
@@ -79,20 +76,17 @@ function HeroSection() {
           </div>
         </div>
 
-        <div className="relative order-1 mx-auto w-full max-w-[13rem] sm:max-w-sm lg:order-2 lg:max-w-none">
-          <SceneSlot
-            twin={<LivingOrb2D />}
-            scene={(lifecycle) => <LivingOrbScene lifecycle={lifecycle} />}
+        <div className="lotus-tone-luminous relative order-1 mx-auto w-full max-w-[18rem] sm:max-w-md lg:order-2 lg:max-w-none">
+          {/* Soft gold halo behind the emblem (decorative). */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[-8%] -z-10"
+            style={{
+              background:
+                'radial-gradient(50% 50% at 50% 55%, color-mix(in oklch, var(--lotus-gold-2), transparent 82%) 0%, transparent 72%)',
+            }}
           />
-          {/* Editorial contour in front of the orb (redesign M2): decorative, theme-independent on this dark panel. */}
-          <WomanLineArt
-            variant="hero-poise"
-            motion="draw-breathe"
-            delayMs={500}
-            strokeWidth={1.5}
-            className="pointer-events-none absolute inset-x-0 top-[6%] z-20 mx-auto h-[88%] w-auto text-hero-panel-foreground/85"
-            style={{ '--line-accent': 'var(--peach)' } as CSSProperties}
-          />
+          <SirilaLotusSlot delayMs={300} />
         </div>
       </div>
 
