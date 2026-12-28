@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import { onboardingWellness } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface OnboardingLayoutProps {
   children: ReactNode
@@ -35,10 +35,9 @@ function OnboardingLayout({ children }: OnboardingLayoutProps) {
       <main className="flex flex-1 flex-col bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[52%] lg:px-12 lg:py-10">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2 font-display text-lg font-medium text-foreground"
+          className="flex shrink-0 items-center self-start text-foreground"
         >
-          <HeartPulse className="size-5 text-primary" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" />
         </Link>
 
         <div className="flex flex-1 items-center justify-center py-6">

@@ -3,7 +3,6 @@ import {
   Bell,
   ChevronDown,
   Download,
-  HeartPulse,
   Lock,
   LogOut,
   Menu,
@@ -30,6 +29,7 @@ import { isProductItemActive } from '@/components/layout/navUtils'
 import { useLogout } from '@/features/auth/useLogout'
 import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
 import { cn } from '@/lib/utils'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface MobileNavProps {
   variant: 'public' | 'authenticated'
@@ -111,9 +111,8 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
       <SheetContent side="right" className="w-full sm:max-w-sm">
         <SheetHeader className="flex-row items-center justify-between pr-12">
           <SheetTitle asChild>
-            <Link to="/" className="flex items-center gap-2">
-              <HeartPulse className="size-5 text-primary" aria-hidden="true" />
-              SIRILA
+            <Link to="/" className="flex items-center text-foreground">
+              <SirilaLogo size="sm" />
             </Link>
           </SheetTitle>
           <SheetDescription className="sr-only">Site navigation menu</SheetDescription>

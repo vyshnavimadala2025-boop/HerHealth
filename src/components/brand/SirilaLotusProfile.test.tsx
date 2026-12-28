@@ -16,6 +16,10 @@ import { extrudeLotusPath } from '@/features/visuals/three/lotusExtrusion'
 
 afterEach(() => cleanup())
 
+/** Every `@media (prefers-reduced-motion: reduce)` block in a stylesheet. */
+const reducedMotionBlocks = (css: string) =>
+  css.split('@media (prefers-reduced-motion: reduce)').slice(1).map((b) => b.slice(0, b.indexOf('\n}')))
+
 const numbers = (d: string) => (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number)
 
 describe('canonical lotus geometry', () => {
@@ -124,7 +128,7 @@ describe('SirilaLotusProfile2D', () => {
 
   it('has a reduced-motion rule that renders it filled and still', () => {
     const css = readFileSync(path.resolve(__dirname, '../../index.css'), 'utf8')
-    const block = css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce)'))
+    const block = reducedMotionBlocks(css).join('\n')
     expect(block).toMatch(/\.lotus-bloom g\[data-layer\][^{]*\{[^}]*fill-opacity:\s*1;[^}]*animation:\s*none/)
     expect(block).toMatch(/\.lotus-float\s*\{[^}]*animation:\s*none/)
     // Both themes define the gold tokens.

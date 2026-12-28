@@ -1,5 +1,5 @@
-import { HeartPulse } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface WelcomeStepProps {
   onContinue: () => void
@@ -15,8 +15,8 @@ interface WelcomeStepProps {
 function WelcomeStep({ onContinue, onSkip }: WelcomeStepProps) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      <div className="flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
-        <HeartPulse className="size-6" aria-hidden="true" />
+      <div className="flex size-14 items-center justify-center rounded-full bg-support/60" aria-hidden="true">
+        <SirilaLogo size="md" variant="mark" />
       </div>
       <h1 className="text-heading font-display text-foreground">Welcome to SIRILA</h1>
       <p className="text-body text-muted-foreground">

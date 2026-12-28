@@ -1,5 +1,4 @@
 import { Link, NavLink } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import CategoryDropdownMenu from '@/components/layout/CategoryDropdownMenu'
 import SupportMenu from '@/components/layout/SupportMenu'
 import ProfileMenu from '@/components/layout/ProfileMenu'
@@ -9,6 +8,7 @@ import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { heroNavLinkClass } from '@/components/layout/navLinkClass'
 import { useAuth } from '@/features/auth/useAuth'
 import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 /**
  * Authenticated-app navbar. Renders nothing while auth status is
@@ -43,10 +43,9 @@ function AuthenticatedNav() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           to="/dashboard"
-          className="flex shrink-0 items-center gap-2 font-display text-lg font-medium tracking-tight text-hero-panel-foreground transition-colors hover:text-peach"
+          className="flex shrink-0 items-center text-hero-panel-foreground transition-colors hover:text-peach"
         >
-          <HeartPulse className="size-5 text-peach" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" tone="on-dark" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

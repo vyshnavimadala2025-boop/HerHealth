@@ -81,6 +81,10 @@
   --scene-fill: oklch(0.86 0.05 325);
   --scene-fog: oklch(0.975 0.008 55);
 
+  /* SIRILA logo ink — graded to the sage token family: deep forest sage
+     (#1c3422, 12.45:1 on --background). */
+  --logo-ink: var(--support-foreground);
+
   /* Lotus emblem gold — rich antique gold (light mode). */
   --lotus-gold-1: oklch(0.56 0.09 74);
   --lotus-gold-2: oklch(0.7 0.105 80);
@@ -134,6 +138,9 @@
   --scene-key-light: oklch(0.9 0.03 325);
   --scene-fill: oklch(0.45 0.08 325);
   --scene-fog: oklch(0.17 0.014 40);
+
+  /* SIRILA logo ink — soft luminous sage (#c6dfca, 13.54:1 on --background). */
+  --logo-ink: var(--support-foreground);
 
   /* Lotus emblem gold — luminous champagne gold (dark mode). */
   --lotus-gold-1: oklch(0.74 0.08 80);
@@ -641,5 +648,33 @@
   }
   .lotus-float {
     animation: none;
+  }
+}
+
+/**
+ * SIRILA logo mark. Fill comes from --logo-ink (theme-graded sage).
+ * .logo-tone-on-dark pins the luminous sage (= dark-mode
+ * --support-foreground) for surfaces that are dark in every theme.
+ */
+.sirila-logo-mark {
+  fill: var(--logo-ink);
+  transform-origin: 70% 85%;
+  transition: transform var(--dur-base) var(--ease-soft);
+}
+
+.logo-tone-on-dark {
+  --logo-ink: oklch(0.88 0.04 150);
+}
+
+:is(a, button):is(:hover, :focus-visible) .sirila-logo-mark {
+  transform: translateY(-1px) rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sirila-logo-mark {
+    transition: none;
+  }
+  :is(a, button):is(:hover, :focus-visible) .sirila-logo-mark {
+    transform: none;
   }
 }

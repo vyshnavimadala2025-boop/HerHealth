@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { HeartPulse, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -21,6 +21,7 @@ import { updatePassword } from '@/features/auth/authService'
 import { supabase } from '@/lib/supabaseClient'
 import { useAuth } from '@/features/auth/useAuth'
 import FullScreenLoader from '@/components/shared/FullScreenLoader'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 function ResetPasswordPage() {
   const { status } = useAuth()
@@ -56,7 +57,7 @@ function ResetPasswordPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <HeartPulse className="size-5 text-primary" aria-hidden="true" />
+            <SirilaLogo size="sm" variant="mark" />
             Set a new password
           </CardTitle>
           <CardDescription>Choose a new password for your account.</CardDescription>

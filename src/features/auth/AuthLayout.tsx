@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import { authWellness } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -41,10 +41,9 @@ function AuthLayout({ children }: AuthLayoutProps) {
 
         <Link
           to="/"
-          className="relative flex shrink-0 items-center gap-2 font-display text-lg font-medium text-foreground"
+          className="relative flex shrink-0 items-center self-start text-foreground"
         >
-          <HeartPulse className="size-5 text-primary" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" />
         </Link>
 
         <div className="relative flex flex-1 items-center justify-center py-8">

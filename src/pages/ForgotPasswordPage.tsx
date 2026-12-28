@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckCircle2, HeartPulse, Loader2 } from 'lucide-react'
+import { CheckCircle2, Loader2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/card'
 import { forgotPasswordSchema, type ForgotPasswordFormValues } from '@/features/auth/schemas'
 import { requestPasswordReset } from '@/features/auth/authService'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 function ForgotPasswordPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -45,7 +46,7 @@ function ForgotPasswordPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <HeartPulse className="size-5 text-primary" aria-hidden="true" />
+            <SirilaLogo size="sm" variant="mark" />
             Reset your password
           </CardTitle>
           <CardDescription>
