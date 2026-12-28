@@ -7,7 +7,9 @@ import {
   calculateEstimatedNextPeriod,
   calculatePeriodDuration,
 } from '@/features/periods/cycleCalculations'
-import { formatFriendlyDate } from '@/features/periods/dateUtils'
+import { formatFriendlyDate, getLocalDateString } from '@/features/periods/dateUtils'
+import CycleHaloSlot from '@/features/visuals/CycleHaloSlot'
+import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
 import type { PeriodRecord } from '@/features/periods/types'
 
 interface CycleOverviewProps {
@@ -27,6 +29,7 @@ function CycleOverview({ status, records }: CycleOverviewProps) {
   const cycleLength = calculateCycleLength(records.map((record) => record.startDate))
   const estimatedNext = calculateEstimatedNextPeriod(latest?.startDate ?? null, cycleLength)
   const latestDuration = latest ? calculatePeriodDuration(latest.startDate, latest.endDate) : null
+  const haloModel = buildCycleHaloModel(records, getLocalDateString())
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -65,7 +68,9 @@ function CycleOverview({ status, records }: CycleOverviewProps) {
         )}
 
         {status === 'ready' && latest && (
-          <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-1 duration-500 motion-reduce:animate-none">
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8">
+          {haloModel && <CycleHaloSlot model={haloModel} className="shrink-0" />}
+          <div className="flex flex-1 flex-col gap-4 animate-in fade-in slide-in-from-bottom-1 duration-500 motion-reduce:animate-none">
             <div>
               <p className="text-caption font-medium tracking-wide text-muted-foreground uppercase">
                 Recorded
@@ -108,6 +113,7 @@ function CycleOverview({ status, records }: CycleOverviewProps) {
               Estimates are calculated only from your recorded dates, may vary, and are not
               medical predictions.
             </p>
+          </div>
           </div>
         )}
       </div>

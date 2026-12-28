@@ -16,6 +16,14 @@ import ProgressRing from '@/components/shared/ProgressRing'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
+import CycleHalo2D from '@/features/visuals/CycleHalo2D'
+import MoodTide2D from '@/features/visuals/MoodTide2D'
+import GrowthBloom2D from '@/features/visuals/GrowthBloom2D'
+import InsightProvenance from '@/components/shared/InsightProvenance'
+import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
+import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
+import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
+import ThemeSwitcher from '@/features/theme/ThemeSwitcher'
 
 const colorTokens = [
   { swatchClass: 'bg-primary', label: 'Primary (plum)' },
@@ -44,6 +52,30 @@ const shadowLevels = [
   { shadowClass: 'shadow-lg', label: 'lg' },
   { shadowClass: 'shadow-xl', label: 'xl' },
 ] as const
+
+
+/*
+ * Design-reference inputs ONLY for this public /design-system page — they
+ * are rendered under an explicit "Illustrative example" label and never
+ * appear in the product. Real screens pass the user's own records.
+ */
+const EXAMPLE_TODAY = '2026-12-28'
+const exampleHalo = buildCycleHaloModel(
+  [
+    { id: 'a', startDate: '2026-12-15', endDate: '2026-12-19', note: null, createdAt: '', updatedAt: '' },
+    { id: 'b', startDate: '2026-11-17', endDate: '2026-11-21', note: null, createdAt: '', updatedAt: '' },
+  ],
+  EXAMPLE_TODAY,
+)!
+const exampleTide = buildMoodTideModel(
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({
+    label,
+    moodAverage: [4, 3.5, null, 3, 4, 4.5, 4][i],
+    energyAverage: [3, 3, null, 2.5, 3.5, 4, 3.5][i],
+    entryCount: i === 2 ? 0 : 1,
+  })),
+)
+const exampleBloom = buildGrowthBloomModel({ currentWeek: 22, trimester: 2, daysUntilDue: 126, isPastDue: false })
 
 function DesignSystemPage() {
   return (
@@ -224,6 +256,39 @@ function DesignSystemPage() {
             <FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <p className="leading-relaxed">Example notice text using the shared attention treatment.</p>
           </div>
+        </div>
+      </section>
+
+
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-heading font-display">Signature visuals</h2>
+            <p className="max-w-xl text-caption text-muted-foreground">
+              Canonical 2D views. On capable desktops a 3D layer may enhance them; these remain the accessible,
+              reduced-motion and mobile version.
+            </p>
+          </div>
+          <ThemeSwitcher />
+        </div>
+        <p className="eyebrow text-attention-foreground">Illustrative example — not real data</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <CycleHalo2D model={exampleHalo} />
+          </div>
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <GrowthBloom2D model={exampleBloom} />
+            <p className="text-caption text-muted-foreground">Growth Bloom · week 22</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm md:col-span-2">
+            <MoodTide2D model={exampleTide} ariaLabel="Example mood and energy chart" />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <InsightProvenance kind="rule-based" detail="from 12 check-ins" />
+          <InsightProvenance kind="estimate" />
+          <InsightProvenance kind="your-data" />
+          <InsightProvenance kind="education" />
         </div>
       </section>
 

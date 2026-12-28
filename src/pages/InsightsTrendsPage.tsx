@@ -16,7 +16,8 @@ import EmptyState from '@/components/shared/EmptyState'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
-import MoodEnergyBarChart from '@/components/shared/MoodEnergyBarChart'
+import MoodTide2D from '@/features/visuals/MoodTide2D'
+import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
 import MiniTrendChart from '@/components/shared/MiniTrendChart'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import TrendRangeSelector from '@/features/insights/TrendRangeSelector'
@@ -37,7 +38,7 @@ function toneBadgeClassName(tone: PatternTone) {
  * useHealthTrendsData(), which itself only re-runs the existing
  * reportCalculations.ts functions and Monthly Summary's
  * calculateWellnessScore() per time bucket — no new business logic, no
- * fabricated data. Mood/Energy reuse MoodEnergyBarChart; every other
+ * fabricated data. Mood/Energy use the Mood Tide chart (gaps never bridged); every other
  * series reuses the generic MiniTrendChart primitive already built for
  * this exact purpose. Cycle reuses DashboardCycleCard unchanged. Sleep and
  * Environment have no tracked field anywhere in SIRILA yet, so they're
@@ -202,17 +203,7 @@ function InsightsTrendsPage() {
                   <CardTitle>Mood &amp; Energy Trends</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 text-sm">
-                  <div className="flex items-center gap-4 text-caption text-muted-foreground">
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full bg-blush" aria-hidden="true" />
-                      Mood
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full bg-lavender" aria-hidden="true" />
-                      Energy
-                    </span>
-                  </div>
-                  <MoodEnergyBarChart points={moodEnergyPoints} ariaLabel="Mood and energy over the selected range" />
+                  <MoodTide2D model={buildMoodTideModel(moodEnergyPoints)} ariaLabel="Mood and energy over the selected range" />
                   <p className="text-caption text-muted-foreground">
                     Based only on your recorded check-ins — not a medical measurement.
                   </p>
