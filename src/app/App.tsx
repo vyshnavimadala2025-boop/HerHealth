@@ -1,89 +1,116 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import AppShell from '@/components/layout/AppShell'
+import RouteFallback from '@/components/shared/RouteFallback'
 import HomePage from '@/pages/HomePage'
-import LoginPage from '@/pages/LoginPage'
-import AdminLoginPage from '@/pages/AdminLoginPage'
-import SignupPage from '@/pages/SignupPage'
-import ForgotPasswordPage from '@/pages/ForgotPasswordPage'
-import ResetPasswordPage from '@/pages/ResetPasswordPage'
-import DashboardPage from '@/pages/DashboardPage'
-import OnboardingPage from '@/pages/OnboardingPage'
-import CycleTrackerPage from '@/pages/CycleTrackerPage'
-import JournalPage from '@/pages/JournalPage'
-import ProfilePage from '@/pages/ProfilePage'
-import WellnessTrackerPage from '@/pages/WellnessTrackerPage'
-import FertilityJourneyPage from '@/pages/FertilityJourneyPage'
-import BabyGrowthPage from '@/pages/BabyGrowthPage'
-import HormoneBalancePage from '@/pages/HormoneBalancePage'
-import LifestyleIntelligencePage from '@/pages/LifestyleIntelligencePage'
-import EnvironmentalWellnessPage from '@/pages/EnvironmentalWellnessPage'
-import WellnessScorePage from '@/pages/WellnessScorePage'
-import SymptomExplorerPage from '@/pages/SymptomExplorerPage'
-import SleepIntelligencePage from '@/pages/SleepIntelligencePage'
-import NutritionCompanionPage from '@/pages/NutritionCompanionPage'
-import StressRecoveryPage from '@/pages/StressRecoveryPage'
-import RecoveryPlannerPage from '@/pages/RecoveryPlannerPage'
-import PreventiveScreeningPlannerPage from '@/pages/PreventiveScreeningPlannerPage'
-import PreventiveRemindersPage from '@/pages/PreventiveRemindersPage'
-import InsightsPage from '@/pages/InsightsPage'
-import InsightsAiPage from '@/pages/InsightsAiPage'
-import InsightsWeeklyPage from '@/pages/InsightsWeeklyPage'
-import InsightsOverviewPage from '@/pages/InsightsOverviewPage'
-import InsightsTrendsPage from '@/pages/InsightsTrendsPage'
-import InsightsHistoryPage from '@/pages/InsightsHistoryPage'
-import InsightsRecommendationsPage from '@/pages/InsightsRecommendationsPage'
-import InsightsReportsPage from '@/pages/InsightsReportsPage'
-import KnowledgeHubPage from '@/pages/KnowledgeHubPage'
-import WomensHealthArticlePage from '@/pages/WomensHealthArticlePage'
-import ComingSoonPage from '@/pages/ComingSoonPage'
-import HelpCenterPage from '@/pages/HelpCenterPage'
-import ReleaseNotesPage from '@/pages/ReleaseNotesPage'
-import GoalsPage from '@/pages/GoalsPage'
-import ReportsPage from '@/pages/ReportsPage'
-import SubscriptionPage from '@/pages/SubscriptionPage'
-import BillingHistoryPage from '@/pages/BillingHistoryPage'
-import InteractionIntelligencePage from '@/pages/InteractionIntelligencePage'
-import FeedbackPage from '@/pages/FeedbackPage'
-import DesignSystemPage from '@/pages/DesignSystemPage'
-import PrivacyPage from '@/pages/PrivacyPage'
-import TermsPage from '@/pages/TermsPage'
-import MedicalDisclaimerPage from '@/pages/MedicalDisclaimerPage'
-import AboutPage from '@/pages/AboutPage'
-import HowItWorksPage from '@/pages/HowItWorksPage'
-import NotFoundPage from '@/pages/NotFoundPage'
 import ProtectedRoute from '@/features/auth/ProtectedRoute'
 import PublicOnlyRoute from '@/features/auth/PublicOnlyRoute'
 import OnboardingGuard from '@/features/onboarding/OnboardingGuard'
 import RequireOnboarding from '@/features/onboarding/RequireOnboarding'
 import AdminAuthProvider from '@/features/admin/adminAuth/AdminAuthProvider'
 import RequireAdmin from '@/features/admin/adminAuth/RequireAdmin'
-import RequireEntitlement from '@/features/subscription/RequireEntitlement'
+import RequireFeature from '@/features/featureAvailability/RequireFeature'
+import PaymentsPausedPage from '@/features/featureAvailability/PaymentsPausedPage'
 import AdminShell from '@/components/layout/AdminShell'
-import AdminOverviewPage from '@/pages/admin/AdminOverviewPage'
-import AdminUsersPage from '@/pages/admin/AdminUsersPage'
-import AdminPlansPage from '@/pages/admin/AdminPlansPage'
-import AdminSubscriptionsPage from '@/pages/admin/AdminSubscriptionsPage'
-import AdminUserDetailPage from '@/pages/admin/AdminUserDetailPage'
-import AdminFeatureUsagePage from '@/pages/admin/AdminFeatureUsagePage'
-import AdminActivityPage from '@/pages/admin/AdminActivityPage'
-import AdminFeedbackPage from '@/pages/admin/AdminFeedbackPage'
-import AdminPlatformHealthPage from '@/pages/admin/AdminPlatformHealthPage'
-import AdminSettingsPage from '@/pages/admin/AdminSettingsPage'
 import RequireAiPreview from '@/features/aiIntelligence/RequireAiPreview'
 import RequireVisualInsight from '@/features/visualInsight/RequireVisualInsight'
-import AiIntelligenceHomePage from '@/pages/ai/AiIntelligenceHomePage'
-import AiSymptomJournalPage from '@/pages/ai/AiSymptomJournalPage'
-import AiConversationPage from '@/pages/ai/AiConversationPage'
-import VisualInsightPage from '@/features/visualInsight/VisualInsightPage'
+
+/*
+ * Route-level code splitting (redesign M3): every page except the landing
+ * page is its own chunk, so a visitor downloads only the route they open.
+ * Route guards stay eager — they decide access and must not wait on a chunk.
+ * Suspense boundaries live inside AppShell / AdminShell so the navigation
+ * stays on screen while a page chunk loads.
+ */
+const LoginPage = lazy(() => import('@/pages/LoginPage'))
+const AdminLoginPage = lazy(() => import('@/pages/AdminLoginPage'))
+const SignupPage = lazy(() => import('@/pages/SignupPage'))
+const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
+const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'))
+const CycleTrackerPage = lazy(() => import('@/pages/CycleTrackerPage'))
+const JournalPage = lazy(() => import('@/pages/JournalPage'))
+const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
+const WellnessTrackerPage = lazy(() => import('@/pages/WellnessTrackerPage'))
+const FertilityJourneyPage = lazy(() => import('@/pages/FertilityJourneyPage'))
+const BabyGrowthPage = lazy(() => import('@/pages/BabyGrowthPage'))
+const HormoneBalancePage = lazy(() => import('@/pages/HormoneBalancePage'))
+const LifestyleIntelligencePage = lazy(() => import('@/pages/LifestyleIntelligencePage'))
+const EnvironmentalWellnessPage = lazy(() => import('@/pages/EnvironmentalWellnessPage'))
+const WellnessScorePage = lazy(() => import('@/pages/WellnessScorePage'))
+const SymptomExplorerPage = lazy(() => import('@/pages/SymptomExplorerPage'))
+const SleepIntelligencePage = lazy(() => import('@/pages/SleepIntelligencePage'))
+const NutritionCompanionPage = lazy(() => import('@/pages/NutritionCompanionPage'))
+const StressRecoveryPage = lazy(() => import('@/pages/StressRecoveryPage'))
+const RecoveryPlannerPage = lazy(() => import('@/pages/RecoveryPlannerPage'))
+const PreventiveScreeningPlannerPage = lazy(() => import('@/pages/PreventiveScreeningPlannerPage'))
+const PreventiveRemindersPage = lazy(() => import('@/pages/PreventiveRemindersPage'))
+const InsightsPage = lazy(() => import('@/pages/InsightsPage'))
+const InsightsAiPage = lazy(() => import('@/pages/InsightsAiPage'))
+const InsightsWeeklyPage = lazy(() => import('@/pages/InsightsWeeklyPage'))
+const InsightsOverviewPage = lazy(() => import('@/pages/InsightsOverviewPage'))
+const InsightsTrendsPage = lazy(() => import('@/pages/InsightsTrendsPage'))
+const InsightsHistoryPage = lazy(() => import('@/pages/InsightsHistoryPage'))
+const InsightsRecommendationsPage = lazy(() => import('@/pages/InsightsRecommendationsPage'))
+const InsightsReportsPage = lazy(() => import('@/pages/InsightsReportsPage'))
+const KnowledgeHubPage = lazy(() => import('@/pages/KnowledgeHubPage'))
+const WomensHealthArticlePage = lazy(() => import('@/pages/WomensHealthArticlePage'))
+const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'))
+const HelpCenterPage = lazy(() => import('@/pages/HelpCenterPage'))
+const ReleaseNotesPage = lazy(() => import('@/pages/ReleaseNotesPage'))
+const GoalsPage = lazy(() => import('@/pages/GoalsPage'))
+const ReportsPage = lazy(() => import('@/pages/ReportsPage'))
+const SubscriptionPage = lazy(() => import('@/pages/SubscriptionPage'))
+const BillingHistoryPage = lazy(() => import('@/pages/BillingHistoryPage'))
+const InteractionIntelligencePage = lazy(() => import('@/pages/InteractionIntelligencePage'))
+const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'))
+const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
+// CareBox Stage 2 prototype (illustrative data, no backend). Development builds only:
+// in production this is null, so neither the route nor the chunk exists.
+const CareBoxPrototypePage = import.meta.env.DEV ? lazy(() => import('@/pages/CareBoxPrototypePage')) : null
+// Activity & Water (P1). Development builds only until migration 0027c is verified and applied.
+const ActivityPage = import.meta.env.DEV ? lazy(() => import('@/pages/ActivityPage')) : null
+const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
+const TermsPage = lazy(() => import('@/pages/TermsPage'))
+const MedicalDisclaimerPage = lazy(() => import('@/pages/MedicalDisclaimerPage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
+const HowItWorksPage = lazy(() => import('@/pages/HowItWorksPage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const AdminOverviewPage = lazy(() => import('@/pages/admin/AdminOverviewPage'))
+const AdminUsersPage = lazy(() => import('@/pages/admin/AdminUsersPage'))
+const AdminPlansPage = lazy(() => import('@/pages/admin/AdminPlansPage'))
+const AdminSubscriptionsPage = lazy(() => import('@/pages/admin/AdminSubscriptionsPage'))
+const AdminUserDetailPage = lazy(() => import('@/pages/admin/AdminUserDetailPage'))
+const AdminFeatureUsagePage = lazy(() => import('@/pages/admin/AdminFeatureUsagePage'))
+const AdminActivityPage = lazy(() => import('@/pages/admin/AdminActivityPage'))
+const AdminFeedbackPage = lazy(() => import('@/pages/admin/AdminFeedbackPage'))
+const AdminPlatformHealthPage = lazy(() => import('@/pages/admin/AdminPlatformHealthPage'))
+const AdminSettingsPage = lazy(() => import('@/pages/admin/AdminSettingsPage'))
+const AiIntelligenceHomePage = lazy(() => import('@/pages/ai/AiIntelligenceHomePage'))
+const AiSymptomJournalPage = lazy(() => import('@/pages/ai/AiSymptomJournalPage'))
+const AiConversationPage = lazy(() => import('@/pages/ai/AiConversationPage'))
+const VisualInsightPage = lazy(() => import('@/features/visualInsight/VisualInsightPage'))
+
+// Development builds only: warns when the dev server targets a non-local
+// Supabase (see scripts/dev-local.sh). Null in production, so not bundled.
+const DevSupabaseTargetBanner = import.meta.env.DEV ? lazy(() => import('@/features/devSafety/DevSupabaseTargetBanner')) : null
 
 function App() {
   return (
     <>
+      {DevSupabaseTargetBanner && (
+        <Suspense fallback={null}>
+          <DevSupabaseTargetBanner url={import.meta.env.VITE_SUPABASE_URL} />
+        </Suspense>
+      )}
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route element={<AppShell variant="public" />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/design-system" element={<DesignSystemPage />} />
+          {CareBoxPrototypePage && <Route path="/design-system/carebox" element={<CareBoxPrototypePage mode="all" />} />}
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
@@ -154,17 +181,25 @@ function App() {
               <Route path="/wellness-score" element={<WellnessScorePage />} />
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/subscription" element={<SubscriptionPage />} />
-              <Route path="/subscription/history" element={<BillingHistoryPage />} />
               {/*
-                First real entitlement gate (Stage 4). Interaction
-                Intelligence is Premium-only (see subscriptionPlans.ts's
-                Premium description and 0044's plan_entitlements seed) —
-                RequireEntitlement checks it client-side via
-                useEntitlements() and redirects a non-entitled user to
-                /subscription rather than rendering the page.
+                Payments are paused (src/features/featureAvailability/
+                featureAvailability.ts): both subscription routes render a
+                calm "paused" notice instead of plan, checkout or billing
+                UI, so no held subscription/payment backend is called. The
+                page components themselves are kept, not deleted.
               */}
-              <Route element={<RequireEntitlement feature="interaction_intelligence" />}>
+              <Route element={<RequireFeature feature="payments" fallback={<PaymentsPausedPage />} />}>
+                <Route path="/subscription" element={<SubscriptionPage />} />
+                <Route path="/subscription/history" element={<BillingHistoryPage />} />
+              </Route>
+              {/*
+                Interaction Intelligence is disabled by default (central
+                feature-availability config). The former client-side
+                RequireEntitlement gate was removed here: it read the held
+                subscription schema (0042–0046) and was never a security
+                boundary. RequireEntitlement itself is kept in the codebase.
+              */}
+              <Route element={<RequireFeature feature="interactionIntelligence" redirectTo="/dashboard" />}>
                 <Route path="/interaction-intelligence" element={<InteractionIntelligencePage />} />
               </Route>
               <Route path="/insights" element={<InsightsPage />} />
@@ -181,12 +216,17 @@ function App() {
               <Route path="/release-notes" element={<ReleaseNotesPage />} />
               <Route path="/feedback" element={<FeedbackPage />} />
               <Route path="/coming-soon/:slug" element={<ComingSoonPage />} />
+              {/* CareBox member preview: development builds only, illustrative data (flag stays 'disabled'). */}
+              {CareBoxPrototypePage && <Route path="/carebox" element={<CareBoxPrototypePage mode="member" />} />}
+              {ActivityPage && <Route path="/activity" element={<ActivityPage />} />}
 
               {/*
-                SIRILA Intelligence — launch scope: chat is enabled
-                (FEATURE_SIRILA_CHAT), Visual Insight is disabled
-                (FEATURE_VISUAL_INSIGHT) as a separate, independently
-                gated post-launch feature. See
+                SIRILA Intelligence — conversational chat is
+                'unavailable' (central feature-availability config): these
+                pages stay reachable to explain that and to keep existing
+                conversations and saved items viewable, but never offer
+                sending. Visual Insight (FEATURE_VISUAL_INSIGHT) stays
+                separately disabled. See
                 src/features/aiIntelligence/constants.ts.
               */}
               <Route element={<RequireAiPreview />}>
@@ -216,10 +256,15 @@ function App() {
               <Route element={<AdminShell />}>
                 <Route path="/admin" element={<AdminOverviewPage />} />
                 <Route path="/admin/users" element={<AdminUsersPage />} />
-                <Route path="/admin/plans" element={<AdminPlansPage />} />
-                <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
+                {/* Plan management and subscription views depend on the held 0042–0046 schema — hidden while payments are paused. */}
+                <Route element={<RequireFeature feature="payments" redirectTo="/admin" />}>
+                  <Route path="/admin/plans" element={<AdminPlansPage />} />
+                  <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
+                </Route>
                 <Route path="/admin/users/:userId" element={<AdminUserDetailPage />} />
                 <Route path="/admin/feature-usage" element={<AdminFeatureUsagePage />} />
+                {/* CareBox admin preview: development builds only, illustrative data. */}
+                {CareBoxPrototypePage && <Route path="/admin/carebox" element={<CareBoxPrototypePage mode="admin" />} />}
                 <Route path="/admin/activity" element={<AdminActivityPage />} />
                 <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
                 <Route path="/admin/health" element={<AdminPlatformHealthPage />} />
@@ -231,6 +276,7 @@ function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
       <Toaster
         richColors
         position="top-center"

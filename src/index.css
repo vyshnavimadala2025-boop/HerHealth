@@ -40,7 +40,9 @@
   --peach-foreground: oklch(0.36 0.08 45);
   --attention: oklch(0.89 0.06 80);
   --attention-foreground: oklch(0.35 0.09 75);
-  --destructive: oklch(0.58 0.2 30);
+  /* L 0.58 -> 0.54 (redesign M2): red error TEXT on --background measured
+     4.39:1, just under WCAG AA 4.5:1 for body text; 0.54 clears it. */
+  --destructive: oklch(0.54 0.2 30);
   --destructive-foreground: oklch(0.985 0.008 30);
   --border: oklch(0.91 0.014 45);
   --input: oklch(0.91 0.014 45);
@@ -59,6 +61,36 @@
   --shadow-raw-md: 0 8px 20px -6px hsl(var(--shadow-color) / 0.1);
   --shadow-raw-lg: 0 16px 36px -10px hsl(var(--shadow-color) / 0.14);
   --shadow-raw-xl: 0 28px 56px -16px hsl(var(--shadow-color) / 0.18);
+
+  /* Redesign M2 — glass surface tier (formalises SirilaGlassCard's light tone). */
+  --glass: oklch(0.995 0.003 55 / 72%);
+  --glass-border: oklch(0.22 0.016 40 / 8%);
+
+  /* Redesign M2 — motion tokens. Durations are referenced by name so the
+     whole app's tempo can be tuned in one place; the global
+     prefers-reduced-motion override below still collapses all of them. */
+  --dur-instant: 120ms;
+  --dur-quick: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --dur-ambient: 6s;
+
+  /* Redesign M5 — 3D scene lighting, read at runtime by the WebGL scenes so
+     they follow the active theme instead of hard-coding colours. */
+  --scene-key-light: oklch(0.97 0.02 55);
+  --scene-fill: oklch(0.86 0.05 325);
+  --scene-fog: oklch(0.975 0.008 55);
+
+  /* SIRILA logo ink — graded to the sage token family: deep forest sage
+     (#1c3422, 12.45:1 on --background). */
+  --logo-ink: var(--support-foreground);
+
+  /* Lotus emblem gold — rich antique gold (light mode). */
+  --lotus-gold-1: oklch(0.56 0.09 74);
+  --lotus-gold-2: oklch(0.7 0.105 80);
+  --lotus-gold-3: oklch(0.84 0.085 88);
+
+  color-scheme: light;
 }
 
 .dark {
@@ -99,6 +131,23 @@
   --shadow-raw-md: 0 8px 20px -6px hsl(var(--shadow-color) / 0.4);
   --shadow-raw-lg: 0 16px 36px -10px hsl(var(--shadow-color) / 0.45);
   --shadow-raw-xl: 0 28px 56px -16px hsl(var(--shadow-color) / 0.5);
+
+  --glass: oklch(0.22 0.018 40 / 66%);
+  --glass-border: oklch(1 0 0 / 10%);
+
+  --scene-key-light: oklch(0.9 0.03 325);
+  --scene-fill: oklch(0.45 0.08 325);
+  --scene-fog: oklch(0.17 0.014 40);
+
+  /* SIRILA logo ink — soft luminous sage (#c6dfca, 13.54:1 on --background). */
+  --logo-ink: var(--support-foreground);
+
+  /* Lotus emblem gold — luminous champagne gold (dark mode). */
+  --lotus-gold-1: oklch(0.74 0.08 80);
+  --lotus-gold-2: oklch(0.86 0.075 86);
+  --lotus-gold-3: oklch(0.95 0.04 92);
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -106,6 +155,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -135,6 +185,23 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Redesign M2 — semantic cycle-phase aliases over the existing palette
+     (no new hues; every pair already passes AA in both themes). */
+  --color-phase-menstrual: var(--blush);
+  --color-phase-menstrual-foreground: var(--blush-foreground);
+  --color-phase-follicular: var(--support);
+  --color-phase-follicular-foreground: var(--support-foreground);
+  --color-phase-ovulatory: var(--peach);
+  --color-phase-ovulatory-foreground: var(--peach-foreground);
+  --color-phase-luteal: var(--lavender);
+  --color-phase-luteal-foreground: var(--lavender-foreground);
+
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-calm: cubic-bezier(0.65, 0, 0.35, 1);
   --color-hero-panel: var(--hero-panel);
   --color-hero-panel-foreground: var(--hero-panel-foreground);
   --color-hero-panel-accent: var(--hero-panel-accent);
@@ -161,6 +228,18 @@
   --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.02em;
 
+  /* Redesign M2 — data typography. Pair with `tabular-nums` so changing
+     values never shift layout. */
+  --text-metric-xl: 3.5rem;
+  --text-metric-xl--line-height: 1;
+  --text-metric-xl--letter-spacing: -0.025em;
+  --text-metric: 1.5rem;
+  --text-metric--line-height: 1.1;
+  --text-metric--letter-spacing: -0.01em;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.08em;
+
   --shadow-xs: var(--shadow-raw-xs);
   --shadow-sm: var(--shadow-raw-sm);
   --shadow-md: var(--shadow-raw-md);
@@ -170,7 +249,17 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+  /*
+   * Baseline keyboard focus for native controls that have no focus style of
+   * their own: a solid ring-colour outline (≥ 3:1 against the surface in both
+   * themes, WCAG 2.4.7 / 1.4.11). :where() keeps specificity at zero, and the
+   * base layer means any focus utility on a component still wins.
+   */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -386,4 +475,216 @@
 
 .animate-orb-drift {
   animation: orb-drift var(--orb-duration, 16s) ease-in-out infinite;
+}
+
+/**
+ * Redesign M2 — shared surface + data-typography utilities.
+ *
+ * surface-glass: the one glass tier (theme-aware via --glass tokens), so
+ *   pages stop hand-rolling bg-white/x + backdrop-blur combinations.
+ * eyebrow: small uppercase section kicker / provenance label.
+ * metric: tabular numerals for any changing number (cycle day, %, hours)
+ *   so digits never jitter while AnimatedCounter ticks.
+ */
+@utility surface-glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+@utility eyebrow {
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@utility metric {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/**
+ * Redesign M3 — responsive hero backgrounds (see heroBackgroundStyle()).
+ * JPEG first; browsers that understand typed image-set() get AVIF instead.
+ * The @supports gate matters: an unsupported image-set() inside a var()
+ * would be invalid at computed-value time and paint NO image at all.
+ */
+.hero-bg {
+  background-image: var(--hero-overlay, linear-gradient(transparent, transparent)), var(--hero-img-jpg);
+}
+@supports (background-image: image-set(url("x.avif") type("image/avif"))) {
+  .hero-bg {
+    background-image:
+      var(--hero-overlay, linear-gradient(transparent, transparent)),
+      image-set(var(--hero-img-avif) type("image/avif"), var(--hero-img-jpg) type("image/jpeg"));
+  }
+}
+
+/**
+ * Redesign M2 — WomanLineArt motion primitives (CSS-only, zero deps).
+ *
+ * .line-art-draw: each <path> has pathLength="1", so a dash of 1 with an
+ *   offset of 1 hides it; animating the offset to 0 "draws" the stroke.
+ *   Strokes are staggered by --line-art-i, after --line-art-delay.
+ * .line-art-breathe: after drawing, a barely-perceptible 6s float.
+ * Reduced motion: no dash at all and no animation — the outline is crisp
+ *   and complete from the first frame (not merely sped up).
+ */
+@keyframes line-art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes line-art-breathe {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1.5%) rotate(-0.6deg);
+  }
+}
+
+.line-art-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: line-art-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--line-art-delay, 0ms) + var(--line-art-i, 0) * 140ms);
+}
+
+.line-art-breathe {
+  transform-origin: 50% 90%;
+  animation: line-art-breathe var(--dur-ambient, 6s) ease-in-out 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-art-draw path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .line-art-breathe {
+    animation: none;
+  }
+}
+
+/* Champagne gold on surfaces that are dark in every theme (the landing hero panel). */
+.lotus-tone-luminous {
+  --lotus-gold-1: oklch(0.74 0.08 80);
+  --lotus-gold-2: oklch(0.86 0.075 86);
+  --lotus-gold-3: oklch(0.95 0.04 92);
+}
+
+/**
+ * SIRILA Lotus Woman Profile — entrance bloom + float (CSS only).
+ * Layers (--lotus-i, back to front) first trace their outline (pathLength
+ * dash), then bloom into the gold fill; afterwards the emblem floats.
+ * Reduced motion: filled, outlined and still from the first frame.
+ */
+@keyframes lotus-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lotus-fill {
+  from {
+    fill-opacity: 0;
+  }
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes lotus-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2%);
+  }
+}
+
+.lotus-bloom g[data-layer] > g > path:first-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    lotus-trace 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    lotus-fill 0.9s ease-out forwards;
+  animation-delay:
+    calc(var(--lotus-delay, 0ms) + var(--lotus-i, 0) * 260ms),
+    calc(var(--lotus-delay, 0ms) + var(--lotus-i, 0) * 260ms + 900ms);
+}
+
+.lotus-bloom .lotus-sheen {
+  opacity: 0;
+  animation: lotus-fill 0.9s ease-out forwards;
+  animation-name: lotus-sheen-in;
+  animation-delay: calc(var(--lotus-delay, 0ms) + 2.2s);
+}
+
+@keyframes lotus-sheen-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.lotus-float {
+  animation: lotus-float 7s ease-in-out calc(var(--lotus-delay, 0ms) + 2.6s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus-bloom g[data-layer] > g > path:first-child {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    animation: none;
+  }
+  .lotus-bloom .lotus-sheen {
+    opacity: 1;
+    animation: none;
+  }
+  .lotus-float {
+    animation: none;
+  }
+}
+
+/**
+ * SIRILA logo mark. Fill comes from --logo-ink (theme-graded sage).
+ * .logo-tone-on-dark pins the luminous sage (= dark-mode
+ * --support-foreground) for surfaces that are dark in every theme.
+ */
+.sirila-logo-mark {
+  fill: var(--logo-ink);
+  transform-origin: 70% 85%;
+  transition: transform var(--dur-base) var(--ease-soft);
+}
+
+.logo-tone-on-dark {
+  --logo-ink: oklch(0.88 0.04 150);
+}
+
+:is(a, button):is(:hover, :focus-visible) .sirila-logo-mark {
+  transform: translateY(-1px) rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sirila-logo-mark {
+    transition: none;
+  }
+  :is(a, button):is(:hover, :focus-visible) .sirila-logo-mark {
+    transform: none;
+  }
 }

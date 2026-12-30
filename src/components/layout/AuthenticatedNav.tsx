@@ -1,5 +1,4 @@
 import { Link, NavLink } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import CategoryDropdownMenu from '@/components/layout/CategoryDropdownMenu'
 import SupportMenu from '@/components/layout/SupportMenu'
 import ProfileMenu from '@/components/layout/ProfileMenu'
@@ -8,7 +7,9 @@ import { WELLNESS_ITEMS } from '@/components/layout/wellnessCatalog'
 import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { heroNavLinkClass } from '@/components/layout/navLinkClass'
 import { useAuth } from '@/features/auth/useAuth'
-import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
+import { SIRILA_CHAT_IN_NAV } from '@/features/aiIntelligence/constants'
+import SirilaLogo from '@/components/brand/SirilaLogo'
+import { cn } from '@/lib/utils'
 
 /**
  * Authenticated-app navbar. Renders nothing while auth status is
@@ -43,10 +44,9 @@ function AuthenticatedNav() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           to="/dashboard"
-          className="flex shrink-0 items-center gap-2 font-display text-lg font-medium tracking-tight text-hero-panel-foreground transition-colors hover:text-peach"
+          className="flex shrink-0 items-center text-hero-panel-foreground transition-colors hover:text-peach"
         >
-          <HeartPulse className="size-5 text-peach" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" tone="on-dark" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -61,9 +61,19 @@ function AuthenticatedNav() {
           <NavLink to="/learn" className={heroNavLinkClass}>
             Learn
           </NavLink>
-          {FEATURE_SIRILA_CHAT && (
+          {SIRILA_CHAT_IN_NAV && (
             <NavLink to="/ai" className={heroNavLinkClass}>
               SIRILA Intelligence
+            </NavLink>
+          )}
+          {import.meta.env.DEV && (
+            <NavLink to="/carebox" className={(state) => cn(heroNavLinkClass(state), 'whitespace-nowrap')}>
+              CareBox
+              {/* Visible tag only where the bar has room; screen readers always hear it. */}
+              <span className="ml-1.5 hidden rounded-full border border-current/40 px-1.5 py-px text-[0.65rem] leading-tight font-medium tracking-wide uppercase xl:inline-block">
+                Preview
+              </span>
+              <span className="sr-only xl:hidden"> (preview)</span>
             </NavLink>
           )}
           <SupportMenu />

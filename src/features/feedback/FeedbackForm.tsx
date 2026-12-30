@@ -79,7 +79,7 @@ function FeedbackForm() {
           id="feedback-category"
           value={category}
           onChange={(event) => setCategory(event.target.value)}
-          className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
         >
           <option value="">Not specific to a feature</option>
           {FEEDBACK_CATEGORIES.map((option) => (

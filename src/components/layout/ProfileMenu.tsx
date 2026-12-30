@@ -5,7 +5,10 @@ import {
   Download,
   Lock,
   LogOut,
+  Monitor,
+  Moon,
   Settings,
+  Sun,
   ShieldCheck,
   Trash2,
   User,
@@ -19,6 +22,13 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/features/auth/useAuth'
 import { useLogout } from '@/features/auth/useLogout'
+import { isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
+import { useTheme } from '@/features/theme/useTheme'
+import type { ThemePreference } from '@/features/theme/theme'
+
+const NEXT_THEME: Record<ThemePreference, ThemePreference> = { light: 'dark', dark: 'system', system: 'light' }
+const THEME_LABEL: Record<ThemePreference, string> = { light: 'Light', dark: 'Dark', system: 'System' }
+const THEME_ICON = { light: Sun, dark: Moon, system: Monitor } as const
 
 function getInitials(name: string | undefined, email: string | undefined): string {
   const source = name?.trim() || email?.trim() || ''
@@ -39,12 +49,16 @@ const ITEM_CLASS = 'text-hero-panel-foreground hover:bg-hero-panel-foreground/8 
  * real export card on /reports#export, Delete Data → the same real
  * data-deletion section on /profile — rather than a placeholder, since
  * all of this functionality already exists. Sign Out reuses the existing
- * useLogout() hook unchanged.
+ * useLogout() hook unchanged. Subscription is only listed while payments
+ * are available (central feature-availability config) — while paused, it
+ * would lead only to a "paused" notice.
  */
 function ProfileMenu() {
   const { profile, user } = useAuth()
   const { logout, isLoggingOut } = useLogout()
   const initials = getInitials(profile?.fullName, user?.email)
+  const { preference, setPreference } = useTheme()
+  const ThemeIcon = THEME_ICON[preference]
 
   return (
     <DropdownMenu>
@@ -77,12 +91,14 @@ function ProfileMenu() {
             Account Settings
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ITEM_CLASS}>
-          <Link to="/subscription" className="flex items-center gap-2">
-            <Crown className="size-4 text-peach" aria-hidden="true" />
-            Subscription
-          </Link>
-        </DropdownMenuItem>
+        {isFeatureVisible('payments') && (
+          <DropdownMenuItem asChild className={ITEM_CLASS}>
+            <Link to="/subscription" className="flex items-center gap-2">
+              <Crown className="size-4 text-peach" aria-hidden="true" />
+              Subscription
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem asChild className={ITEM_CLASS}>
           <Link to="/goals#reminders" className="flex items-center gap-2">
             <Bell className="size-4 text-peach" aria-hidden="true" />
@@ -112,6 +128,20 @@ function ProfileMenu() {
             <Trash2 className="size-4 text-destructive" aria-hidden="true" />
             Delete Data
           </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator className="bg-hero-panel-foreground/12" />
+        {/* Cycles Light → Dark → System; preventDefault keeps the menu open so the change is visible. Full control lives on /profile#appearance. */}
+        <DropdownMenuItem
+          className={ITEM_CLASS}
+          onSelect={(event) => {
+            event.preventDefault()
+            setPreference(NEXT_THEME[preference])
+          }}
+          aria-label={`Appearance: ${THEME_LABEL[preference]}. Switch to ${THEME_LABEL[NEXT_THEME[preference]]}`}
+        >
+          <ThemeIcon className="size-4 text-peach" aria-hidden="true" />
+          Appearance
+          <span className="ml-auto text-caption text-hero-panel-foreground/60">{THEME_LABEL[preference]}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-hero-panel-foreground/12" />
         <DropdownMenuItem onClick={logout} disabled={isLoggingOut} className={ITEM_CLASS}>

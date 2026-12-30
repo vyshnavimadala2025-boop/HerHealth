@@ -66,6 +66,15 @@ export async function signOut() {
   if (error) throw new Error(toFriendlyMessage(error))
 }
 
+/**
+ * Clears this device's session without a server call. Used after the server
+ * has confirmed account deletion: the login no longer exists, so there is no
+ * server session left to revoke.
+ */
+export async function clearLocalSession() {
+  await supabase.auth.signOut({ scope: 'local' })
+}
+
 export async function requestPasswordReset(email: string) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${window.location.origin}/reset-password`,

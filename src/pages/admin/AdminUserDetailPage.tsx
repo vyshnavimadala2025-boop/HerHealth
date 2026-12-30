@@ -40,7 +40,7 @@ function AdminUserDetailPage() {
 
       <PageHeader
         title={status === 'ready' && user ? user.fullName || 'User' : 'User'}
-        description={status === 'ready' ? user?.email : undefined}
+        description={status === 'ready' ? (user?.email || undefined) : undefined}
       />
 
       {status === 'loading' && (
@@ -75,7 +75,7 @@ function AdminUserDetailPage() {
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <Field label="Name" value={user.fullName || '—'} />
-                <Field label="Email" value={user.email} />
+                <Field label="Email" value={user.email || 'No email on file'} />
                 <Field label="User ID" value={<span className="font-mono text-caption break-all">{user.id}</span>} />
                 <Field label="Created" value={formatAdminDate(user.createdAt)} />
               </CardContent>

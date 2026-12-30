@@ -1,73 +1,61 @@
 import { Briefcase, Droplet, Footprints, Home, Moon, Smartphone, Sun, Waves } from 'lucide-react'
 import MetricCardGrid, { type MetricCard } from '@/components/shared/MetricCardGrid'
+import UntrackedFactorsPanel, { type UntrackedFactor } from '@/components/shared/UntrackedFactorsPanel'
 import type { SourceStatus } from '@/components/shared/dataStateText'
 import { describeTrackedFactor } from '@/components/shared/dataStateText'
 import type { SleepSummary } from '@/features/sleepIntelligence/sleepCalculations'
 import type { NutritionSummary } from '@/features/nutritionCompanion/nutritionCalculations'
 import type { StressRecoverySummary } from '@/features/stressRecovery/stressRecoveryCalculations'
 
-const NOT_TRACKED = 'Not yet tracked'
-const NOT_TRACKED_ACCENT = 'bg-muted text-muted-foreground'
 const TRACKED_ACCENT = 'bg-lavender text-lavender-foreground'
 
 /**
  * Movement, Outdoor Time, Screen Time, Work Environment, and
- * Environmental Comfort have no tracked field anywhere in SIRILA
- * today, so these five stay honestly "not yet tracked". Sleep Quality,
- * Hydration, and Stress are built from real Stage 3 data below.
+ * Environmental Comfort have no tracked field anywhere in SIRILA today.
+ * They're listed once, as educational context, under a plain explanation
+ * (UntrackedFactorsPanel) — never as metric cards reading "Not yet
+ * tracked", which looked like empty readings and could be mistaken for
+ * zero activity. Sleep Quality, Hydration, and Stress are built from real
+ * Stage 3 data below, and link to where they're logged when there isn't
+ * enough data yet.
  */
-const UNTRACKED_CARDS: MetricCard[] = [
+const UNTRACKED_FACTORS: UntrackedFactor[] = [
   {
     key: 'movement',
     icon: Footprints,
     label: 'Movement',
-    status: NOT_TRACKED,
-    trend: 'Weekly trend: not yet available',
     caption: 'Gentle, regular movement supports mood and energy.',
-    accentClassName: NOT_TRACKED_ACCENT,
-    tracked: false,
   },
   {
     key: 'outdoor-time',
     icon: Sun,
     label: 'Outdoor Time',
-    status: NOT_TRACKED,
-    trend: 'Weekly trend: not yet available',
     caption: 'Time outdoors is often associated with a lift in mood.',
-    accentClassName: NOT_TRACKED_ACCENT,
-    tracked: false,
   },
   {
     key: 'screen-time',
     icon: Smartphone,
     label: 'Screen Time',
-    status: NOT_TRACKED,
-    trend: 'Weekly trend: not yet available',
     caption: 'Mindful screen breaks can support focus and rest.',
-    accentClassName: NOT_TRACKED_ACCENT,
-    tracked: false,
   },
   {
     key: 'work-environment',
     icon: Briefcase,
     label: 'Work Environment',
-    status: NOT_TRACKED,
-    trend: 'Weekly trend: not yet available',
     caption: 'A comfortable workspace can support focus and ease.',
-    accentClassName: NOT_TRACKED_ACCENT,
-    tracked: false,
   },
   {
     key: 'environmental-comfort',
     icon: Home,
     label: 'Environmental Comfort',
-    status: NOT_TRACKED,
-    trend: 'Weekly trend: not yet available',
     caption: 'A comfortable surrounding space can support general ease.',
-    accentClassName: NOT_TRACKED_ACCENT,
-    tracked: false,
   },
 ]
+
+/** Link to the real logging page only once loading finished and there isn't enough data yet. */
+function logAction(sourceStatus: SourceStatus, hasData: boolean, label: string, href: string): MetricCard['action'] {
+  return sourceStatus === 'ready' && !hasData ? { label, href } : undefined
+}
 
 interface TodaySnapshotProps {
   status: 'loading' | 'ready' | 'error'
@@ -92,7 +80,7 @@ function TodaySnapshot({
     sleepStatus,
     sleepSummary.hasSufficientData,
     sleepSummary.qualityTrend,
-    'From Sleep Intelligence',
+    'From Sleep Tracker',
   )
   const hydration = describeTrackedFactor(
     nutritionStatus,
@@ -117,6 +105,7 @@ function TodaySnapshot({
       caption: 'Restful, consistent sleep supports the body’s natural rhythms.',
       accentClassName: TRACKED_ACCENT,
       tracked: true,
+      action: logAction(sleepStatus, sleepSummary.hasSufficientData, 'Log sleep', '/sleep-intelligence'),
     },
     {
       key: 'hydration',
@@ -127,8 +116,13 @@ function TodaySnapshot({
       caption: 'Staying hydrated throughout the day supports overall wellbeing.',
       accentClassName: TRACKED_ACCENT,
       tracked: true,
+      action: logAction(
+        nutritionStatus,
+        nutritionSummary.hasSufficientData && nutritionSummary.avgHydrationGlasses !== null,
+        'Log hydration',
+        '/nutrition-companion',
+      ),
     },
-    UNTRACKED_CARDS[0],
     {
       key: 'stress',
       icon: Waves,
@@ -138,11 +132,8 @@ function TodaySnapshot({
       caption: 'How the body responds to stress can shift throughout the day.',
       accentClassName: TRACKED_ACCENT,
       tracked: true,
+      action: logAction(stressRecoveryStatus, stressRecoverySummary.hasSufficientData, 'Log stress & recovery', '/stress-recovery'),
     },
-    UNTRACKED_CARDS[1],
-    UNTRACKED_CARDS[2],
-    UNTRACKED_CARDS[3],
-    UNTRACKED_CARDS[4],
   ]
 
   return (
@@ -153,7 +144,12 @@ function TodaySnapshot({
           A snapshot of the everyday factors that may influence how you feel.
         </p>
       </div>
-      <MetricCardGrid status={status} cards={cards} />
+      <MetricCardGrid status={status} cards={cards} columnsClassName="grid grid-cols-1 gap-4 sm:grid-cols-3" />
+      <UntrackedFactorsPanel
+        title="Not recorded in SIRILA yet"
+        description="SIRILA doesn’t have a way to log these yet, so there’s nothing to show for them — that’s not the same as zero. They’re here as gentle, general context."
+        factors={UNTRACKED_FACTORS}
+      />
     </section>
   )
 }

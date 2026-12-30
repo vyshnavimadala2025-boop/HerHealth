@@ -6,7 +6,12 @@ import DeleteAllDataDialog from '@/features/dataPrivacy/DeleteAllDataDialog'
 import { useDataDeletion } from '@/features/dataPrivacy/useDataDeletion'
 import { DATA_CATEGORIES } from '@/features/dataPrivacy/types'
 
-function DataPrivacySection() {
+interface DataPrivacySectionProps {
+  /** Called after the server confirms that all wellness data was deleted. */
+  onWellnessDataDeleted?: () => void
+}
+
+function DataPrivacySection({ onWellnessDataDeleted }: DataPrivacySectionProps = {}) {
   const { deleteCategory, deleteAllData } = useDataDeletion()
 
   return (
@@ -49,11 +54,13 @@ function DataPrivacySection() {
         </ul>
 
         <div className="flex flex-col gap-2 rounded-lg border border-destructive/40 p-3">
-          <p className="text-sm font-medium">Delete everything</p>
+          <p className="text-sm font-medium">Delete all wellness data</p>
           <p className="text-caption text-muted-foreground">
-            Permanently deletes all categories above at once. This cannot be undone.
+            Permanently deletes all of your wellness data at once, including pregnancy and
+            fertility records, in a single step. Your account, name, email, onboarding status and
+            feedback are kept. This cannot be undone.
           </p>
-          <DeleteAllDataDialog onConfirmDeleteAll={deleteAllData} />
+          <DeleteAllDataDialog onConfirmDeleteAll={deleteAllData} onDeleted={onWellnessDataDeleted} />
         </div>
       </CardContent>
     </Card>

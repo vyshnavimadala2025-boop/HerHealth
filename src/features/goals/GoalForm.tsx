@@ -272,7 +272,7 @@ function GoalForm({ editingGoal, defaultCategory = 'custom', onCreate, onUpdate,
                 value={targetPeriod}
                 onChange={(event) => setTargetPeriod(event.target.value as TargetPeriod | '')}
                 disabled={!targetCount.trim()}
-                className="border-input h-9 w-full rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="border-input h-9 w-full rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">One-time target</option>
                 {TARGET_PERIODS.map((period) => (

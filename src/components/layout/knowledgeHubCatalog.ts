@@ -31,6 +31,12 @@ export interface KnowledgeHubTopic {
   description: string
   href: string
   icon: LucideIcon
+  /**
+   * 'read': a page of educational reading (an article or help answers).
+   * 'tool': a SIRILA tracker with some built-in education. Shown separately
+   * so a tracker is never presented as an article.
+   */
+  kind: 'read' | 'tool'
 }
 
 export const KNOWLEDGE_HUB_TOPICS: KnowledgeHubTopic[] = [
@@ -40,76 +46,87 @@ export const KNOWLEDGE_HUB_TOPICS: KnowledgeHubTopic[] = [
     description: 'A general, educational overview of women’s health topics.',
     href: '/womens-health',
     icon: Flower2,
+    kind: 'read',
   },
   {
     key: 'hormones',
     title: 'Hormones',
-    description: 'Understanding hormones and their role in wellbeing.',
+    description: 'Cycle & Mood Patterns: your mood and energy across your cycle, with a learning section on hormones.',
     href: '/hormone-balance',
     icon: Waves,
+    kind: 'tool',
   },
   {
     key: 'cycle-health',
     title: 'Cycle Health',
-    description: 'Educational content about the menstrual cycle.',
+    description: 'Cycle Tracker: log periods, see estimates and how they are worked out.',
     href: '/cycle-tracker',
     icon: HeartPulse,
+    kind: 'tool',
   },
   {
     key: 'pcos',
     title: 'PCOS',
-    description: 'General information about PCOS/PCOD wellness.',
+    description: 'PCOS/PCOD Wellness: record daily observations to discuss with your clinician.',
     href: '/wellness-tracker',
     icon: Leaf,
+    kind: 'tool',
   },
   {
     key: 'fertility',
     title: 'Fertility',
-    description: 'Educational content about fertility wellness.',
+    description: 'Fertility Journey: log daily fertility signs and wellbeing.',
     href: '/fertility-journey',
     icon: Sparkles,
+    kind: 'tool',
   },
   {
     key: 'pregnancy',
     title: 'Pregnancy',
-    description: 'General pregnancy wellness education.',
+    description: 'Pregnancy & Baby Growth: weekly development notes, appointments and daily logs.',
     href: '/baby-growth',
     icon: Baby,
+    kind: 'tool',
   },
   {
     key: 'nutrition',
     title: 'Nutrition',
-    description: 'Everyday nutrition education and awareness.',
+    description: 'Nutrition Companion: log meals and hydration.',
     href: '/nutrition-companion',
     icon: Apple,
+    kind: 'tool',
   },
   {
     key: 'sleep',
     title: 'Sleep',
-    description: 'How rest and sleep relate to overall wellness.',
+    description: 'Sleep Tracker: log your sleep and see your own patterns.',
     href: '/sleep-intelligence',
     icon: Moon,
+    kind: 'tool',
   },
   {
     key: 'mental-wellness',
     title: 'Mental Wellness',
-    description: 'Gentle, educational mental wellness content.',
+    description: 'Stress & Recovery: log stress and recovery and reflect on what helps.',
     href: '/stress-recovery',
     icon: Brain,
+    kind: 'tool',
   },
   {
     key: 'lifestyle',
     title: 'Lifestyle',
-    description: 'How everyday lifestyle habits may relate to wellness.',
+    description: 'Lifestyle Overview: your sleep, nutrition and stress logs side by side.',
     href: '/lifestyle-intelligence',
     icon: Compass,
+    kind: 'tool',
   },
   {
     key: 'preventive-care',
     title: 'Preventive Care',
-    description: 'General education about preventive health habits.',
+    description: 'Preventive Screening Planner: plan and record your screenings.',
     href: '/preventive-screening-planner',
     icon: ShieldCheck,
+    kind: 'tool',
   },
   {
     key: 'faqs',
@@ -117,5 +134,6 @@ export const KNOWLEDGE_HUB_TOPICS: KnowledgeHubTopic[] = [
     description: 'Answers to frequently asked questions.',
     href: '/help-center',
     icon: HelpCircle,
+    kind: 'read',
   },
 ]

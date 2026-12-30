@@ -139,7 +139,7 @@ function ReminderActivityRow({ activityType, label, preference, onSave }: Remind
                     onClick={() => toggleDay(day.value)}
                     aria-pressed={checked}
                     className={cn(
-                      'rounded-full border px-3 py-1 text-caption transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+                      'rounded-full border px-3 py-1 text-caption transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
                       checked
                         ? 'border-primary bg-accent/40 text-foreground'
                         : 'border-border text-muted-foreground',
@@ -206,8 +206,8 @@ function ReminderPreferencesForm({ status, preferences, onSave, onRetry }: Remin
           <CardTitle>Reminders</CardTitle>
         </div>
         <CardDescription>
-          In-app reminder preferences only — SIRILA does not send notifications outside the
-          app yet. This shows your saved settings; it does not alert you automatically.
+          Saved reminder preferences only — SIRILA can&apos;t send reminders yet, inside or
+          outside the app. This shows your saved settings; it does not alert you.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

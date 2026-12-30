@@ -16,6 +16,7 @@ import { classifyCheckoutFailure, RazorpayCheckoutError } from '@/features/subsc
 import { useAuth } from '@/features/auth/useAuth'
 import type { BillingInterval, PlanId } from '@/features/subscription/types'
 import { cn } from '@/lib/utils'
+import Main from '@/components/shared/Main'
 
 const BILLING_INTERVALS: { value: BillingInterval; label: string }[] = [
   { value: 'monthly', label: 'Monthly' },
@@ -161,7 +162,7 @@ function SubscriptionPage() {
 
   if (status === 'error' || plansStatus === 'error') {
     return (
-      <main className="flex flex-1 flex-col items-center justify-center gap-4 bg-hero-panel px-4 py-16 text-center">
+      <Main className="flex flex-1 flex-col items-center justify-center gap-4 bg-hero-panel px-4 py-16 text-center">
         <AlertTriangle className="size-8 text-attention" aria-hidden="true" />
         <p className="max-w-sm text-body text-hero-panel-foreground/80">
           We couldn&apos;t load your subscription. Please check your connection and try again.
@@ -177,7 +178,7 @@ function SubscriptionPage() {
         >
           Try again
         </Button>
-      </main>
+      </Main>
     )
   }
 
@@ -195,7 +196,7 @@ function SubscriptionPage() {
   const showPendingCheckoutBanner = hasPendingCheckout && processingPlanId !== 'premium'
 
   return (
-    <main className="relative flex-1 overflow-hidden bg-hero-panel">
+    <Main className="relative flex-1 overflow-hidden bg-hero-panel">
       <AmbientOrb color="var(--primary)" size={520} top="-160px" left="8%" opacity={0.16} />
       <AmbientOrb color="var(--lavender)" size={420} top="30%" right="-120px" opacity={0.14} />
       <AmbientOrb color="var(--peach)" size={380} bottom="-140px" left="30%" opacity={0.1} />
@@ -330,7 +331,7 @@ function SubscriptionPage() {
           View billing history
         </Link>
       </div>
-    </main>
+    </Main>
   )
 }
 

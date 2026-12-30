@@ -17,7 +17,9 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import AmbientOrb from '@/components/shared/AmbientOrb'
-import aboutImage from '@/assets/images/herhealth-about-hero.png'
+import { aboutHero } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 const VALUE_POINTS: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -97,7 +99,7 @@ const HERO_OVERLAY =
 
 function AboutPage() {
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section className="relative bg-background lg:flex lg:min-h-[560px] lg:items-center xl:min-h-[680px]">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-6 sm:px-6 lg:py-16">
           <div className="flex max-w-lg animate-in fade-in slide-in-from-bottom-4 flex-col items-start gap-5 text-left duration-700 lg:ml-auto">
@@ -129,13 +131,13 @@ function AboutPage() {
 
         <div
           aria-hidden="true"
-          className="h-[360px] w-full animate-in fade-in bg-cover bg-[32%_30%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
-          style={{ backgroundImage: `url(${aboutImage})` }}
+          className="hero-bg h-[360px] w-full animate-in fade-in bg-cover bg-[32%_30%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
+          style={heroBackgroundStyle(aboutHero)}
         />
         <div
           aria-hidden="true"
-          className="hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[12%_34%] xl:bg-[18%_center]"
-          style={{ backgroundImage: `${HERO_OVERLAY}, url(${aboutImage})` }}
+          className="hero-bg hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[12%_34%] xl:bg-[18%_center]"
+          style={heroBackgroundStyle(aboutHero, HERO_OVERLAY)}
         />
       </section>
 
@@ -304,7 +306,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </Main>
   )
 }
 

@@ -6,6 +6,7 @@ import JournalEntryList from '@/features/journal/JournalEntryList'
 import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { JournalEntry } from '@/features/journal/types'
+import Main from '@/components/shared/Main'
 
 function JournalPage() {
   const { entries, status, hasMore, isLoadingMore, loadMore, create, update, removeEntry, retry } =
@@ -34,7 +35,7 @@ function JournalPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <PageHeader
         title="Journal"
         description="A private space for longer personal reflections and observations."
@@ -65,7 +66,7 @@ function JournalPage() {
         onEdit={setEditingEntry}
         onDeleted={handleDeleted}
       />
-    </main>
+    </Main>
   )
 }
 

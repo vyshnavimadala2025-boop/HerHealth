@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { MessageCircle, Sparkles } from 'lucide-react'
-import { AI_CAPABILITIES } from '@/features/aiIntelligence/constants'
+import { AI_CAPABILITIES, FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 
 /**
  * A dedicated landing-page moment for SIRILA Intelligence (/ai) — the
@@ -11,6 +11,11 @@ import { AI_CAPABILITIES } from '@/features/aiIntelligence/constants'
  * page's narrative, and mirrors the real chat UI's bubble-free, editorial
  * text treatment (see MessageBubble.tsx) rather than inventing a generic
  * "chat bubble" mockup that doesn't match the product.
+ *
+ * While conversational chat isn't enabled (central feature-availability
+ * config), the section says so plainly instead of inviting visitors to
+ * "try" it, and the sample exchange is labelled as an illustration — it is
+ * not a real SIRILA response.
  */
 function SirilaIntelligenceSection() {
   return (
@@ -52,12 +57,18 @@ function SirilaIntelligenceSection() {
             ))}
           </ul>
 
-          <Link
-            to="/ai"
-            className="mt-3 w-fit text-sm font-medium text-hero-panel-foreground underline decoration-hero-panel-foreground/40 underline-offset-4 transition-colors hover:decoration-hero-panel-foreground"
-          >
-            Try SIRILA Intelligence →
-          </Link>
+          {FEATURE_SIRILA_CHAT ? (
+            <Link
+              to="/ai"
+              className="mt-3 w-fit text-sm font-medium text-hero-panel-foreground underline decoration-hero-panel-foreground/40 underline-offset-4 transition-colors hover:decoration-hero-panel-foreground"
+            >
+              Try SIRILA Intelligence →
+            </Link>
+          ) : (
+            <p className="mt-3 w-fit rounded-full border border-dashed border-hero-panel-foreground/25 px-3 py-1 text-caption font-medium tracking-wide text-hero-panel-foreground/75 uppercase">
+              Being prepared — not yet available
+            </p>
+          )}
         </div>
 
         <div aria-hidden="true" className="flex flex-col gap-5 rounded-2xl border border-hero-panel-foreground/12 bg-hero-panel-foreground/[0.04] p-6 sm:p-8">
@@ -75,7 +86,9 @@ function SirilaIntelligenceSection() {
             </p>
           </div>
           <p className="text-caption text-hero-panel-foreground/45">
-            General wellness information only — not a diagnosis or medical advice.
+            {FEATURE_SIRILA_CHAT
+              ? 'General wellness information only — not a diagnosis or medical advice.'
+              : 'Illustrative example only — not a real SIRILA response. General wellness information, never a diagnosis or medical advice.'}
           </p>
         </div>
       </div>

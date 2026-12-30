@@ -3,7 +3,9 @@ import { CalendarHeart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card'
 import Skeleton from '@/components/shared/Skeleton'
-import { formatFriendlyDate } from '@/features/periods/dateUtils'
+import { formatFriendlyDate, getLocalDateString } from '@/features/periods/dateUtils'
+import CycleHaloSlot from '@/features/visuals/CycleHaloSlot'
+import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
 import type { PeriodRecord } from '@/features/periods/types'
 
 interface DashboardCycleCardProps {
@@ -50,7 +52,12 @@ function DashboardCycleCard({
         )}
 
         {status === 'ready' && latest && (
-          <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-5">
+          {(() => {
+            const halo = buildCycleHaloModel(records, getLocalDateString())
+            return halo ? <CycleHaloSlot model={halo} size={132} showLegend={false} className="hidden shrink-0 sm:flex" /> : null
+          })()}
+          <div className="flex flex-1 flex-col gap-2">
             <p>Last period started on {formatFriendlyDate(latest.startDate)}.</p>
 
             {cycleLength && estimatedNextPeriod ? (
@@ -74,6 +81,7 @@ function DashboardCycleCard({
             <p className="text-caption text-muted-foreground">
               Estimates are based only on your recorded dates and may vary.
             </p>
+          </div>
           </div>
         )}
       </CardContent>

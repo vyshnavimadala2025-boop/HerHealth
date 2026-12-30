@@ -1,8 +1,9 @@
 import { AlertTriangle } from 'lucide-react'
+import Main from '@/components/shared/Main'
 
 function MedicalDisclaimerPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-14 sm:px-6">
+    <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-14 sm:px-6">
       <div className="flex flex-col items-start gap-4 animate-in fade-in slide-in-from-bottom-1 duration-500 motion-reduce:animate-none">
         <div className="flex size-12 items-center justify-center rounded-full bg-attention text-attention-foreground">
           <AlertTriangle className="size-5" aria-hidden="true" />
@@ -54,7 +55,7 @@ function MedicalDisclaimerPage() {
           experiencing a medical emergency, contact emergency services in your area immediately.
         </p>
       </section>
-    </main>
+    </Main>
   )
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Feather, Sparkles } from 'lucide-react'
+import { Feather, Lightbulb } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { useGoalsData } from '@/features/goals/useGoalsData'
@@ -12,6 +12,7 @@ import { calculateStressRecoverySummary } from '@/features/stressRecovery/stress
 import { buildRecoveryFocusSuggestions } from '@/features/recoveryPlanner/recoveryFocusSuggestions'
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { WellnessGoal } from '@/features/goals/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Recovery Planner (Stage 3E) — a focused view over the EXISTING Wellness
@@ -48,7 +49,7 @@ function RecoveryPlannerPage() {
   const suggestions = buildRecoveryFocusSuggestions(sleepSummary, stressRecoverySummary)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Feather className="size-6" aria-hidden="true" />
@@ -65,10 +66,10 @@ function RecoveryPlannerPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Sparkles className="size-4 text-primary" aria-hidden="true" />
+            <Lightbulb className="size-4 text-primary" aria-hidden="true" />
             <CardTitle>Your Recovery Focus</CardTitle>
           </div>
-          <CardDescription>Based only on what you&apos;ve tracked in Sleep Intelligence and Stress &amp; Recovery.</CardDescription>
+          <CardDescription>Based only on what you&apos;ve tracked in Sleep Tracker and Stress &amp; Recovery.</CardDescription>
         </CardHeader>
         <CardContent>
           {suggestions.length > 0 ? (
@@ -83,7 +84,7 @@ function RecoveryPlannerPage() {
           ) : (
             <p className="text-sm text-muted-foreground">
               Choose a small recovery action below and track your progress over time. Once you&apos;ve tracked a bit
-              more in Sleep Intelligence or Stress &amp; Recovery, personal focus suggestions will appear here.
+              more in Sleep Tracker or Stress &amp; Recovery, personal focus suggestions will appear here.
             </p>
           )}
         </CardContent>
@@ -110,7 +111,7 @@ function RecoveryPlannerPage() {
         onDeleted={handleDeleted}
         onRetry={goalsData.retry}
       />
-    </main>
+    </Main>
   )
 }
 

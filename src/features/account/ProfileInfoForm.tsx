@@ -104,7 +104,7 @@ function ProfileInfoForm() {
 
           <div className="flex flex-col gap-1.5">
             <Label>Email</Label>
-            <p className="text-sm text-muted-foreground">{user?.email}</p>
+            <p className="text-sm text-muted-foreground">{user?.email || 'No email on file'}</p>
           </div>
 
           <div className="flex flex-col gap-1.5">

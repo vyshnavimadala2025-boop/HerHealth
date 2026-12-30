@@ -1,4 +1,4 @@
-import { ClipboardList, Compass, LineChart, NotebookPen, Sparkles } from 'lucide-react'
+import { ClipboardList, Compass, LineChart, NotebookPen, CalendarRange } from 'lucide-react'
 
 const UPCOMING_SECTIONS = [
   {
@@ -21,14 +21,14 @@ const UPCOMING_SECTIONS = [
   },
   {
     key: 'weekly-environmental-summary',
-    icon: Sparkles,
+    icon: CalendarRange,
     title: 'Weekly Environmental Summary',
     description: 'Charts and trend indicators summarizing a week of logged environmental context.',
   },
   {
     key: 'ai-wellness-reflection',
     icon: NotebookPen,
-    title: 'AI Wellness Reflection',
+    title: 'Weekly Wellness Reflection',
     description: 'A friendly, rule-based weekly reflection generated from your logged entries.',
   },
 ]
@@ -46,10 +46,11 @@ function UpcomingTrackingPanel() {
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-dashed border-border bg-muted/20 p-5">
       <div>
-        <h2 className="font-display text-lg text-foreground">More tracking, coming soon</h2>
+        <h2 className="font-display text-lg text-foreground">Planned, not yet available</h2>
         <p className="text-caption text-muted-foreground">
           These sections need a new place to store your daily entries, which SIRILA doesn&apos;t
-          have yet. They&apos;ll appear here once that&apos;s been reviewed and added.
+          have yet. They&apos;re ideas under review, not features you can use today — nothing is
+          being collected for them.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

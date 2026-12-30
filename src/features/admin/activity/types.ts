@@ -49,7 +49,7 @@ export function describeActivityEvent(eventType: ActivityEventType): string {
     case 'cycle_tracker_saved':
       return 'Cycle Tracker entry saved'
     case 'sleep_activity_saved':
-      return 'Sleep Intelligence entry saved'
+      return 'Sleep Tracker entry saved'
     case 'nutrition_activity_saved':
       return 'Nutrition Companion entry saved'
     case 'stress_recovery_saved':
@@ -71,6 +71,6 @@ export function describeActivityEvent(eventType: ActivityEventType): string {
 export const UNTRACKED_ACTIVITY_TYPES: { label: string; reason: string }[] = [
   { label: 'Feature page opens / views', reason: 'No page-view instrumentation exists — only saved records are tracked.' },
   { label: 'Knowledge Hub interaction', reason: 'A static content catalog — no user data table.' },
-  { label: 'AI Health Insights / Wellness Score views', reason: 'Computed client-side — never persisted.' },
+  { label: 'Health Pattern Insights / Wellness Score views', reason: 'Computed client-side — never persisted.' },
   { label: 'Session duration', reason: 'Not recorded anywhere in the current application.' },
 ]

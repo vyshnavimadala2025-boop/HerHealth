@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
-import onboardingImage from '@/assets/images/herhealth-onboarding-wellness.png'
+import { onboardingWellness } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import SirilaLogo from '@/components/brand/SirilaLogo'
+import Main from '@/components/shared/Main'
 
 interface OnboardingLayoutProps {
   children: ReactNode
@@ -21,23 +23,22 @@ function OnboardingLayout({ children }: OnboardingLayoutProps) {
       <div
         role="img"
         aria-label="A woman using a wellness app on her phone in a calm and private home setting"
-        className="h-[200px] w-full shrink-0 animate-in fade-in bg-cover bg-[68%_26%] duration-700 sm:h-[240px] lg:hidden"
-        style={{ backgroundImage: `url(${onboardingImage})` }}
+        className="hero-bg h-[200px] w-full shrink-0 animate-in fade-in bg-cover bg-[68%_26%] duration-700 sm:h-[240px] lg:hidden"
+        style={heroBackgroundStyle(onboardingWellness)}
       />
       <div
         role="img"
         aria-label="A woman using a wellness app on her phone in a calm and private home setting"
-        className="hidden animate-in fade-in duration-700 lg:block lg:w-[48%] lg:shrink-0 lg:bg-cover lg:bg-[62%_20%]"
-        style={{ backgroundImage: `url(${onboardingImage})` }}
+        className="hero-bg hidden animate-in fade-in duration-700 lg:block lg:w-[48%] lg:shrink-0 lg:bg-cover lg:bg-[62%_20%]"
+        style={heroBackgroundStyle(onboardingWellness)}
       />
 
-      <main className="flex flex-1 flex-col bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[52%] lg:px-12 lg:py-10">
+      <Main className="flex flex-1 flex-col bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[52%] lg:px-12 lg:py-10">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2 font-display text-lg font-medium text-foreground"
+          className="flex shrink-0 items-center self-start text-foreground"
         >
-          <HeartPulse className="size-5 text-primary" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" />
         </Link>
 
         <div className="flex flex-1 items-center justify-center py-6">
@@ -45,7 +46,7 @@ function OnboardingLayout({ children }: OnboardingLayoutProps) {
             {children}
           </div>
         </div>
-      </main>
+      </Main>
     </div>
   )
 }

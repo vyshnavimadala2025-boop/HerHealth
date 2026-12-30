@@ -3,6 +3,7 @@ import { Target } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
+import HowThisWorks from '@/components/shared/HowThisWorks'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import ProgressRing from '@/components/shared/ProgressRing'
@@ -11,6 +12,7 @@ import { useHealthTrendsData } from '@/features/insights/useHealthTrendsData'
 import TrendRangeSelector from '@/features/insights/TrendRangeSelector'
 import { formatFriendlyDate } from '@/features/periods/dateUtils'
 import type { HealthTrendRangeKey } from '@/features/insights/healthTrendsCalculations'
+import Main from '@/components/shared/Main'
 
 /**
  * Wellness Score (Stage 2) — a standalone product page, not a new
@@ -32,7 +34,7 @@ function WellnessScorePage() {
   const trendPoints = trends.buckets.map((bucket) => ({ label: bucket.label, value: bucket.wellnessScore }))
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Target className="size-6" aria-hidden="true" />
@@ -40,6 +42,7 @@ function WellnessScorePage() {
         <PageHeader
           title="Wellness Score"
           description="A SIRILA wellness metric, not a medical score."
+          uses="Your daily check-ins, plus journal entries and goal progress, in the selected time range."
           captions={[
             'A rule-based composite of your own recorded consistency, mood, energy, and engagement — educational only. It never diagnoses a condition or predicts a health outcome.',
           ]}
@@ -131,6 +134,29 @@ function WellnessScorePage() {
             </CardContent>
           </Card>
 
+          <HowThisWorks summary="How this score is calculated">
+            <p>The score runs from 0 to 100 and is worked out separately for each period in the chart.</p>
+            <ul className="flex list-disc flex-col gap-1 pl-5">
+              <li>
+                <span className="text-foreground">Check-in consistency (40%)</span>: the share of days in the period with a
+                check-in.
+              </li>
+              <li>
+                <span className="text-foreground">Mood (20%)</span> and <span className="text-foreground">Energy (20%)</span>:
+                your average rating on a 1–5 scale, converted to 0–100.
+              </li>
+              <li>
+                <span className="text-foreground">Journal &amp; goal engagement (20%)</span>: 10 points per journal entry, 15 per
+                goal completed and 5 per goal progress entry, capped at 100.
+              </li>
+            </ul>
+            <p>
+              If something hasn&apos;t been recorded (for example, no mood ratings), it is left out and the remaining weights are
+              scaled up to 100%. Shown weights reflect that. With no check-ins in a period, no score is shown.
+            </p>
+            <p>It is a fixed rule applied to your own entries — not AI, and not a medical assessment.</p>
+          </HowThisWorks>
+
           <Card>
             <CardHeader>
               <CardTitle>Score trend</CardTitle>
@@ -156,7 +182,7 @@ function WellnessScorePage() {
           </p>
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

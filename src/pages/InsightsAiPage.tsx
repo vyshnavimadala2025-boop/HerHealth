@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
@@ -17,6 +17,7 @@ import { useStressRecoveryData } from '@/features/stressRecovery/useStressRecove
 import { calculateStressRecoverySummary } from '@/features/stressRecovery/stressRecoveryCalculations'
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { TimelineEntryType } from '@/features/reports/types'
+import Main from '@/components/shared/Main'
 
 function mostRecentDate(timeline: { date: string; type: TimelineEntryType }[], types: TimelineEntryType[]): string | null {
   const entry = timeline.find((item) => types.includes(item.type))
@@ -105,10 +106,10 @@ function InsightsAiPage() {
   const hasAnyTrackedCategory = categories.some((category) => category.tracked)
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
-          <Sparkles className="size-6" aria-hidden="true" />
+          <Lightbulb className="size-6" aria-hidden="true" />
         </div>
         <PageHeader
           title="Your Wellness Patterns"
@@ -131,7 +132,7 @@ function InsightsAiPage() {
 
       {status === 'error' && (
         <EmptyState
-          icon={Sparkles}
+          icon={Lightbulb}
           title="We couldn't load your insights"
           description="Please refresh the page and try again."
         />
@@ -139,7 +140,7 @@ function InsightsAiPage() {
 
       {status === 'ready' && !hasAnyTrackedCategory && (
         <EmptyState
-          icon={Sparkles}
+          icon={Lightbulb}
           title="Your wellness patterns will appear here"
           description="Once you've completed a few check-ins, recorded a period, or logged a goal, SIRILA will start reflecting gentle, educational observations back to you."
           action={
@@ -184,7 +185,7 @@ function InsightsAiPage() {
         These are gentle, pattern-based observations from the information you&apos;ve recorded in SIRILA —
         educational only, never a diagnosis, prediction, or medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

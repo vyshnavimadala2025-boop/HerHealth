@@ -1,5 +1,6 @@
 import { ChevronDown, HelpCircle, Mail } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
+import Main from '@/components/shared/Main'
 
 interface HelpTopic {
   key: string
@@ -34,15 +35,15 @@ const HELP_TOPICS: HelpTopic[] = [
   },
   {
     key: 'ai-insights',
-    question: 'Are the "AI Insights" powered by real AI?',
+    question: 'Are SIRILA’s insights powered by AI?',
     answer:
-      'The insights across SIRILA are deterministic, rule-based observations about the information you have personally recorded — not output from a machine-learning model. They are labeled honestly as pattern-based observations for exactly this reason.',
+      'The insights across SIRILA are deterministic, rule-based observations about the information you have personally recorded — not output from a machine-learning model. That’s why every insight is labeled “Rule-based”, and none is labeled as AI.',
   },
   {
     key: 'local-only-tools',
-    question: 'Some tools say "saved on this device only" — what does that mean?',
+    question: 'Where is what I log saved?',
     answer:
-      'A few newer tools (like Sleep Intelligence and Nutrition Companion) store what you log in your browser’s local storage rather than in your SIRILA account. That means the data stays private to this device and browser, and won’t sync to your account or other devices — it’s clearly labeled wherever this applies.',
+      'Everything you log in SIRILA’s trackers — check-ins, periods, sleep, nutrition, symptoms, journal entries and the rest — is saved to your SIRILA account, where only you can read it. The one setting saved on this device only is your appearance choice (light, dark or system). You can export or delete your data at any time from Reports and Profile.',
   },
   {
     key: 'missing-feature',
@@ -60,7 +61,7 @@ const HELP_TOPICS: HelpTopic[] = [
 /** Real, complete Help Center — product/app usage FAQs (distinct from Learn's health-education FAQs). */
 function HelpCenterPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <HelpCircle className="size-6" aria-hidden="true" />
@@ -71,7 +72,7 @@ function HelpCenterPage() {
       <div className="flex flex-col gap-3">
         {HELP_TOPICS.map((topic) => (
           <details key={topic.key} className="group rounded-xl border border-border bg-card">
-            <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
               {topic.question}
               <ChevronDown
                 className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
@@ -94,7 +95,7 @@ function HelpCenterPage() {
           </a>
         </div>
       </div>
-    </main>
+    </Main>
   )
 }
 

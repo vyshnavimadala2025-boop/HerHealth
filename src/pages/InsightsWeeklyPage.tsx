@@ -1,4 +1,6 @@
-import { NotebookPen, ClipboardCheck, Smile, Zap, Target, Moon, HeartPulse, Flame, Compass, Sparkles } from 'lucide-react'
+import {
+  Lightbulb, NotebookPen, ClipboardCheck, Smile, Zap, Target, Moon, HeartPulse, Flame, Compass } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Link } from 'react-router-dom'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
@@ -21,6 +23,7 @@ import { calculateSleepSummary } from '@/features/sleepIntelligence/sleepCalcula
 import { useStressRecoveryData } from '@/features/stressRecovery/useStressRecoveryData'
 import { calculateStressRecoverySummary } from '@/features/stressRecovery/stressRecoveryCalculations'
 import { describeTrackedFactor, capitalize } from '@/components/shared/dataStateText'
+import Main from '@/components/shared/Main'
 
 /**
  * Insights → Weekly Summary. Reuses useInsightsData() (mood/energy trend,
@@ -58,7 +61,7 @@ function InsightsWeeklyPage() {
     sleepData.status,
     sleepSummary.hasSufficientData,
     sleepSummary.qualityTrend,
-    'From Sleep Intelligence',
+    'From Sleep Tracker',
   )
   const recoveryReady =
     stressRecoveryData.status === 'ready' &&
@@ -138,7 +141,7 @@ function InsightsWeeklyPage() {
       label: 'Sleep tracking',
       status: sleepDisplay.statusText,
       trend: sleepDisplay.trendText,
-      caption: 'From your Sleep Intelligence log.',
+      caption: 'From your Sleep Tracker log.',
       accentClassName: 'bg-lavender text-lavender-foreground',
       tracked: true,
     },
@@ -187,7 +190,7 @@ function InsightsWeeklyPage() {
       : null
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <NotebookPen className="size-6" aria-hidden="true" />
@@ -321,9 +324,9 @@ function InsightsWeeklyPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-2">
-                  <p className="text-sm text-muted-foreground">Lifestyle Intelligence has its own weekly progress view.</p>
+                  <p className="text-sm text-muted-foreground">Lifestyle Overview has its own weekly progress view.</p>
                   <Link to="/lifestyle-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                    Open Lifestyle Intelligence
+                    Open Lifestyle Overview
                   </Link>
                 </CardContent>
               </Card>
@@ -337,7 +340,7 @@ function InsightsWeeklyPage() {
             <CardContent>
               {achievements.length === 0 ? (
                 <EmptyState
-                  icon={Sparkles}
+                  icon={Lightbulb}
                   title="Your first achievement is just around the corner"
                   description="Keep checking in, journaling, or making progress on a goal, and it'll appear here."
                 />
@@ -357,8 +360,9 @@ function InsightsWeeklyPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-primary" aria-hidden="true" />
-                  <CardTitle>AI Weekly Reflection</CardTitle>
+                  <Lightbulb className="size-4 text-primary" aria-hidden="true" />
+                  <CardTitle>Weekly Reflection</CardTitle>
+                  <InsightProvenance kind="rule-based" className="ml-auto" />
                 </div>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">
@@ -400,7 +404,7 @@ function InsightsWeeklyPage() {
           </div>
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

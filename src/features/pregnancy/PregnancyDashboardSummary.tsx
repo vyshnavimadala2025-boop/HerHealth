@@ -1,4 +1,6 @@
-import { Heart, Sparkles } from 'lucide-react'
+import { Heart, Leaf } from 'lucide-react'
+import GrowthBloomSlot from '@/features/visuals/GrowthBloomSlot'
+import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
 import Skeleton from '@/components/shared/Skeleton'
 import ProgressRing from '@/components/shared/ProgressRing'
 import { getWeekContent } from '@/features/pregnancy/weeklyContent'
@@ -40,7 +42,9 @@ function PregnancyDashboardSummary({ status, progress, wellnessScore }: Pregnanc
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm lg:col-span-8">
+      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:flex-row sm:items-center lg:col-span-8">
+        <GrowthBloomSlot className="shrink-0 self-center" model={buildGrowthBloomModel(progress)} size={180} />
+        <div className="flex flex-1 flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-primary">
             <Heart className="size-4" aria-hidden="true" />
@@ -61,7 +65,7 @@ function PregnancyDashboardSummary({ status, progress, wellnessScore }: Pregnanc
         </div>
 
         <div className="flex items-start gap-2.5 rounded-xl bg-muted/30 p-3">
-          <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Leaf className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <div>
             <p className="text-caption font-medium text-foreground">Today&apos;s self-care focus</p>
             <p className="text-caption text-muted-foreground">{content.wellnessFocus}</p>
@@ -72,6 +76,7 @@ function PregnancyDashboardSummary({ status, progress, wellnessScore }: Pregnanc
           This is a general wellness estimate based on the due date you entered — not a medical
           assessment.
         </p>
+      </div>
       </div>
 
       <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-6 text-center shadow-sm lg:col-span-4">

@@ -14,7 +14,9 @@ import {
 import { Button } from '@/components/ui/button'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
-import privacyImage from '@/assets/images/herhealth-privacy-personal-space.png'
+import { privacyPersonalSpace } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
+import Main from '@/components/shared/Main'
 
 const PRINCIPLES: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -65,7 +67,7 @@ const DOES_NOT = [
  */
 function PrivacyPage() {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden">
+    <Main className="relative flex flex-1 flex-col overflow-hidden">
       <AmbientOrb color="var(--lavender)" size={480} top="-160px" left="-100px" opacity={0.13} />
 
       <section className="relative mx-auto w-full max-w-6xl px-4 pt-14 pb-4 sm:px-6 lg:pt-20 lg:pb-10">
@@ -85,8 +87,8 @@ function PrivacyPage() {
 
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-700 delay-150 motion-reduce:animate-none">
             <div className="overflow-hidden rounded-2xl shadow-md">
-              <img
-                src={privacyImage}
+              <ResponsiveImage
+                image={privacyPersonalSpace}
                 alt="Woman relaxing comfortably on a sofa in a warm, private living room, looking at her phone — representing a calm personal space where her wellness information stays her own"
                 width={1672}
                 height={941}
@@ -211,7 +213,7 @@ function PrivacyPage() {
           </div>
         </section>
       </div>
-    </main>
+    </Main>
   )
 }
 

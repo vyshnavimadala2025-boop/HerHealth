@@ -5,18 +5,20 @@ import {
   Compass,
   Moon,
   NotebookPen,
-  Sparkles,
+  Lightbulb,
   Target,
   TrendingUp,
   Wind,
 } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
-import MoodEnergyBarChart from '@/components/shared/MoodEnergyBarChart'
+import MoodTide2D from '@/features/visuals/MoodTide2D'
+import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
 import MiniTrendChart from '@/components/shared/MiniTrendChart'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import TrendRangeSelector from '@/features/insights/TrendRangeSelector'
@@ -24,6 +26,8 @@ import DashboardCycleCard from '@/features/periods/DashboardCycleCard'
 import { useHealthTrendsData } from '@/features/insights/useHealthTrendsData'
 import type { HealthTrendRangeKey, PatternTone } from '@/features/insights/healthTrendsCalculations'
 import { formatFriendlyDate, getLocalDateString } from '@/features/periods/dateUtils'
+import Main from '@/components/shared/Main'
+import MoodCalendar from '@/features/checkins/MoodCalendar'
 
 function toneBadgeClassName(tone: PatternTone) {
   if (tone === 'positive') return 'bg-support text-support-foreground'
@@ -37,7 +41,7 @@ function toneBadgeClassName(tone: PatternTone) {
  * useHealthTrendsData(), which itself only re-runs the existing
  * reportCalculations.ts functions and Monthly Summary's
  * calculateWellnessScore() per time bucket — no new business logic, no
- * fabricated data. Mood/Energy reuse MoodEnergyBarChart; every other
+ * fabricated data. Mood/Energy use the Mood Tide chart (gaps never bridged); every other
  * series reuses the generic MiniTrendChart primitive already built for
  * this exact purpose. Cycle reuses DashboardCycleCard unchanged. Sleep and
  * Environment have no tracked field anywhere in SIRILA yet, so they're
@@ -75,7 +79,7 @@ function InsightsTrendsPage() {
   const maxGoalValue = Math.max(1, ...trends.buckets.map((bucket) => bucket.progressEntriesInRange))
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <TrendingUp className="size-6" aria-hidden="true" />
@@ -159,8 +163,9 @@ function InsightsTrendsPage() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="size-4 text-primary" aria-hidden="true" />
+                    <Lightbulb className="size-4 text-primary" aria-hidden="true" />
                     <CardTitle>Trend Highlights</CardTitle>
+                    <InsightProvenance kind="rule-based" className="ml-auto" />
                   </div>
                   <CardDescription>Deterministic, rule-based observations from your own recorded numbers — not an AI conclusion.</CardDescription>
                 </CardHeader>
@@ -202,17 +207,7 @@ function InsightsTrendsPage() {
                   <CardTitle>Mood &amp; Energy Trends</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 text-sm">
-                  <div className="flex items-center gap-4 text-caption text-muted-foreground">
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full bg-blush" aria-hidden="true" />
-                      Mood
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full bg-lavender" aria-hidden="true" />
-                      Energy
-                    </span>
-                  </div>
-                  <MoodEnergyBarChart points={moodEnergyPoints} ariaLabel="Mood and energy over the selected range" />
+                  <MoodTide2D model={buildMoodTideModel(moodEnergyPoints)} ariaLabel="Mood and energy over the selected range" />
                   <p className="text-caption text-muted-foreground">
                     Based only on your recorded check-ins — not a medical measurement.
                   </p>
@@ -314,10 +309,10 @@ function InsightsTrendsPage() {
                 <EmptyState
                   icon={Moon}
                   title="Not shown here yet"
-                  description="Sleep Intelligence is now available as its own page. Sleep trends aren't integrated into Health Trends yet, but you can track and review them there."
+                  description="Sleep Tracker is now available as its own page. Sleep trends aren't integrated into Health Trends yet, but you can track and review them there."
                   action={
                     <Link to="/sleep-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                      Open Sleep Intelligence
+                      Open Sleep Tracker
                     </Link>
                   }
                 />
@@ -338,10 +333,10 @@ function InsightsTrendsPage() {
               <CardContent className="flex flex-col gap-2">
                 <p className="text-sm text-muted-foreground">
                   The real, tracked lifestyle signal SIRILA has today is check-in consistency, already shown above.
-                  Lifestyle Intelligence has its own dedicated Lifestyle Score and weekly progress view.
+                  Lifestyle Overview has its own dedicated Lifestyle Score and weekly progress view.
                 </p>
                 <Link to="/lifestyle-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                  Open Lifestyle Intelligence
+                  Open Lifestyle Overview
                 </Link>
               </CardContent>
             </Card>
@@ -375,7 +370,9 @@ function InsightsTrendsPage() {
           </p>
         </>
       )}
-    </main>
+
+      <MoodCalendar />
+    </Main>
   )
 }
 

@@ -46,8 +46,8 @@ export const WELLNESS_ITEMS: WellnessCatalogItem[] = [
   },
   {
     key: 'hormone-balance',
-    name: 'Hormone Balance',
-    description: 'Understand your body’s natural hormonal patterns.',
+    name: 'Cycle & Mood Patterns',
+    description: 'Your mood and energy across your cycle, plus hormone education.',
     href: '/hormone-balance',
     icon: Waves,
   },

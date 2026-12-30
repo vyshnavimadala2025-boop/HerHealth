@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import {
+  Lightbulb,
   CalendarCheck,
   CalendarRange,
   ClipboardCheck,
@@ -7,10 +8,10 @@ import {
   HeartPulse,
   NotebookPen,
   Smile,
-  Sparkles,
   Target,
   Zap,
 } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Link } from 'react-router-dom'
 import PageHeader from '@/components/shared/PageHeader'
 import Skeleton from '@/components/shared/Skeleton'
@@ -40,6 +41,7 @@ import {
 } from '@/features/insights/monthlyStats'
 import { buildMonthlyReflection } from '@/features/insights/monthlyReflection'
 import { formatFriendlyDate, addDays, getLocalDateString } from '@/features/periods/dateUtils'
+import Main from '@/components/shared/Main'
 
 /**
  * Insights → Monthly Summary (Stage 6B.3). Follows the same depth and
@@ -234,7 +236,7 @@ function InsightsOverviewPage() {
   ]
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <CalendarRange className="size-6" aria-hidden="true" />
@@ -355,7 +357,7 @@ function InsightsOverviewPage() {
             <CardContent>
               {achievements.length === 0 ? (
                 <EmptyState
-                  icon={Sparkles}
+                  icon={Lightbulb}
                   title="Your first highlight is just around the corner"
                   description="Keep checking in, journaling, or making progress on a goal, and it'll appear here."
                 />
@@ -375,8 +377,9 @@ function InsightsOverviewPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-primary" aria-hidden="true" />
-                  <CardTitle>AI Monthly Reflection</CardTitle>
+                  <Lightbulb className="size-4 text-primary" aria-hidden="true" />
+                  <CardTitle>Monthly Reflection</CardTitle>
+                  <InsightProvenance kind="rule-based" className="ml-auto" />
                 </div>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm">
@@ -418,7 +421,7 @@ function InsightsOverviewPage() {
           />
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

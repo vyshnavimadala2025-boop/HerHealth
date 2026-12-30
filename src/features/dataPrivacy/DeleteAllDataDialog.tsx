@@ -15,62 +15,47 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
 } from '@/components/ui/alert-dialog'
-import {
-  DATA_CATEGORIES,
-  DELETE_ALL_CONFIRMATION_PHRASE,
-  isDeleteAllConfirmed,
-} from '@/features/dataPrivacy/types'
-import type { DeletionOutcome } from '@/features/dataPrivacy/types'
-
-function categoryLabel(category: DeletionOutcome['category']): string {
-  return DATA_CATEGORIES.find((item) => item.value === category)?.label ?? category
-}
+import { DELETE_ALL_CONFIRMATION_PHRASE, isDeleteAllConfirmed } from '@/features/dataPrivacy/types'
+import { WELLNESS_DATA_KEPT, WELLNESS_DATA_REMOVED } from '@/features/dataPrivacy/wellnessDeletionCopy'
 
 interface DeleteAllDataDialogProps {
-  onConfirmDeleteAll: () => Promise<DeletionOutcome[]>
+  onConfirmDeleteAll: () => Promise<void>
+  /** Called after the server confirms deletion. */
+  onDeleted?: () => void
 }
 
 /**
- * Master "delete everything" action. Requires typing the exact
- * confirmation phrase before the confirm button enables — a stronger gate
- * than any single-category dialog, since this one destroys every category
- * at once. Reports partial failure explicitly (never a false "all
- * deleted") and, on partial failure, keeps the dialog open so the user can
- * retry — re-running is safe because deleting an already-empty category is
- * a harmless no-op.
+ * Master "delete all my wellness data" action. Requires typing the exact
+ * confirmation phrase before the confirm button enables. The server deletes
+ * everything in one transaction, so the result is all or nothing: on
+ * failure nothing was deleted, the dialog stays open, and retrying is safe.
+ * Success is only reported after the server confirms it.
  */
-function DeleteAllDataDialog({ onConfirmDeleteAll }: DeleteAllDataDialogProps) {
+function DeleteAllDataDialog({ onConfirmDeleteAll, onDeleted }: DeleteAllDataDialogProps) {
   const [open, setOpen] = useState(false)
   const [confirmText, setConfirmText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
-  const [failedCategories, setFailedCategories] = useState<string[] | null>(null)
-  const [generalError, setGeneralError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const canConfirm = isDeleteAllConfirmed(confirmText) && !isDeleting
 
   const resetState = () => {
     setConfirmText('')
-    setFailedCategories(null)
-    setGeneralError(null)
+    setError(null)
   }
 
   const handleDelete = async () => {
-    if (!canConfirm || isDeleting) return
+    if (!canConfirm) return
     setIsDeleting(true)
-    setFailedCategories(null)
-    setGeneralError(null)
+    setError(null)
     try {
-      const outcomes = await onConfirmDeleteAll()
-      const failed = outcomes.filter((outcome) => !outcome.success)
-      if (failed.length === 0) {
-        toast.success('All your SIRILA data has been deleted.')
-        setOpen(false)
-        resetState()
-      } else {
-        setFailedCategories(failed.map((outcome) => categoryLabel(outcome.category)))
-      }
+      await onConfirmDeleteAll()
+      toast.success('All your SIRILA wellness data has been deleted. Your account is still active.')
+      setOpen(false)
+      resetState()
+      onDeleted?.()
     } catch (err) {
-      setGeneralError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      setError(err instanceof Error ? err.message : 'Something went wrong. Nothing was deleted — please try again.')
     } finally {
       setIsDeleting(false)
     }
@@ -88,18 +73,39 @@ function DeleteAllDataDialog({ onConfirmDeleteAll }: DeleteAllDataDialogProps) {
       <AlertDialogTrigger asChild>
         <Button type="button" variant="destructive">
           <Trash2 />
-          Delete All My SIRILA Data
+          Delete All My Wellness Data
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete all your SIRILA data?</AlertDialogTitle>
+          <AlertDialogTitle>Delete all your wellness data?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes every check-in, period record, journal entry, PCOS/PCOD
-            wellness entry, wellness goal, and reminder preference in your account. This action
-            cannot be undone. Consider exporting your data from Reports first.
+            This permanently deletes all of your recorded wellness data at once. It cannot be
+            undone. Consider exporting your data from Reports first.
           </AlertDialogDescription>
         </AlertDialogHeader>
+
+        <div className="flex flex-col gap-3 text-sm">
+          <div>
+            <p className="font-medium">What will be deleted</p>
+            <ul className="mt-1 list-disc pl-5 text-caption text-muted-foreground">
+              {WELLNESS_DATA_REMOVED.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-medium">What stays</p>
+            <ul className="mt-1 list-disc pl-5 text-caption text-muted-foreground">
+              {WELLNESS_DATA_KEPT.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-caption text-muted-foreground">
+            To close your account and login entirely, use “Delete account” in the Account section.
+          </p>
+        </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="delete-all-confirm">Type {DELETE_ALL_CONFIRMATION_PHRASE} to confirm</Label>
@@ -116,15 +122,9 @@ function DeleteAllDataDialog({ onConfirmDeleteAll }: DeleteAllDataDialogProps) {
           </p>
         </div>
 
-        {failedCategories && (
+        {error && (
           <p role="alert" className="text-caption text-destructive">
-            We deleted what we could, but couldn&apos;t delete: {failedCategories.join(', ')}. Please
-            try again.
-          </p>
-        )}
-        {generalError && (
-          <p role="alert" className="text-caption text-destructive">
-            {generalError}
+            {error}
           </p>
         )}
 
@@ -133,13 +133,13 @@ function DeleteAllDataDialog({ onConfirmDeleteAll }: DeleteAllDataDialogProps) {
           <AlertDialogAction
             onClick={(event) => {
               event.preventDefault()
-              handleDelete()
+              void handleDelete()
             }}
             disabled={!canConfirm}
             className={buttonVariants({ variant: 'destructive' })}
           >
             {isDeleting && <Loader2 className="animate-spin" aria-hidden="true" />}
-            {isDeleting ? 'Deleting…' : 'Delete everything permanently'}
+            {isDeleting ? 'Deleting…' : 'Delete wellness data permanently'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

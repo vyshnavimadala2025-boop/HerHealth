@@ -8,9 +8,10 @@ import { useReportData } from '@/features/reports/useReportData'
 import { useInsightsData } from '@/features/insights/useInsightsData'
 import InsightCard from '@/features/insights/InsightCard'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
-import { INSIGHT_GROUPS, INSIGHT_CARDS, insightCardHref } from '@/components/layout/insightsCatalog'
+import { INSIGHT_SECTIONS, INSIGHT_CARDS, insightCardHref, insightGroup } from '@/components/layout/insightsCatalog'
 import { formatFriendlyDate } from '@/features/periods/dateUtils'
 import { cn } from '@/lib/utils'
+import Main from '@/components/shared/Main'
 
 function trendBadgeClassName(trend: string) {
   if (trend === 'Improving') return 'bg-support text-support-foreground'
@@ -35,7 +36,7 @@ function InsightsPage() {
   const recentActivity = timeline.slice(0, 5)
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <LineChart className="size-6" aria-hidden="true" />
@@ -140,19 +141,21 @@ function InsightsPage() {
       </section>
 
       {/* Grouped insight cards */}
-      {INSIGHT_GROUPS.map((group) => (
-        <section key={group.key} className="flex flex-col gap-4">
+      {INSIGHT_SECTIONS.map((section) => {
+        const SectionIcon = insightGroup(section.groups[0]).icon
+        return (
+        <section key={section.key} className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <div className="flex size-9 items-center justify-center rounded-full bg-accent text-accent-foreground">
-              <group.icon className="size-4" aria-hidden="true" />
+              <SectionIcon className="size-4" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="font-display text-lg text-foreground">{group.label}</h2>
-              <p className="text-caption text-muted-foreground">{group.description}</p>
+              <h2 className="font-display text-lg text-foreground">{section.label}</h2>
+              <p className="text-caption text-muted-foreground">{section.description}</p>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {INSIGHT_CARDS.filter((card) => card.group === group.key).map((card) => (
+            {INSIGHT_CARDS.filter((card) => section.groups.includes(card.group)).map((card) => (
               <InsightCard
                 key={card.key}
                 icon={card.icon}
@@ -163,8 +166,9 @@ function InsightsPage() {
             ))}
           </div>
         </section>
-      ))}
-    </main>
+        )
+      })}
+    </Main>
   )
 }
 

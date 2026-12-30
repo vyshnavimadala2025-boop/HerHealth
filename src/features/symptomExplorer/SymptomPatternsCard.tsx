@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import EmptyState from '@/components/shared/EmptyState'
 import type { SymptomPattern } from '@/features/symptomExplorer/symptomEducation'
@@ -22,15 +23,16 @@ function SymptomPatternsCard({ status, patterns }: SymptomPatternsCardProps) {
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Sparkles className="size-4 text-primary" aria-hidden="true" />
+          <Lightbulb className="size-4 text-primary" aria-hidden="true" />
           <CardTitle>Patterns Worth Noticing</CardTitle>
+          <InsightProvenance kind="rule-based" className="ml-auto" />
         </div>
         <CardDescription>Based only on what you&apos;ve recorded in the last 30 days — never a diagnosis.</CardDescription>
       </CardHeader>
       <CardContent>
         {patterns.length === 0 ? (
           <EmptyState
-            icon={Sparkles}
+            icon={Lightbulb}
             title="Not enough recorded data yet"
             description="Once you've recorded the same symptom on a few different days, a pattern will appear here."
           />

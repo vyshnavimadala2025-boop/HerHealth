@@ -8,6 +8,7 @@ import ScreeningItemList from '@/features/screeningPlanner/ScreeningItemList'
 import { useReminderPreferences } from '@/features/reminders/useReminderPreferences'
 import ReminderPreferencesForm from '@/features/reminders/ReminderPreferencesForm'
 import type { ScreeningItem } from '@/features/screeningPlanner/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Preventive Screening Planner (Stage 3F, final Stage 3 sub-stage) —
@@ -34,7 +35,7 @@ function PreventiveScreeningPlannerPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <ShieldCheck className="size-6" aria-hidden="true" />
@@ -71,7 +72,7 @@ function PreventiveScreeningPlannerPage() {
         onDeleted={handleDeleted}
         onRetry={screeningData.retry}
       />
-    </main>
+    </Main>
   )
 }
 

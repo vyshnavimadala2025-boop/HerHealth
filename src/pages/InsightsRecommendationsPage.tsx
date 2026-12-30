@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
-import { Baby, Compass, Feather, HeartPulse, Sparkles, Target, TrendingUp, Waves, Wind } from 'lucide-react'
+import { Baby, Compass, Feather, HeartPulse, Lightbulb, Target, TrendingUp, Waves, Wind } from 'lucide-react'
+import InsightProvenance from '@/components/shared/InsightProvenance'
 import PageHeader from '@/components/shared/PageHeader'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import { useInsightsData } from '@/features/insights/useInsightsData'
 import { generateHabitRecommendations } from '@/features/lifestyleIntelligence/lifestyleInsightEngine'
+import Main from '@/components/shared/Main'
 
 const HABIT_TIPS = [
   'Keep a consistent sleep and wake time, even on weekends.',
@@ -13,8 +15,8 @@ const HABIT_TIPS = [
 ]
 
 const EXPLORE_MORE = [
-  { key: 'hormone-balance', name: 'Hormone Balance', href: '/hormone-balance', icon: Waves },
-  { key: 'lifestyle-intelligence', name: 'Lifestyle Intelligence', href: '/lifestyle-intelligence', icon: Compass },
+  { key: 'hormone-balance', name: 'Cycle & Mood Patterns', href: '/hormone-balance', icon: Waves },
+  { key: 'lifestyle-intelligence', name: 'Lifestyle Overview', href: '/lifestyle-intelligence', icon: Compass },
   { key: 'environmental-wellness', name: 'Environmental Wellness', href: '/environmental-wellness', icon: Wind },
   { key: 'wellness-goals', name: 'Wellness Goals', href: '/goals', icon: Target },
   { key: 'fertility-journey', name: 'Fertility Journey', href: '/fertility-journey', icon: HeartPulse },
@@ -34,7 +36,7 @@ function InsightsRecommendationsPage() {
   const suggestions = generateHabitRecommendations({ moodTrend, energyTrend })
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-support text-support-foreground">
           <Feather className="size-6" aria-hidden="true" />
@@ -49,9 +51,10 @@ function InsightsRecommendationsPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
-                <Sparkles className="size-4" aria-hidden="true" />
+                <Lightbulb className="size-4" aria-hidden="true" />
               </div>
               <CardTitle>Personalized Suggestions</CardTitle>
+              <InsightProvenance kind="rule-based" className="ml-auto" />
             </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 text-sm">
@@ -120,7 +123,7 @@ function InsightsRecommendationsPage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </Main>
   )
 }
 

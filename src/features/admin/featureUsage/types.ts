@@ -50,7 +50,7 @@ export const UNTRACKED_FEATURES: { key: string; label: string; reason: string }[
   { key: 'womens_health', label: "Women's Health", reason: 'A static content page — no user data' },
   {
     key: 'hormone_balance',
-    label: 'Hormone Balance',
+    label: 'Cycle & Mood Patterns',
     reason: 'Computed from Cycle Tracker and Daily Check-in data — no table of its own',
   },
   { key: 'wellness_score', label: 'Wellness Score', reason: 'Computed client-side — no table of its own' },
@@ -59,7 +59,7 @@ export const UNTRACKED_FEATURES: { key: string; label: string; reason: string }[
     label: 'Health Trends',
     reason: 'Computed from other features’ data — no table of its own',
   },
-  { key: 'ai_health_insights', label: 'AI Health Insights', reason: 'Computed client-side — no table of its own' },
+  { key: 'ai_health_insights', label: 'Health Pattern Insights', reason: 'Computed client-side — no table of its own' },
   { key: 'weekly_summary', label: 'Weekly Summary', reason: 'Computed client-side — no table of its own' },
   { key: 'monthly_overview', label: 'Monthly Overview', reason: 'Computed client-side — no table of its own' },
   {
@@ -69,7 +69,7 @@ export const UNTRACKED_FEATURES: { key: string; label: string; reason: string }[
   },
   {
     key: 'lifestyle_intelligence',
-    label: 'Lifestyle Intelligence',
+    label: 'Lifestyle Overview',
     reason: 'Computed from other features’ data — no table of its own',
   },
   { key: 'knowledge_hub', label: 'Knowledge Hub', reason: 'A static content catalog — no user data' },

@@ -24,7 +24,9 @@ import ReminderPreferencesForm from '@/features/reminders/ReminderPreferencesFor
 import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { WellnessGoal } from '@/features/goals/types'
-import goalsHeroImage from '@/assets/images/wellness-goals-personal-progress-hero.png'
+import { goalsHero } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 const HERO_OVERLAY =
   'linear-gradient(90deg, rgba(28, 8, 25, 0.88) 0%, rgba(28, 8, 25, 0.7) 40%, rgba(28, 8, 25, 0.22) 68%, rgba(28, 8, 25, 0.04) 100%)'
@@ -110,7 +112,7 @@ function GoalsPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       {/*
         Same proven full-bleed hero mechanics as the landing/About/PCOS
         heroes: fixed hero-panel tokens (text stays readable regardless of
@@ -154,14 +156,14 @@ function GoalsPage() {
         <div
           role="img"
           aria-label="A woman reviewing her personal wellness progress on a tablet, in a calm, warm setting"
-          className="h-[360px] w-full animate-in fade-in bg-cover bg-[62%_40%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
-          style={{ backgroundImage: `url(${goalsHeroImage})` }}
+          className="hero-bg h-[360px] w-full animate-in fade-in bg-cover bg-[62%_40%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
+          style={heroBackgroundStyle(goalsHero)}
         />
         <div
           role="img"
           aria-label="A woman reviewing her personal wellness progress on a tablet, in a calm, warm setting"
-          className="hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[58%_38%]"
-          style={{ backgroundImage: `${HERO_OVERLAY}, url(${goalsHeroImage})` }}
+          className="hero-bg hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[58%_38%]"
+          style={heroBackgroundStyle(goalsHero, HERO_OVERLAY)}
         />
       </section>
 
@@ -341,7 +343,7 @@ function GoalsPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

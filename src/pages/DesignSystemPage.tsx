@@ -1,3 +1,5 @@
+import type React from 'react'
+import { Link } from 'react-router-dom'
 import { CalendarHeart, FlaskConical, HeartPulse } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -16,6 +18,17 @@ import ProgressRing from '@/components/shared/ProgressRing'
 import Skeleton from '@/components/shared/Skeleton'
 import EmptyState from '@/components/shared/EmptyState'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
+import CycleHaloSlot from '@/features/visuals/CycleHaloSlot'
+import MoodTide2D from '@/features/visuals/MoodTide2D'
+import GrowthBloomSlot from '@/features/visuals/GrowthBloomSlot'
+import InsightProvenance from '@/components/shared/InsightProvenance'
+import { buildCycleHaloModel } from '@/features/visuals/cycleHaloModel'
+import { buildMoodTideModel } from '@/features/visuals/moodTideModel'
+import { buildGrowthBloomModel } from '@/features/visuals/growthBloomModel'
+import ThemeSwitcher from '@/features/theme/ThemeSwitcher'
+import WomanLineArt from '@/components/brand/WomanLineArt'
+import SirilaLotusProfile2D from '@/components/brand/SirilaLotusProfile2D'
+import { LINE_ART, LINE_ART_VARIANTS } from '@/components/brand/lineArtVariants'
 
 const colorTokens = [
   { swatchClass: 'bg-primary', label: 'Primary (plum)' },
@@ -30,6 +43,13 @@ const colorTokens = [
   { swatchClass: 'bg-destructive', label: 'Destructive' },
 ] as const
 
+const phaseTokens = [
+  { swatchClass: 'bg-phase-menstrual text-phase-menstrual-foreground', label: 'Menstrual' },
+  { swatchClass: 'bg-phase-follicular text-phase-follicular-foreground', label: 'Follicular' },
+  { swatchClass: 'bg-phase-ovulatory text-phase-ovulatory-foreground', label: 'Ovulatory' },
+  { swatchClass: 'bg-phase-luteal text-phase-luteal-foreground', label: 'Luteal' },
+] as const
+
 const shadowLevels = [
   { shadowClass: 'shadow-xs', label: 'xs' },
   { shadowClass: 'shadow-sm', label: 'sm' },
@@ -37,6 +57,30 @@ const shadowLevels = [
   { shadowClass: 'shadow-lg', label: 'lg' },
   { shadowClass: 'shadow-xl', label: 'xl' },
 ] as const
+
+
+/*
+ * Design-reference inputs ONLY for this public /design-system page — they
+ * are rendered under an explicit "Illustrative example" label and never
+ * appear in the product. Real screens pass the user's own records.
+ */
+const EXAMPLE_TODAY = '2026-12-28'
+const exampleHalo = buildCycleHaloModel(
+  [
+    { id: 'a', startDate: '2026-12-15', endDate: '2026-12-19', note: null, createdAt: '', updatedAt: '' },
+    { id: 'b', startDate: '2026-11-17', endDate: '2026-11-21', note: null, createdAt: '', updatedAt: '' },
+  ],
+  EXAMPLE_TODAY,
+)!
+const exampleTide = buildMoodTideModel(
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => ({
+    label,
+    moodAverage: [4, 3.5, null, 3, 4, 4.5, 4][i],
+    energyAverage: [3, 3, null, 2.5, 3.5, 4, 3.5][i],
+    entryCount: i === 2 ? 0 : 1,
+  })),
+)
+const exampleBloom = buildGrowthBloomModel({ currentWeek: 22, trimester: 2, daysUntilDue: 126, isPastDue: false })
 
 function DesignSystemPage() {
   return (
@@ -51,6 +95,16 @@ function DesignSystemPage() {
           product.
         </p>
       </section>
+
+      {import.meta.env.DEV && (
+        <Link
+          to="/design-system/carebox"
+          className="flex w-fit items-center gap-2 rounded-2xl border border-attention bg-attention/40 px-4 py-3 text-sm text-attention-foreground hover:bg-attention/60"
+        >
+          <FlaskConical className="size-4" aria-hidden="true" />
+          CareBox prototype (development only) →
+        </Link>
+      )}
 
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-display">Color</h2>
@@ -72,6 +126,21 @@ function DesignSystemPage() {
             </div>
           ))}
         </div>
+        <h3 className="mt-2 text-body-lg font-display">Cycle phases</h3>
+        <p className="max-w-xl text-caption text-muted-foreground">
+          Semantic aliases over the existing palette (no new hues). Every foreground/background pair is
+          checked against WCAG AA in both themes by <code className="text-foreground">src/styles/tokenContrast.test.ts</code>.
+        </p>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {phaseTokens.map((token) => (
+            <div
+              key={token.label}
+              className={`${token.swatchClass} flex h-16 items-center justify-center rounded-lg text-sm font-medium`}
+            >
+              {token.label}
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -82,6 +151,12 @@ function DesignSystemPage() {
           <p className="text-body-lg">Body large</p>
           <p className="text-body">Body</p>
           <p className="text-caption text-muted-foreground">Caption</p>
+          <p className="eyebrow text-muted-foreground">Eyebrow · Rule-based · Last 28 days</p>
+          <div className="flex items-baseline gap-6">
+            <p className="metric text-metric-xl font-light">28</p>
+            <p className="metric text-metric font-medium">72%</p>
+            <p className="text-caption text-muted-foreground">Metric numerals are tabular — digits never shift as values change.</p>
+          </div>
         </div>
       </section>
 
@@ -96,6 +171,11 @@ function DesignSystemPage() {
               {level.label}
             </div>
           ))}
+        </div>
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blush via-lavender to-support p-6">
+          <div className="surface-glass rounded-xl p-4 text-caption text-foreground">
+            <code>surface-glass</code> — the single theme-aware glass tier.
+          </div>
         </div>
       </section>
 
@@ -194,6 +274,85 @@ function DesignSystemPage() {
         </div>
       </section>
 
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-heading font-display">Lotus Woman Profile emblem</h2>
+          <p className="max-w-xl text-caption text-muted-foreground">
+            One canonical geometry shared by the 2D SVG and the 3D extrusion. Antique gold in light mode, champagne
+            gold in dark mode (and on always-dark surfaces via <code className="text-foreground">lotus-tone-luminous</code>).
+            Blooms in, then floats; static with reduced motion.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <figure className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <SirilaLotusProfile2D className="mx-auto block h-auto w-full max-w-sm" />
+            <figcaption className="mt-2 text-center text-caption text-muted-foreground">Theme surface</figcaption>
+          </figure>
+          <figure className="lotus-tone-luminous rounded-2xl bg-hero-panel p-6 shadow-sm">
+            <SirilaLotusProfile2D delayMs={200} className="mx-auto block h-auto w-full max-w-sm" />
+            <figcaption className="mt-2 text-center text-caption text-hero-panel-foreground/70">Hero panel (luminous)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-6">
+        <div>
+          <h2 className="text-heading font-display">Woman line art</h2>
+          <p className="max-w-xl text-caption text-muted-foreground">
+            Editorial continuous-line outlines in <code className="text-foreground">currentColor</code>. Strokes draw
+            in once, then may breathe gently; with reduced motion they render complete and still. Decorative by
+            default (<code className="text-foreground">aria-hidden</code>).
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          {LINE_ART_VARIANTS.map((variant, i) => (
+            <figure
+              key={variant}
+              className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 shadow-sm"
+              style={{ '--line-accent': 'var(--hero-panel-accent)' } as React.CSSProperties}
+            >
+              <WomanLineArt variant={variant} motion="draw-breathe" delayMs={i * 120} className="h-48 w-auto text-primary" />
+              <figcaption className="text-center">
+                <p className="text-sm font-medium text-foreground">{variant}</p>
+                <p className="text-caption text-muted-foreground">{LINE_ART[variant].surfaces.join(' · ')}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-heading font-display">Signature visuals</h2>
+            <p className="max-w-xl text-caption text-muted-foreground">
+              Canonical 2D views. On capable desktops a 3D layer may enhance them; these remain the accessible,
+              reduced-motion and mobile version.
+            </p>
+          </div>
+          <ThemeSwitcher />
+        </div>
+        <p className="eyebrow text-attention-foreground">Illustrative example — not real data</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <CycleHaloSlot model={exampleHalo} />
+          </div>
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <GrowthBloomSlot model={exampleBloom} />
+            <p className="text-caption text-muted-foreground">Growth Bloom · week 22</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm md:col-span-2">
+            <MoodTide2D model={exampleTide} ariaLabel="Example mood and energy chart" />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <InsightProvenance kind="rule-based" detail="from 12 check-ins" />
+          <InsightProvenance kind="estimate" />
+          <InsightProvenance kind="your-data" />
+          <InsightProvenance kind="education" />
+        </div>
+      </section>
+
       <Separator />
 
       <section className="flex flex-col gap-3">
@@ -206,8 +365,13 @@ function DesignSystemPage() {
           <code className="text-foreground">motion-reduce:animate-none</code>, and the app additionally
           disables all animation/transition duration globally under{' '}
           <code className="text-foreground">prefers-reduced-motion: reduce</code> (see{' '}
-          <code className="text-foreground">src/index.css</code>). No page-transition library, no
-          parallax, no particle effects.
+          <code className="text-foreground">src/index.css</code>). No parallax on text, no confetti.
+        </p>
+        <p className="max-w-xl text-caption text-muted-foreground">
+          Tempo tokens: <code className="text-foreground">--dur-instant</code> 120ms ·{' '}
+          <code className="text-foreground">--dur-quick</code> 200ms · <code className="text-foreground">--dur-base</code>{' '}
+          320ms · <code className="text-foreground">--dur-slow</code> 600ms; easings{' '}
+          <code className="text-foreground">ease-soft</code> and <code className="text-foreground">ease-calm</code>.
         </p>
       </section>
     </div>

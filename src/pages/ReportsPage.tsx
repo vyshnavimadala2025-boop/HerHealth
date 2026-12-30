@@ -7,6 +7,7 @@ import PersonalTimeline from '@/features/reports/PersonalTimeline'
 import DataExportCard from '@/features/reports/DataExportCard'
 import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
+import Main from '@/components/shared/Main'
 
 function ReportsPage() {
   const {
@@ -24,7 +25,7 @@ function ReportsPage() {
   } = useReportData()
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <ClipboardList className="size-6" aria-hidden="true" />
@@ -72,7 +73,7 @@ function ReportsPage() {
       <div id="export" className="scroll-mt-24 print:hidden">
         <DataExportCard status={exportStatus} onExport={exportData} />
       </div>
-    </main>
+    </Main>
   )
 }
 

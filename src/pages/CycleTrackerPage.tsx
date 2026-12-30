@@ -8,9 +8,13 @@ import PeriodForm from '@/features/periods/PeriodForm'
 import PeriodHistory from '@/features/periods/PeriodHistory'
 import CycleOverview from '@/features/periods/CycleOverview'
 import PageHeader from '@/components/shared/PageHeader'
+import HowThisWorks from '@/components/shared/HowThisWorks'
+import CycleCalendar from '@/features/periods/CycleCalendar'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PeriodRecord } from '@/features/periods/types'
-import cycleTrackerImage from '@/assets/images/herhealth-cycle-tracker-hero.png'
+import { cycleTrackerHero } from '@/assets/images/hero'
+import ResponsiveImage from '@/components/shared/ResponsiveImage'
+import Main from '@/components/shared/Main'
 
 const FEATURE_HIGHLIGHTS: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -57,13 +61,13 @@ function CycleTrackerPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section className="bg-blush/10">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[56fr_44fr] lg:items-center lg:gap-14 lg:py-20">
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
             <div className="overflow-hidden rounded-2xl shadow-md">
-              <img
-                src={cycleTrackerImage}
+              <ResponsiveImage
+                image={cycleTrackerHero}
                 alt="SIRILA cycle tracking calendar displayed on a phone in a calm personal wellness setting"
                 width={1536}
                 height={1024}
@@ -118,6 +122,7 @@ function CycleTrackerPage() {
           <PageHeader
             title="Cycle Tracker"
             description="Track your cycle and understand your personal patterns."
+            uses="The period start and end dates you log. Two or more logged periods give an estimate."
             captions={[
               'Your cycle information is private and visible only to you. You can review and manage it anytime.',
               'Cycle estimates are based on your recorded dates and are not medical predictions.',
@@ -127,6 +132,19 @@ function CycleTrackerPage() {
           <PrivacyBadge label="Your cycle information is private to your account" />
 
           <CycleOverview status={status} records={records} />
+
+          <HowThisWorks summary="How the estimates are worked out">
+            <p>
+              <span className="text-foreground">Cycle length</span> is the average number of days between the start dates of your
+              most recent periods (up to the last six gaps). It needs at least two logged periods.
+            </p>
+            <p>
+              <span className="text-foreground">Next period</span> is your latest start date plus that average. It is an estimate
+              from your own dates only — not a medical prediction, and not a method of contraception.
+            </p>
+          </HowThisWorks>
+
+          {status === 'ready' && <CycleCalendar records={records} />}
 
           {user && (
             <div id="add-period" className="scroll-mt-24">
@@ -147,7 +165,7 @@ function CycleTrackerPage() {
           />
         </div>
       </div>
-    </main>
+    </Main>
   )
 }
 

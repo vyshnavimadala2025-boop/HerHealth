@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import { useEffect, useRef, useState } from 'react'
 
 interface AnimatedCounterProps {
@@ -46,7 +47,7 @@ function AnimatedCounter({ value, suffix = '', durationMs = 800, className }: An
   }, [value, durationMs])
 
   return (
-    <span className={className}>
+    <span className={cn('metric', className)}>
       {display}
       {suffix}
     </span>

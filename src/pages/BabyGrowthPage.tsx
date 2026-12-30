@@ -31,6 +31,7 @@ import type {
   PregnancyKickSession,
   PregnancyMilestone,
 } from '@/features/pregnancy/types'
+import Main from '@/components/shared/Main'
 
 type SubStatus = 'loading' | 'ready' | 'error'
 
@@ -111,7 +112,7 @@ function BabyGrowthPage() {
 
   if (status !== 'loading' && !profile) {
     return (
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 p-4 py-16 sm:p-6">
+      <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 p-4 py-16 sm:p-6">
         {status === 'error' && (
           <p role="alert" className="text-center text-caption text-muted-foreground">
             We couldn&apos;t check whether you&apos;ve already set up Baby Growth, but you can
@@ -119,14 +120,14 @@ function BabyGrowthPage() {
           </p>
         )}
         {user && <PregnancySetup userId={user.id} onSaved={refresh} />}
-      </main>
+      </Main>
     )
   }
 
   const insights = profile ? generatePregnancyInsights(entriesThisWeek, wellnessScore, progress?.currentWeek ?? 1) : []
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Baby className="size-6" aria-hidden="true" />
@@ -216,7 +217,7 @@ function BabyGrowthPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

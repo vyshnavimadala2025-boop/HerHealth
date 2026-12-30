@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import AmbientOrb from '@/components/shared/AmbientOrb'
+import { SIRILA_CHAT_IN_NAV } from '@/features/aiIntelligence/constants'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface FooterColumn {
   heading: string
@@ -12,7 +13,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Product',
     links: [
       { label: 'Daily Check-In', href: '/dashboard#checkin' },
-      { label: 'SIRILA Intelligence', href: '/ai' },
+      ...(SIRILA_CHAT_IN_NAV ? [{ label: 'SIRILA Intelligence', href: '/ai' }] : []),
       { label: 'Cycle Tracker', href: '/cycle-tracker' },
       { label: 'Wellness Insights', href: '/dashboard#insights' },
       { label: 'Private Journal', href: '/journal' },
@@ -59,9 +60,8 @@ function PublicFooter() {
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_2fr] lg:gap-16 lg:py-20">
         <div className="flex flex-col gap-3">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg text-hero-panel-foreground">
-            <HeartPulse className="size-5 text-peach" aria-hidden="true" />
-            SIRILA
+          <Link to="/" className="flex items-center self-start text-hero-panel-foreground">
+            <SirilaLogo size="md" tone="on-dark" />
           </Link>
           <p className="max-w-xs text-caption text-hero-panel-foreground/60">
             Smart Intelligent Responsive Insights Life Assistant

@@ -3,7 +3,6 @@ import {
   Bell,
   ChevronDown,
   Download,
-  HeartPulse,
   Lock,
   LogOut,
   Menu,
@@ -28,8 +27,9 @@ import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { SUPPORT_ITEMS } from '@/components/layout/supportCatalog'
 import { isProductItemActive } from '@/components/layout/navUtils'
 import { useLogout } from '@/features/auth/useLogout'
-import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
+import { SIRILA_CHAT_IN_NAV } from '@/features/aiIntelligence/constants'
 import { cn } from '@/lib/utils'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface MobileNavProps {
   variant: 'public' | 'authenticated'
@@ -53,7 +53,7 @@ interface CategoryDetailsProps {
 function CategoryDetails({ label, items, pathname }: CategoryDetailsProps) {
   return (
     <details className="group px-2">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
         {label}
         <ChevronDown
           className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
@@ -111,9 +111,8 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
       <SheetContent side="right" className="w-full sm:max-w-sm">
         <SheetHeader className="flex-row items-center justify-between pr-12">
           <SheetTitle asChild>
-            <Link to="/" className="flex items-center gap-2">
-              <HeartPulse className="size-5 text-primary" aria-hidden="true" />
-              SIRILA
+            <Link to="/" className="flex items-center text-foreground">
+              <SirilaLogo size="sm" />
             </Link>
           </SheetTitle>
           <SheetDescription className="sr-only">Site navigation menu</SheetDescription>
@@ -184,16 +183,24 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
                   Learn
                 </Link>
               </SheetClose>
-              {FEATURE_SIRILA_CHAT && (
+              {SIRILA_CHAT_IN_NAV && (
                 <SheetClose asChild>
                   <Link to="/ai" className={TOP_LINK_CLASS}>
                     SIRILA Intelligence
                   </Link>
                 </SheetClose>
               )}
+              {import.meta.env.DEV && (
+                <SheetClose asChild>
+                  <Link to="/carebox" className={TOP_LINK_CLASS}>
+                    CareBox
+                    <span className="ml-1.5 rounded-full border border-current/40 px-1.5 py-px text-[0.65rem] text-muted-foreground leading-tight font-medium tracking-wide uppercase">Preview</span>
+                  </Link>
+                </SheetClose>
+              )}
 
               <details className="group px-2">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
                   Support
                   <ChevronDown
                     className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180"

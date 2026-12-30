@@ -25,7 +25,9 @@ import PageHeader from '@/components/shared/PageHeader'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PcosWellnessEntry } from '@/features/pcosWellness/types'
 import { cn } from '@/lib/utils'
-import pcosWellnessImage from '@/assets/images/pcos-pcod-wellness-hero.png'
+import { pcosWellnessHero } from '@/assets/images/hero'
+import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 /**
  * These five map directly to the real OBSERVATION_OPTIONS tracked by
@@ -146,7 +148,7 @@ function WellnessTrackerPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section
         className="relative bg-hero-panel lg:flex lg:min-h-[560px] lg:items-center xl:min-h-[640px]"
         aria-labelledby="pcos-hero-heading"
@@ -187,16 +189,17 @@ function WellnessTrackerPage() {
         <div
           role="img"
           aria-label="A woman relaxing at home, viewing a wellness app on her phone in a calm, warm setting"
-          className="h-[360px] w-full animate-in fade-in bg-cover bg-[38%_28%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
-          style={{ backgroundImage: `url(${pcosWellnessImage})` }}
+          className="hero-bg h-[360px] w-full animate-in fade-in bg-cover bg-[38%_28%] duration-1000 sm:h-[420px] md:h-[480px] lg:hidden"
+          style={heroBackgroundStyle(pcosWellnessHero)}
         />
         <div
           role="img"
           aria-label="A woman relaxing at home, viewing a wellness app on her phone in a calm, warm setting"
-          className="hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[58%_38%]"
-          style={{
-            backgroundImage: `linear-gradient(90deg, rgba(28, 8, 25, 0.02) 0%, rgba(28, 8, 25, 0.1) 52%, rgba(28, 8, 25, 0.62) 78%, rgba(28, 8, 25, 0.85) 100%), url(${pcosWellnessImage})`,
-          }}
+          className="hero-bg hidden animate-in fade-in duration-1000 lg:absolute lg:inset-0 lg:z-0 lg:block lg:bg-cover lg:bg-[58%_38%]"
+          style={heroBackgroundStyle(
+            pcosWellnessHero,
+            'linear-gradient(90deg, rgba(28, 8, 25, 0.02) 0%, rgba(28, 8, 25, 0.1) 52%, rgba(28, 8, 25, 0.62) 78%, rgba(28, 8, 25, 0.85) 100%)',
+          )}
         />
       </section>
 
@@ -377,7 +380,7 @@ function WellnessTrackerPage() {
         SIRILA supports personal wellness awareness and is not a substitute for professional
         medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

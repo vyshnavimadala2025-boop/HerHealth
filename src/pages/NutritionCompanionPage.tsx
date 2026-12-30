@@ -9,6 +9,7 @@ import NutritionSummaryCard from '@/features/nutritionCompanion/NutritionSummary
 import NutritionHistoryList from '@/features/nutritionCompanion/NutritionHistoryList'
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { NutritionEntry } from '@/features/nutritionCompanion/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Nutrition Companion (Stage 3C) — a general-purpose daily nutrition/
@@ -39,7 +40,7 @@ function NutritionCompanionPage() {
   const summary = calculateNutritionSummary(nutritionData.entries, today)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Salad className="size-6" aria-hidden="true" />
@@ -71,7 +72,7 @@ function NutritionCompanionPage() {
         onDeleted={handleDeleted}
         onRetry={nutritionData.retry}
       />
-    </main>
+    </Main>
   )
 }
 

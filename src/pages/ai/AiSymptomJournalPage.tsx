@@ -7,14 +7,17 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import EmptyState from '@/components/shared/EmptyState'
 import Skeleton from '@/components/shared/Skeleton'
 import PreviewGateNotice from '@/features/aiIntelligence/PreviewGateNotice'
+import AiUnavailableNotice from '@/features/aiIntelligence/AiUnavailableNotice'
+import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 import { useAiSymptomJournal } from '@/features/aiIntelligence/useAiSymptomJournal'
+import Main from '@/components/shared/Main'
 
 function AiSymptomJournalPage() {
-  const { entries, status, remove } = useAiSymptomJournal()
+  const { entries, status, remove, retry } = useAiSymptomJournal()
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
-      <PreviewGateNotice />
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+      {FEATURE_SIRILA_CHAT ? <PreviewGateNotice /> : <AiUnavailableNotice />}
 
       <Button asChild variant="ghost" size="sm" className="w-fit">
         <Link to="/ai">
@@ -42,11 +45,28 @@ function AiSymptomJournalPage() {
         </div>
       )}
 
+      {status === 'error' && (
+        <EmptyState
+          icon={NotebookText}
+          title="We couldn't load your journal"
+          description="Your saved entries haven't been changed. Please try again."
+          action={
+            <Button type="button" variant="outline" size="sm" onClick={retry}>
+              Retry
+            </Button>
+          }
+        />
+      )}
+
       {status === 'ready' && entries.length === 0 && (
         <EmptyState
           icon={NotebookText}
           title="Nothing saved yet"
-          description="When SIRILA offers to save something to your journal, it'll appear here."
+          description={
+            FEATURE_SIRILA_CHAT
+              ? "When SIRILA offers to save something to your journal, it'll appear here."
+              : 'Entries you save from SIRILA Intelligence will appear here once it’s ready.'
+          }
         />
       )}
 
@@ -82,7 +102,7 @@ function AiSymptomJournalPage() {
           ))}
         </ul>
       )}
-    </main>
+    </Main>
   )
 }
 

@@ -1,4 +1,7 @@
 import { Link, Outlet } from 'react-router-dom'
+import { InsideMainLandmark } from '@/components/shared/Main'
+import { Suspense } from 'react'
+import RouteFallback from '@/components/shared/RouteFallback'
 import { ShieldCheck } from 'lucide-react'
 import AdminSidebar from '@/components/layout/AdminSidebar'
 import AdminTopHeader from '@/components/layout/AdminTopHeader'
@@ -40,9 +43,13 @@ function AdminShell() {
           className="flex-1 overflow-x-hidden px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8"
         >
           <div className="mx-auto w-full max-w-6xl">
-            <PageTransition>
-              <Outlet />
-            </PageTransition>
+            <InsideMainLandmark>
+              <PageTransition>
+                <Suspense fallback={<RouteFallback />}>
+                  <Outlet />
+                </Suspense>
+              </PageTransition>
+            </InsideMainLandmark>
           </div>
         </main>
       </div>

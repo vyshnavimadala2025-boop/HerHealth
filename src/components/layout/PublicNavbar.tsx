@@ -1,11 +1,11 @@
 import { Link, NavLink } from 'react-router-dom'
-import { HeartPulse } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CategoryDropdownMenu from '@/components/layout/CategoryDropdownMenu'
 import MobileNav from '@/components/layout/MobileNav'
 import { WELLNESS_ITEMS } from '@/components/layout/wellnessCatalog'
 import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { heroNavLinkClass } from '@/components/layout/navLinkClass'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 /**
  * Public-facing marketing navbar — kept as its own component, separate
@@ -25,10 +25,9 @@ function PublicNavbar() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2 font-display text-lg font-medium tracking-tight text-hero-panel-foreground transition-colors hover:text-peach"
+          className="flex shrink-0 items-center text-hero-panel-foreground transition-colors hover:text-peach"
         >
-          <HeartPulse className="size-5 text-peach" aria-hidden="true" />
-          SIRILA
+          <SirilaLogo size="md" tone="on-dark" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

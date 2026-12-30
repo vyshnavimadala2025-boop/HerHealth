@@ -12,6 +12,13 @@ import { getSleepEntries } from '@/features/sleepIntelligence/sleepService'
 import { getNutritionEntries } from '@/features/nutritionCompanion/nutritionService'
 import { getStressRecoveryEntries } from '@/features/stressRecovery/stressRecoveryService'
 import { getScreeningItems } from '@/features/screeningPlanner/screeningService'
+import { getFertilityEntries } from '@/features/fertility/fertilityService'
+import { getPregnancyProfile } from '@/features/pregnancy/pregnancyProfileService'
+import { getPregnancyEntries } from '@/features/pregnancy/pregnancyEntryService'
+import { getPregnancyAppointments } from '@/features/pregnancy/pregnancyAppointmentService'
+import { getPregnancyMilestones } from '@/features/pregnancy/pregnancyMilestoneService'
+import { getChecklistItems } from '@/features/pregnancy/pregnancyChecklistService'
+import { getKickSessions } from '@/features/pregnancy/pregnancyKickSessionService'
 import {
   calculateCheckInConsistency,
   calculateCycleReportSummary,
@@ -206,7 +213,7 @@ export function useReportData() {
    * check-ins, journal entries, and goal progress are re-fetched here with
    * no range, since the main hook load deliberately windows those three to
    * the selected report range. Symptom, sleep, nutrition, stress/recovery,
-   * and screening data have no range concept in the main hook at all (it
+   * screening, fertility, and pregnancy data have no range concept in the main hook at all (it
    * never loads them), so they're fetched here in full for the first time.
    */
   const exportData = useCallback(
@@ -223,6 +230,13 @@ export function useReportData() {
           nutritionEntries,
           stressRecoveryEntries,
           screeningItems,
+          fertilityEntries,
+          pregnancyProfile,
+          pregnancyEntries,
+          pregnancyAppointments,
+          pregnancyMilestones,
+          pregnancyChecklistItems,
+          pregnancyKickSessions,
         ] = await Promise.all([
           getCheckInsInRange(user.id),
           getJournalEntriesInRange(user.id),
@@ -232,6 +246,13 @@ export function useReportData() {
           getNutritionEntries(user.id),
           getStressRecoveryEntries(user.id),
           getScreeningItems(user.id),
+          getFertilityEntries(user.id),
+          getPregnancyProfile(user.id),
+          getPregnancyEntries(user.id),
+          getPregnancyAppointments(user.id),
+          getPregnancyMilestones(user.id),
+          getChecklistItems(user.id),
+          getKickSessions(user.id),
         ])
         downloadExport(format, {
           checkIns: allCheckIns,
@@ -246,6 +267,13 @@ export function useReportData() {
           nutritionEntries,
           stressRecoveryEntries,
           screeningItems,
+          fertilityEntries,
+          pregnancyProfile,
+          pregnancyEntries,
+          pregnancyAppointments,
+          pregnancyMilestones,
+          pregnancyChecklistItems,
+          pregnancyKickSessions,
         })
         setExportStatus('idle')
       } catch {

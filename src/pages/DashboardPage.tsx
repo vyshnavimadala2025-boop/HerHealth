@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ChevronDown, ClipboardList, Compass, HeartPulse, Lock } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+import { ChevronDown, ClipboardList, Compass, HeartPulse } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { useDashboardData } from '@/features/checkins/useDashboardData'
 import CheckInForm from '@/features/checkins/CheckInForm'
@@ -15,8 +15,12 @@ import WellnessInsightsCard from '@/features/insights/WellnessInsightsCard'
 import NextStepTile from '@/components/shared/NextStepTile'
 import SubscriptionDashboardTile from '@/features/subscription/SubscriptionDashboardTile'
 import InteractionIntelligenceDashboardTile from '@/features/interactionIntelligence/InteractionIntelligenceDashboardTile'
-import { useEntitlements } from '@/features/subscription/useEntitlements'
+import { isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
 import AmbientOrb from '@/components/shared/AmbientOrb'
+import Main from '@/components/shared/Main'
+
+// Dev-only CareBox preview entry: removed from production builds.
+const CareBoxPreviewEntry = import.meta.env.DEV ? lazy(() => import('@/features/carebox/preview/CareBoxPreviewEntry')) : null
 
 type LoadStatus = 'loading' | 'ready' | 'error'
 
@@ -39,7 +43,6 @@ function DashboardPage() {
   const { user, profile } = useAuth()
   const { todayCheckIn, todayStatus, recentCheckIns, recentStatus, refresh } = useDashboardData()
   const insightsData = useInsightsData()
-  const { status: entitlementStatus, hasFeature } = useEntitlements()
 
   const [journalStatus, setJournalStatus] = useState<LoadStatus>('loading')
   const [latestJournalDate, setLatestJournalDate] = useState<string | null>(null)
@@ -51,22 +54,18 @@ function DashboardPage() {
     insightsData.refresh()
   }
 
-  // Interaction Intelligence tile (Stage 4, first real entitlement gate):
-  // never silently hidden from Free users — only shown in a locked/upsell
-  // variant instead. Only asserts "locked" once the entitlement check has
-  // actually resolved to "no" (entitlementStatus === 'ready'); while
-  // loading or on a failed lookup, this falls back to the real tile's own
-  // (unmodified) loading/state handling rather than asserting a denial
-  // it isn't sure of — the actual enforcement is RequireEntitlement on
-  // /interaction-intelligence itself, re-checked properly if the user
-  // clicks through. Built inline here, reusing the existing NextStepTile
-  // component as-is, rather than modifying
-  // InteractionIntelligenceDashboardTile.tsx (kept untouched, per Stage
-  // 4's scope) or inventing a new component/design.
-  const interactionIntelligenceLocked = entitlementStatus === 'ready' && !hasFeature('interaction_intelligence')
+  // Interaction Intelligence and Subscription tiles follow the central
+  // feature-availability config. While Interaction Intelligence is disabled
+  // and payments are paused, neither tile renders — and so neither
+  // useSubscription() nor any held subscription query runs on this page.
+  // The former entitlement-based "locked / upgrade" tile was removed: it
+  // read the held 0042–0046 schema and only ever provided client-side UX,
+  // never real protection.
+  const showInteractionIntelligence = isFeatureVisible('interactionIntelligence')
+  const showSubscription = isFeatureVisible('payments')
 
   return (
-    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <AmbientOrb color="var(--primary)" size={420} top="-160px" right="-120px" opacity={0.06} drift={false} />
 
       <DashboardWelcomeHero firstName={firstName ?? ''} />
@@ -110,7 +109,7 @@ function DashboardPage() {
       />
 
       <details className="group rounded-xl border border-border">
-        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
           View recent check-ins
           <ChevronDown
             className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
@@ -148,7 +147,7 @@ function DashboardPage() {
           />
           <NextStepTile
             icon={Compass}
-            label="Lifestyle Intelligence"
+            label="Lifestyle Overview"
             description="Explore lifestyle and wellness patterns"
             href="/lifestyle-intelligence"
             accentClassName="bg-support text-support-foreground"
@@ -160,18 +159,13 @@ function DashboardPage() {
             href="/reports"
             accentClassName="bg-accent text-accent-foreground"
           />
-          {interactionIntelligenceLocked ? (
-            <NextStepTile
-              icon={Lock}
-              label="Interaction Intelligence"
-              description="Premium feature — tap to upgrade"
-              href="/subscription"
-              accentClassName="bg-peach text-peach-foreground"
-            />
-          ) : (
-            <InteractionIntelligenceDashboardTile />
+          {showInteractionIntelligence && <InteractionIntelligenceDashboardTile />}
+          {showSubscription && <SubscriptionDashboardTile />}
+          {CareBoxPreviewEntry && (
+            <Suspense fallback={null}>
+              <CareBoxPreviewEntry variant="dashboard" />
+            </Suspense>
           )}
-          <SubscriptionDashboardTile />
         </div>
       </section>
 
@@ -179,7 +173,7 @@ function DashboardPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

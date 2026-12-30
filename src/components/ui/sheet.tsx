@@ -54,7 +54,7 @@ function SheetContent({ className, children, side = "right", ...props }: SheetCo
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1.5 text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1.5 text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring">
           <X className="size-4" />
           <span className="sr-only">Close menu</span>
         </SheetPrimitive.Close>

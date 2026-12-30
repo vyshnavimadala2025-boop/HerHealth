@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { AlertTriangle, HeartPulse, RotateCcw } from 'lucide-react'
+import { AlertTriangle, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -57,10 +58,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
     return (
       <main className="flex min-h-screen flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-        <div className="flex items-center gap-2 text-primary">
-          <HeartPulse className="size-5" aria-hidden="true" />
-          <span className="font-display text-lg font-medium">SIRILA</span>
-        </div>
+        <SirilaLogo size="md" className="text-foreground" />
 
         <div className="flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertTriangle className="size-6" aria-hidden="true" />

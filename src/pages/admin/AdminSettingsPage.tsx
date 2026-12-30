@@ -8,7 +8,8 @@ import { useAuth } from '@/features/auth/useAuth'
 import { useLogout } from '@/features/auth/useLogout'
 import { getDefaultAnalyticsPeriod, setDefaultAnalyticsPeriod } from '@/features/admin/settings/adminPreferences'
 import { USAGE_PERIODS, type UsagePeriod } from '@/features/admin/featureUsage/types'
-import { FEATURE_SIRILA_CHAT, FEATURE_VISUAL_INSIGHT } from '@/features/aiIntelligence/constants'
+import { FEATURE_VISUAL_INSIGHT } from '@/features/aiIntelligence/constants'
+import { getFeatureAvailability, type FeatureAvailabilityState, type FeatureKey } from '@/features/featureAvailability/featureAvailability'
 import { useAdminAiSafetyMetrics } from '@/features/admin/aiSafety/useAdminAiSafetyMetrics'
 
 function SettingRow({ label, value }: { label: string; value: ReactNode }) {
@@ -26,6 +27,30 @@ function SafetyStatCell({ label, value }: { label: string; value: ReactNode }) {
       <p className="text-caption font-medium tracking-wide text-muted-foreground uppercase">{label}</p>
       <p className="text-lg font-medium text-foreground">{value}</p>
     </div>
+  )
+}
+
+const PLATFORM_FEATURES: { key: FeatureKey; label: string }[] = [
+  { key: 'interactionIntelligence', label: 'Interaction Intelligence' },
+  { key: 'payments', label: 'Subscriptions & payments' },
+  { key: 'carebox', label: 'SIRILA CareBox' },
+]
+
+const AVAILABILITY_LABEL: Record<FeatureAvailabilityState, string> = {
+  enabled: 'Enabled',
+  unavailable: 'Unavailable',
+  paused: 'Paused',
+  disabled: 'Disabled',
+}
+
+function AvailabilityBadge({ state }: { state: FeatureAvailabilityState }) {
+  if (state === 'enabled') {
+    return <Badge className="bg-support text-support-foreground">{AVAILABILITY_LABEL[state]}</Badge>
+  }
+  return (
+    <Badge variant="outline" className="text-muted-foreground">
+      {AVAILABILITY_LABEL[state]}
+    </Badge>
   )
 }
 
@@ -106,7 +131,7 @@ function AdminSettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>SIRILA Intelligence</CardTitle>
+          <CardTitle>Feature availability</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm">
@@ -114,11 +139,7 @@ function AdminSettingsPage() {
               <Sparkles className="size-4 text-muted-foreground" aria-hidden="true" />
               SIRILA Intelligence (chat)
             </span>
-            {FEATURE_SIRILA_CHAT ? (
-              <Badge className="bg-support text-support-foreground">Enabled</Badge>
-            ) : (
-              <Badge variant="outline" className="text-muted-foreground">Disabled</Badge>
-            )}
+            <AvailabilityBadge state={getFeatureAvailability('aiConversation')} />
           </div>
           <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm">
             <span className="flex items-center gap-2 font-medium text-foreground">
@@ -131,10 +152,21 @@ function AdminSettingsPage() {
               <Badge variant="outline" className="text-muted-foreground">Disabled</Badge>
             )}
           </div>
+          {PLATFORM_FEATURES.map((item) => (
+            <div key={item.key} className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm">
+              <span className="flex items-center gap-2 font-medium text-foreground">
+                <Sparkles className="size-4 text-muted-foreground" aria-hidden="true" />
+                {item.label}
+              </span>
+              <AvailabilityBadge state={getFeatureAvailability(item.key)} />
+            </div>
+          ))}
           <p className="text-caption text-muted-foreground">
-            Controlled by FEATURE_SIRILA_CHAT / FEATURE_VISUAL_INSIGHT in source
-            (src/features/aiIntelligence/constants.ts) — not configurable from this screen. Visual Insight is a
-            planned post-launch feature; its architecture is preserved but disabled.
+            Controlled in source by the central feature-availability config
+            (src/features/featureAvailability/featureAvailability.ts) and FEATURE_VISUAL_INSIGHT
+            (src/features/aiIntelligence/constants.ts) — not configurable from this screen. These switches only
+            decide what the app shows; they are not access control. Visual Insight is a planned post-launch feature;
+            its architecture is preserved but disabled.
           </p>
         </CardContent>
       </Card>

@@ -1,73 +1,109 @@
 import { Link } from 'react-router-dom'
+import { HeartPulse, Leaf, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import heroImage from '@/assets/images/banner landscape.png'
+import SirilaLotusSlot from '@/features/visuals/SirilaLotusSlot'
+
+const WORDMARK = 'SIRILA'
+
+/*
+ * Every claim here is true of the product today. The previous banner
+ * artwork had "AI-powered" copy baked into the image; conversational AI is
+ * unavailable, so that wording is intentionally gone. Insights are
+ * described as what they are: explained, and built from your own logs.
+ */
+const PILLARS = [
+  { icon: Lock, title: 'Private by design', body: 'Your records stay connected to your account only.' },
+  { icon: ShieldCheck, title: 'Honest insights', body: 'Rule-based and explained — built from your own logs.' },
+  { icon: Leaf, title: 'Holistic wellness', body: 'Cycle, mood, sleep, stress and goals in one calm place.' },
+  { icon: HeartPulse, title: 'Preventive care', body: 'Gentle reminders and education — never a diagnosis.' },
+]
 
 /**
- * The hero artwork (banner landscape.png) already carries the SIRILA
- * wordmark, tagline, and its own supporting copy baked into the image —
- * this component deliberately does NOT overlay a second, competing set of
- * DOM text on top of it (see the sr-only h1 below for the real heading).
- *
- * Full-bleed cinematic treatment: the artwork absolutely fills the section
- * via `object-cover`, not boxed into an `aspect-[16/9]` card. The artwork's
- * own composition is wide-format (the woman + phone sit in the left third,
- * the wordmark spans the center-right, at native 16:9) — on a narrow/tall
- * viewport, covering the full screen necessarily crops most of that width
- * down to a vertical slice, so full fidelity to every baked-in element
- * isn't achievable everywhere at once. `object-position` is tuned per
- * breakpoint to prioritize the woman + phone (the primary subject) on
- * mobile, where the crop is tightest, and widens toward center on larger
- * viewports as more of the frame — including the wordmark — fits without
- * cropping.
- *
- * Section height is `100svh` minus PublicNavbar's rendered height (57px,
- * measured — it's `sticky`, not overlaid, so it occupies real space above
- * this section rather than floating over it), not plain `min-h-svh`. Using
- * `min-h-svh` here made navbar + hero together exceed one screen by the
- * navbar's own height, pushing the second CTA button below the fold on
- * first load instead of the hero actually reading as "fills the screen."
- *
- * The bottom scrim is deliberately strong (near-opaque at the very bottom)
- * rather than a subtle fade: the artwork's own baked-in feature strip
- * ("Privacy First" / "AI-Powered Insights" / ...) sits exactly where the
- * CTA buttons need to go, and a light scrim left both legible but
- * cluttered, fighting each other. Full coverage there reads as a clean
- * dark footer bar the buttons sit on, not a redesign of the artwork itself.
+ * Landing hero (redesign M5). Real HTML heading and copy (previously baked
+ * into a 2.2 MB image and invisible to screen readers and translation),
+ * with the S0 SIRILA Lotus Woman Profile emblem: an extruded brushed-gold
+ * WebGL scene on capable desktops, the identical 2D SVG everywhere else
+ * (reduced motion, mobile, no WebGL, Save-Data). Both draw one canonical
+ * geometry (components/brand/sirilaLotusProfileGeometry.ts).
  */
 function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100svh-57px)] flex-col overflow-hidden bg-hero-panel">
-      <img
-        src={heroImage}
-        alt="A woman smiling gently while checking in on her wellness using her phone, beside a calm sunset lake with a glowing lotus, with the SIRILA wordmark"
-        className="absolute inset-0 size-full object-cover object-[26%_center] animate-hero-image-in motion-reduce:animate-none sm:object-[34%_center] lg:object-[46%_center]"
-      />
-
+    <section className="relative isolate flex min-h-[calc(100svh-57px)] flex-col overflow-hidden bg-hero-panel text-hero-panel-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-hero-panel via-hero-panel/85 to-transparent sm:h-56"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background: [
+            'radial-gradient(60% 70% at 78% 40%, color-mix(in oklch, var(--hero-panel-accent), transparent 80%) 0%, transparent 70%)',
+            'radial-gradient(50% 60% at 10% 100%, color-mix(in oklch, var(--lavender), transparent 88%) 0%, transparent 70%)',
+          ].join(', '),
+        }}
       />
 
-      {/* Screen-reader-only real heading — the visible SIRILA wordmark is part of the artwork above */}
-      <h1 className="sr-only">SIRILA — Smart Intelligent Responsive Insights Life Assistant</h1>
+      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-4 pt-6 pb-6 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-6">
+        <div className="order-2 flex flex-col gap-6 lg:order-1">
+          <p className="eyebrow text-hero-panel-accent">Your private wellness companion</p>
+          <h1 className="font-display text-[clamp(3.5rem,11vw,7.5rem)] leading-[0.95] font-light tracking-[-0.03em]">
+            <span className="sr-only">SIRILA — Smart Intelligent Responsive Insights Life Assistant</span>
+            <span aria-hidden="true" className="sirila-wordmark-breathe">
+              {WORDMARK.split('').map((letter, i) => (
+                <span key={i} className="sirila-letter" style={{ animationDelay: `${120 + i * 90}ms` }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          </h1>
+          <p className="max-w-md text-body-lg text-hero-panel-foreground/80">
+            Understand your cycle, mood and energy, notice your own patterns, and build a calmer, more informed
+            wellness routine — privately, at your pace.
+          </p>
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="w-full bg-hero-panel-foreground text-hero-panel transition-transform duration-200 hover:-translate-y-0.5 hover:bg-hero-panel-foreground/90 sm:w-auto"
+            >
+              <Link to="/signup">Begin Your Journey</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full border-hero-panel-foreground/40 bg-transparent text-hero-panel-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-hero-panel-foreground/10 sm:w-auto"
+            >
+              <a href="#products">Explore SIRILA</a>
+            </Button>
+          </div>
+        </div>
 
-      <div className="relative mt-auto flex flex-col items-center gap-2.5 px-4 pb-6 sm:flex-row sm:justify-center sm:gap-3 sm:pb-10">
-        <Button
-          asChild
-          size="lg"
-          className="w-full bg-hero-panel-foreground text-hero-panel transition-transform duration-200 hover:-translate-y-0.5 hover:bg-hero-panel-foreground/90 sm:w-auto"
-        >
-          <Link to="/signup">Begin Your Journey</Link>
-        </Button>
-        <Button
-          asChild
-          variant="outline"
-          size="lg"
-          className="w-full border-hero-panel-foreground/40 bg-transparent text-hero-panel-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-hero-panel-foreground/10 sm:w-auto"
-        >
-          <a href="#products">Explore SIRILA</a>
-        </Button>
+        <div className="lotus-tone-luminous relative order-1 mx-auto w-full max-w-[18rem] sm:max-w-md lg:order-2 lg:max-w-none">
+          {/* Soft gold halo behind the emblem (decorative). */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[-8%] -z-10"
+            style={{
+              background:
+                'radial-gradient(50% 50% at 50% 55%, color-mix(in oklch, var(--lotus-gold-2), transparent 82%) 0%, transparent 72%)',
+            }}
+          />
+          <SirilaLotusSlot delayMs={300} />
+        </div>
       </div>
+
+      <ul className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-3 px-4 pb-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        {PILLARS.map(({ icon: Icon, title, body }) => (
+          <li
+            key={title}
+            className="flex items-start gap-3 rounded-2xl border border-hero-panel-foreground/12 bg-hero-panel-foreground/[0.04] p-4 backdrop-blur-sm"
+          >
+            <Icon className="mt-0.5 size-5 shrink-0 text-hero-panel-accent" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-medium">{title}</p>
+              <p className="text-caption text-hero-panel-foreground/65">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

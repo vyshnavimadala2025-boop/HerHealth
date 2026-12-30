@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Minus, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUp, Minus, Lightbulb } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import ProgressRing from '@/components/shared/ProgressRing'
 import Skeleton from '@/components/shared/Skeleton'
@@ -68,7 +68,7 @@ function MonthlyWellnessScoreCard({
       <CardHeader>
         <div className="flex items-center gap-2">
           <div className="flex size-9 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
-            <Sparkles className="size-4" aria-hidden="true" />
+            <Lightbulb className="size-4" aria-hidden="true" />
           </div>
           <CardTitle>Monthly Wellness Overview</CardTitle>
         </div>
@@ -146,7 +146,7 @@ function MonthlyWellnessScoreCard({
 
           {comparisonStatus === 'ready' && !hasComparisonHistory && (
             <EmptyState
-              icon={Sparkles}
+              icon={Lightbulb}
               title="Not enough history yet"
               description="Once you have a recorded month behind this one, SIRILA will compare the two here."
             />

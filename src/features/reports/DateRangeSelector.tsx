@@ -53,7 +53,7 @@ function DateRangeSelector({ range, onSelectPreset, onApplyCustomRange }: DateRa
                 onSelectPreset(preset.value)
               }}
               className={cn(
-                'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+                'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
                 isActive
                   ? 'border-primary bg-accent/40 text-foreground'
                   : 'border-border text-muted-foreground hover:text-foreground',
@@ -68,7 +68,7 @@ function DateRangeSelector({ range, onSelectPreset, onApplyCustomRange }: DateRa
           aria-pressed={range.preset === 'custom'}
           onClick={() => setShowCustom(true)}
           className={cn(
-            'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+            'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
             range.preset === 'custom'
               ? 'border-primary bg-accent/40 text-foreground'
               : 'border-border text-muted-foreground hover:text-foreground',

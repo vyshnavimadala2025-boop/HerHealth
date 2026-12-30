@@ -23,6 +23,7 @@ import {
   VISUAL_INSIGHT_MAX_SIZE_BYTES,
   type VisualInsightImage,
 } from '@/features/visualInsight/types'
+import Main from '@/components/shared/Main'
 
 const PROCESSING_STATE_LABEL: Record<string, string> = {
   queued: 'Queued…',
@@ -117,7 +118,7 @@ function VisualInsightPage() {
 
   if (!hasGrantedProcessingConsent()) {
     return (
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 sm:p-6">
+      <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 sm:p-6">
         <PreviewGateNotice />
         <EmptyState
           icon={ImageIcon}
@@ -129,7 +130,7 @@ function VisualInsightPage() {
             </Button>
           }
         />
-      </main>
+      </Main>
     )
   }
 
@@ -161,7 +162,7 @@ function VisualInsightPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <PreviewGateNotice />
 
       <Button asChild variant="ghost" size="sm" className="w-fit">
@@ -374,7 +375,7 @@ function VisualInsightPage() {
           {VISUAL_INSIGHT_MAX_SIZE_BYTES / (1024 * 1024)}MB max per image. JPEG, PNG, or WEBP only.
         </p>
       </div>
-    </main>
+    </Main>
   )
 }
 
