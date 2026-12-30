@@ -25,7 +25,7 @@ command -v node >/dev/null 2>&1 || fail "node is not installed or not on PATH."
 
 if ! STATUS_JSON="$(supabase status --workdir "$WORKDIR" -o json 2>/dev/null)"; then
   fail "local Supabase is not running. Start it with:
-    supabase start --workdir \"$WORKDIR\""
+    supabase start --workdir \"$WORKDIR\" --network-id sirila-localhost-only"
 fi
 
 # Parse with node (no jq dependency). Prints the URL on line 1 and the key on
