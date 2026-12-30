@@ -1,7 +1,7 @@
 import { BadgeCheck, CircleDashed } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { CATEGORY_LABEL, type CareBoxPackage, type ProductCategory } from '../types'
-import { Panel, PriceLine, TierChip } from '../components/careboxUi'
+import { Panel, PriceLine, ScrollRegion, StockCell, TierChip } from '../components/careboxUi'
 
 export interface CatalogProductRow {
   sku: string
@@ -18,7 +18,7 @@ export interface CatalogProductRow {
 /** Products (doc 04 §3.2). Unverified products cannot be active or used in packages. */
 export function AdminCareBoxProducts({ products }: { products: CatalogProductRow[] }) {
   return (
-    <Panel className="overflow-x-auto p-0 sm:p-0">
+    <ScrollRegion label="CareBox products">
       <table className="w-full min-w-[640px] text-sm">
         <caption className="sr-only">CareBox products</caption>
         <thead className="border-b border-border text-left text-caption text-muted-foreground">
@@ -43,16 +43,13 @@ export function AdminCareBoxProducts({ products }: { products: CatalogProductRow
                 )}
               </td>
               <td className="px-4 py-2.5">{p.active ? <Badge variant="secondary">Active</Badge> : <Badge variant="outline">Inactive</Badge>}</td>
-              <td className={`px-4 py-2.5 tabular-nums ${p.onHand < p.reorderLevel ? 'font-medium text-destructive' : 'text-foreground'}`}>
-                {p.onHand}
-                {p.onHand < p.reorderLevel && <span className="sr-only"> (below reorder level {p.reorderLevel})</span>}
-              </td>
+              <StockCell onHand={p.onHand} reorderLevel={p.reorderLevel} />
               <td className="px-4 py-2.5 text-muted-foreground">{p.nextExpiry ?? '—'}</td>
             </tr>
           ))}
         </tbody>
       </table>
-    </Panel>
+    </ScrollRegion>
   )
 }
 
@@ -61,9 +58,9 @@ export function AdminCareBoxPackages({ packages }: { packages: CareBoxPackage[] 
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {packages.map((pkg) => (
-        <Panel key={pkg.slug} aria-label={pkg.name}>
+        <Panel key={pkg.slug} aria-labelledby={`pkg-admin-${pkg.slug}`}>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-lg text-foreground">{pkg.name}</h3>
+            <h2 id={`pkg-admin-${pkg.slug}`} className="font-display text-lg text-foreground">{pkg.name}</h2>
             <TierChip slug={pkg.slug}>v1 · draft</TierChip>
           </div>
           {pkg.includesPackage && <p className="text-caption text-muted-foreground">Includes all slots of {pkg.includesPackage}</p>}

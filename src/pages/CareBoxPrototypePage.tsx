@@ -7,7 +7,7 @@ import CareBoxLanding from '@/features/carebox/components/CareBoxLanding'
 import CareBoxPackageDetails from '@/features/carebox/components/CareBoxPackageDetails'
 import CareBoxPreferenceStepper from '@/features/carebox/components/CareBoxPreferenceStepper'
 import CareBoxBenefitCard from '@/features/carebox/components/CareBoxBenefitCard'
-import CareBoxClaimReview from '@/features/carebox/components/CareBoxClaimReview'
+import CareBoxClaimReview, { type DeliveryAreaStatus } from '@/features/carebox/components/CareBoxClaimReview'
 import CareBoxOrderTracking from '@/features/carebox/components/CareBoxOrderTracking'
 import CareBoxOrderHistory from '@/features/carebox/components/CareBoxOrderHistory'
 import AdminCareBoxOverview from '@/features/carebox/admin/AdminCareBoxOverview'
@@ -62,9 +62,13 @@ function CareBoxPrototypePage() {
   const [savedPrefs, setSavedPrefs] = useState<CareBoxPreferences | null>(null)
   const [role, setRole] = useState<CareBoxStaffRole>('carebox_fulfilment')
   const [selectedRef, setSelectedRef] = useState('CB-EXAMPLE2')
+  const [deliveryArea, setDeliveryArea] = useState<DeliveryAreaStatus>('unchecked')
   const pkg = EXAMPLE_PACKAGES.find((p) => p.slug === packageSlug)!
   const order = EXAMPLE_ORDERS[0]
   const isAdmin = screen.startsWith('admin-')
+  const adminTitle = ADMIN_SCREENS.find(([key]) => key === screen)?.[1]
+  const selectedQueue = EXAMPLE_QUEUE.find((q) => q.orderRef === selectedRef) ?? EXAMPLE_QUEUE[0]
+  const paymentsAvailable = getFeatureAvailability('payments') === 'enabled'
 
   const nav = (title: string, items: readonly (readonly [Screen, string])[]) => (
     <div className="flex flex-col gap-1.5">
@@ -89,7 +93,8 @@ function CareBoxPrototypePage() {
   )
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
+    // A <div>, not <main>: the AppShell already provides the page's single main landmark.
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
       <Link to="/design-system" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" aria-hidden="true" />
         Design system
@@ -114,7 +119,7 @@ function CareBoxPrototypePage() {
 
       {isAdmin && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-          <h1 className="font-display text-2xl text-foreground">Admin · CareBox</h1>
+          <h1 className="font-display text-2xl text-foreground">CareBox admin · {adminTitle}</h1>
           {screen === 'admin-orders' && (
             <label className="flex items-center gap-2 text-sm text-muted-foreground">
               Viewing as
@@ -178,32 +183,66 @@ function CareBoxPrototypePage() {
         </div>
       )}
       {screen === 'benefit' && (
-        <div className="flex flex-col gap-3">
-          <p className="text-caption text-muted-foreground">Each state the benefit card can show:</p>
-          <CareBoxBenefitCard state={{ kind: 'available', packageName: 'Comfort CareBox', periodStart: '2027-03-01T00:00:00Z', claimDeadline: '2027-03-31T00:00:00Z' }} />
-          <CareBoxBenefitCard state={{ kind: 'claimed', claimedAt: '2027-03-04T09:30:00Z', orderRef: 'CB-EXAMPLE2', orderStatus: 'dispatched' }} />
-          <CareBoxBenefitCard state={{ kind: 'eligible_pending' }} />
-          <CareBoxBenefitCard state={{ kind: 'not_eligible' }} />
-          <CareBoxBenefitCard state={{ kind: 'expired', claimDeadline: '2027-02-28T00:00:00Z' }} />
-          <CareBoxBenefitCard state={{ kind: 'error' }} />
+        <div className="flex flex-col gap-6">
+          <h1 className="font-display text-2xl text-foreground">Your CareBox</h1>
+          <section aria-labelledby="benefit-pilot" className="flex flex-col gap-3">
+            <div>
+              <h2 id="benefit-pilot" className="text-lg font-medium text-foreground">Pilot: optional paid add-on</h2>
+              <p className="text-caption text-muted-foreground">Each state the card can show during the pilot (doc 01 §10.1, D1).</p>
+            </div>
+            <CareBoxBenefitCard state={{ kind: 'addon_not_on_sale' }} />
+            <CareBoxBenefitCard state={{ kind: 'addon_available' }} />
+            <CareBoxBenefitCard state={{ kind: 'addon_limit_reached' }} />
+            <CareBoxBenefitCard state={{ kind: 'addon_area_unavailable' }} />
+            <CareBoxBenefitCard state={{ kind: 'error' }} />
+          </section>
+          <section aria-labelledby="benefit-hybrid" className="flex flex-col gap-3">
+            <div>
+              <h2 id="benefit-hybrid" className="text-lg font-medium text-foreground">Later hybrid phase (not in the pilot)</h2>
+              <p className="text-caption text-muted-foreground">
+                Only if some plans later include a box per period. Shown for design review, not offered in the pilot.
+              </p>
+            </div>
+            <CareBoxBenefitCard state={{ kind: 'available', packageName: 'Comfort CareBox', periodStart: '2027-03-01T00:00:00Z', claimDeadline: '2027-03-31T00:00:00Z' }} />
+            <CareBoxBenefitCard state={{ kind: 'claimed', claimedAt: '2027-03-04T09:30:00Z', orderRef: 'CB-EXAMPLE2', orderStatus: 'dispatched' }} />
+            <CareBoxBenefitCard state={{ kind: 'eligible_pending' }} />
+            <CareBoxBenefitCard state={{ kind: 'not_eligible' }} />
+            <CareBoxBenefitCard state={{ kind: 'expired', claimDeadline: '2027-02-28T00:00:00Z' }} />
+          </section>
         </div>
       )}
       {screen === 'claim' && (
-        <CareBoxClaimReview
-          pkg={EXAMPLE_PACKAGES[1]}
-          items={order.items}
-          address={order.address}
-          priceNote="Included with your plan — no extra charge. (Add-on pricing would be calculated by the server and shown here.)"
-        />
+        <div className="flex flex-col gap-4">
+          <label className="flex w-fit items-center gap-2 text-sm text-muted-foreground">
+            Delivery area example
+            <select
+              className="h-9 rounded-lg border border-input bg-card px-2 text-foreground"
+              value={deliveryArea}
+              onChange={(e) => setDeliveryArea(e.target.value as DeliveryAreaStatus)}
+            >
+              <option value="unchecked">Not decided yet (today)</option>
+              <option value="serviceable">Pincode served</option>
+              <option value="not_serviceable">Pincode not served</option>
+            </select>
+          </label>
+          <CareBoxClaimReview
+            pkg={EXAMPLE_PACKAGES[1]}
+            items={order.items}
+            address={order.address}
+            deliveryArea={deliveryArea}
+            paymentsAvailable={paymentsAvailable}
+          />
+        </div>
       )}
       {screen === 'tracking' && <CareBoxOrderTracking order={order} />}
       {screen === 'history' && (
         <div className="flex flex-col gap-6">
+          <h1 className="font-display text-2xl text-foreground">Your CareBox orders</h1>
           <CareBoxOrderHistory orders={EXAMPLE_ORDERS} onOpen={() => go('tracking')} />
-          <div>
-            <p className="mb-2 text-caption text-muted-foreground">Empty state:</p>
+          <section aria-labelledby="history-empty">
+            <h2 id="history-empty" className="mb-2 text-caption font-normal text-muted-foreground">Empty state example</h2>
             <CareBoxOrderHistory orders={[]} />
-          </div>
+          </section>
         </div>
       )}
 
@@ -224,16 +263,22 @@ function CareBoxPrototypePage() {
         <div className="flex flex-col gap-4">
           <AdminCareBoxOrderQueue orders={EXAMPLE_QUEUE} selected={selectedRef} onSelect={setSelectedRef} />
           <AdminCareBoxOrderDetail
-            order={{ ...order, orderRef: selectedRef, status: EXAMPLE_QUEUE.find((q) => q.orderRef === selectedRef)?.status ?? order.status }}
+            order={{
+              ...order,
+              orderRef: selectedQueue.orderRef,
+              packageSlug: selectedQueue.packageSlug,
+              packageName: selectedQueue.packageName,
+              status: selectedQueue.status,
+            }}
             role={role}
-            giftMessage="Example gift message"
+            personalNote={selectedQueue.packageSlug === 'signature' ? 'Example personal note' : undefined}
           />
         </div>
       )}
       {screen === 'admin-inventory' && <AdminCareBoxInventory products={EXAMPLE_PRODUCTS} />}
       {screen === 'admin-analytics' && <AdminCareBoxAnalytics />}
       {screen === 'admin-audit' && <AdminCareBoxAudit rows={EXAMPLE_AUDIT} />}
-    </main>
+    </div>
   )
 }
 

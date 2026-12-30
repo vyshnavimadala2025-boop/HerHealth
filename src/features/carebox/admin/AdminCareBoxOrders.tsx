@@ -1,14 +1,18 @@
+import { useId } from 'react'
 import { EyeOff, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ORDER_STATUS_LABEL, ORDER_TRANSITIONS, TRANSITION_ACTION_LABEL, type OrderStatus } from '../model/orderStatus'
 import type { CareBoxOrderView } from '../types'
-import { Panel } from '../components/careboxUi'
+import { Panel, ScrollRegion } from '../components/careboxUi'
+import { STAFF_PREFERENCE_NOTICE } from '../components/careboxCopy'
+import type { PackageSlug } from '../model/preferences'
 import { formatCareBoxDate } from '../components/careboxFormat'
 import { STAFF_ROLE_LABEL, type CareBoxStaffRole } from '../model/staffRoles'
 
 export interface QueueOrder {
   orderRef: string
+  packageSlug: PackageSlug
   packageName: string
   status: OrderStatus
   createdAt: string
@@ -18,7 +22,7 @@ export interface QueueOrder {
 /** Order queue (doc 04 §3.4). */
 export function AdminCareBoxOrderQueue({ orders, selected, onSelect }: { orders: QueueOrder[]; selected?: string; onSelect?: (ref: string) => void }) {
   return (
-    <Panel className="overflow-x-auto p-0 sm:p-0">
+    <ScrollRegion label="CareBox order queue">
       <table className="w-full min-w-[560px] text-sm">
         <caption className="sr-only">CareBox order queue</caption>
         <thead className="border-b border-border text-left text-caption text-muted-foreground">
@@ -29,11 +33,22 @@ export function AdminCareBoxOrderQueue({ orders, selected, onSelect }: { orders:
           </tr>
         </thead>
         <tbody>
-          {orders.map((o) => (
-            <tr key={o.orderRef} className={cn('border-b border-border last:border-0', selected === o.orderRef && 'bg-accent/50')}>
-              <td className="px-4 py-2.5">
-                <button type="button" className="whitespace-nowrap font-mono text-primary underline-offset-4 hover:underline" onClick={() => onSelect?.(o.orderRef)}>
+          {orders.map((o) => {
+            const isSelected = selected === o.orderRef
+            return (
+            <tr key={o.orderRef} className={cn('border-b border-border last:border-0', isSelected && 'bg-accent/50 font-semibold')}>
+              <td className={cn('px-4 py-2.5', isSelected && 'shadow-[inset_4px_0_0_var(--primary)]')}>
+                <button
+                  type="button"
+                  aria-current={isSelected ? 'true' : undefined}
+                  className={cn(
+                    'whitespace-nowrap font-mono underline-offset-4 hover:underline',
+                    isSelected ? 'text-foreground underline' : 'text-primary',
+                  )}
+                  onClick={() => onSelect?.(o.orderRef)}
+                >
                   {o.orderRef}
+                  {isSelected && <span className="sr-only"> (selected)</span>}
                 </button>
               </td>
               <td className="px-4 py-2.5 text-foreground">{o.packageName}</td>
@@ -41,23 +56,28 @@ export function AdminCareBoxOrderQueue({ orders, selected, onSelect }: { orders:
               <td className="px-4 py-2.5 text-muted-foreground">{formatCareBoxDate(o.createdAt)}</td>
               <td className="px-4 py-2.5 text-muted-foreground">{o.pincodeRegion}</td>
             </tr>
-          ))}
+            )
+          })}
         </tbody>
       </table>
-    </Panel>
+    </ScrollRegion>
   )
 }
 
 /**
  * Order detail (doc 04 §3.4). Actions are exactly the transitions the state
- * machine allows; in the prototype they are not connected. What each role
- * sees follows doc 04 §2.2: full address and gift message for fulfilment
- * only; masked address for support; no personal data for finance. Raw
- * preferences are never shown here — only the resolved items.
+ * machine allows; in the prototype they are not connected, and only
+ * fulfilment sees them. What each role sees follows doc 04 §2.2: full address
+ * and the personal note card for fulfilment only; masked address for support;
+ * no personal data for finance. Raw preferences are never shown here — only
+ * the resolved items. The personal note card exists only on Signature orders
+ * and always goes in the member's own box (no gifting in the pilot, D2).
  */
-export function AdminCareBoxOrderDetail({ order, role, giftMessage }: { order: CareBoxOrderView; role: CareBoxStaffRole; giftMessage?: string }) {
+export function AdminCareBoxOrderDetail({ order, role, personalNote }: { order: CareBoxOrderView; role: CareBoxStaffRole; personalNote?: string }) {
+  const uid = useId()
   const actions = ORDER_TRANSITIONS[order.status]
   const canAct = role === 'carebox_fulfilment'
+  const showNote = canAct && order.packageSlug === 'signature' && !!personalNote
   return (
     <div className="flex flex-col gap-4">
       <Panel className="flex gap-3 bg-support/30" aria-label="Entitlement verification">
@@ -69,8 +89,8 @@ export function AdminCareBoxOrderDetail({ order, role, giftMessage }: { order: C
       </Panel>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel aria-label="Items to pack">
-          <h3 className="text-sm font-medium text-foreground">Items (packing slip)</h3>
+        <Panel aria-labelledby={`${uid}-items`}>
+          <h2 id={`${uid}-items`} className="text-sm font-medium text-foreground">Items (packing slip)</h2>
           <ul className="mt-2 flex flex-col gap-1 text-sm">
             {order.items.map((i) => (
               <li key={`${i.name}-${i.variantLabel ?? ''}`} className="text-foreground">
@@ -79,13 +99,13 @@ export function AdminCareBoxOrderDetail({ order, role, giftMessage }: { order: C
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex items-center gap-1.5 text-caption text-muted-foreground">
-            <EyeOff className="size-3.5" aria-hidden="true" />
-            Member preferences are never shown to staff.
+          <p className="mt-3 flex items-start gap-1.5 text-caption text-muted-foreground">
+            <EyeOff className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            {STAFF_PREFERENCE_NOTICE}
           </p>
         </Panel>
-        <Panel aria-label="Delivery">
-          <h3 className="text-sm font-medium text-foreground">Delivery</h3>
+        <Panel aria-labelledby={`${uid}-delivery`}>
+          <h2 id={`${uid}-delivery`} className="text-sm font-medium text-foreground">Delivery</h2>
           {role === 'carebox_finance' ? (
             <p className="mt-2 text-sm text-muted-foreground">Not visible to this role.</p>
           ) : (
@@ -95,29 +115,30 @@ export function AdminCareBoxOrderDetail({ order, role, giftMessage }: { order: C
                 : `${order.address.recipientName.charAt(0)}•••• · ${order.address.city}, ${order.address.state} ${order.address.pincode.slice(0, 3)}•••`}
             </address>
           )}
-          {role === 'carebox_fulfilment' && giftMessage && (
-            <p className="mt-2 rounded-lg bg-muted p-2 text-caption text-foreground">Gift card: “{giftMessage}”</p>
+          {showNote && (
+            <p className="mt-2 rounded-lg bg-muted p-2 text-caption text-foreground">
+              Personal note card (member’s own box): “{personalNote}”
+            </p>
           )}
         </Panel>
       </div>
 
-      <Panel aria-label="Order actions">
-        <h3 className="text-sm font-medium text-foreground">
+      <Panel aria-labelledby={`${uid}-status`}>
+        <h2 id={`${uid}-status`} className="text-sm font-medium text-foreground">
           Status: {ORDER_STATUS_LABEL[order.status]}
-        </h3>
-        {actions.length === 0 ? (
-          <p className="mt-2 text-caption text-muted-foreground">No further actions for this order.</p>
-        ) : (
+        </h2>
+        {canAct && actions.length === 0 && <p className="mt-2 text-caption text-muted-foreground">No further actions for this order.</p>}
+        {canAct && actions.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {actions.map((to) => (
-              <Button key={to} variant={to === 'cancelled' || to === 'failed' ? 'outline' : 'default'} size="sm" disabled title="Prototype — not connected">
+              <Button key={to} variant={to === 'cancelled' || to === 'failed' ? 'outline' : 'default'} size="sm" disabled aria-describedby={`${uid}-actions-note`}>
                 {TRANSITION_ACTION_LABEL[to]}
               </Button>
             ))}
           </div>
         )}
-        <p className="mt-2 text-caption text-muted-foreground">
-          {canAct ? 'Prototype: actions are not connected to any backend.' : `${STAFF_ROLE_LABEL[role]} can't change order status.`}
+        <p id={`${uid}-actions-note`} className="mt-2 text-caption text-muted-foreground">
+          {canAct ? 'Prototype: these actions are not connected to any backend.' : `${STAFF_ROLE_LABEL[role]} can't change order status.`}
         </p>
       </Panel>
     </div>

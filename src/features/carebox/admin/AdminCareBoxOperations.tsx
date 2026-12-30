@@ -1,5 +1,5 @@
 import { CATEGORY_LABEL } from '../types'
-import { Panel } from '../components/careboxUi'
+import { ScrollRegion, StockCell } from '../components/careboxUi'
 import { formatCareBoxDate } from '../components/careboxFormat'
 import type { CatalogProductRow } from './AdminCareBoxCatalog'
 
@@ -7,7 +7,7 @@ import type { CatalogProductRow } from './AdminCareBoxCatalog'
 export function AdminCareBoxInventory({ products }: { products: CatalogProductRow[] }) {
   return (
     <div className="flex flex-col gap-4">
-      <Panel className="overflow-x-auto p-0 sm:p-0">
+      <ScrollRegion label="Stock levels">
         <table className="w-full min-w-[560px] text-sm">
           <caption className="sr-only">Stock levels</caption>
           <thead className="border-b border-border text-left text-caption text-muted-foreground">
@@ -23,14 +23,14 @@ export function AdminCareBoxInventory({ products }: { products: CatalogProductRo
                 <td className="px-4 py-2.5 font-mono text-caption">{p.sku}</td>
                 <td className="px-4 py-2.5 text-foreground">{p.name} <span className="text-muted-foreground">{p.variants !== '—' ? `· ${p.variants}` : ''}</span></td>
                 <td className="px-4 py-2.5 text-muted-foreground">{CATEGORY_LABEL[p.category]}</td>
-                <td className={`px-4 py-2.5 tabular-nums ${p.onHand < p.reorderLevel ? 'font-medium text-destructive' : 'text-foreground'}`}>{p.onHand}</td>
+                <StockCell onHand={p.onHand} reorderLevel={p.reorderLevel} />
                 <td className="px-4 py-2.5 tabular-nums text-muted-foreground">{p.reorderLevel}</td>
                 <td className="px-4 py-2.5 text-muted-foreground">{p.nextExpiry ?? '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </Panel>
+      </ScrollRegion>
       <p className="text-caption text-muted-foreground">
         Stock in, stock out and adjustments are recorded as an append-only ledger. Adjustments always need a reason.
       </p>
@@ -52,8 +52,8 @@ const ANALYTICS: { metric: string; definition: string }[] = [
 /** Analytics (doc 04 §3.7): all values unavailable until real data exists. */
 export function AdminCareBoxAnalytics() {
   return (
-    <Panel className="p-0 sm:p-0">
-      <table className="w-full text-sm">
+    <ScrollRegion label="CareBox analytics">
+      <table className="w-full min-w-[480px] text-sm">
         <caption className="sr-only">CareBox analytics</caption>
         <thead className="border-b border-border text-left text-caption text-muted-foreground">
           <tr>
@@ -66,13 +66,16 @@ export function AdminCareBoxAnalytics() {
           {ANALYTICS.map((a) => (
             <tr key={a.metric} className="border-b border-border last:border-0 align-top">
               <td className="px-4 py-2.5 font-medium text-foreground">{a.metric}</td>
-              <td className="px-4 py-2.5 text-muted-foreground" aria-label="Not available">—</td>
+              <td className="px-4 py-2.5 text-muted-foreground">
+                <span aria-hidden="true">—</span>
+                <span className="sr-only">Not available</span>
+              </td>
               <td className="px-4 py-2.5 text-muted-foreground">{a.definition}</td>
             </tr>
           ))}
         </tbody>
       </table>
-    </Panel>
+    </ScrollRegion>
   )
 }
 
@@ -86,7 +89,7 @@ export interface AuditRow {
 /** Audit log (doc 04 §3.8): read-only, including every sensitive-preference view. */
 export function AdminCareBoxAudit({ rows }: { rows: AuditRow[] }) {
   return (
-    <Panel className="overflow-x-auto p-0 sm:p-0">
+    <ScrollRegion label="CareBox audit log">
       <table className="w-full min-w-[560px] text-sm">
         <caption className="sr-only">CareBox audit log</caption>
         <thead className="border-b border-border text-left text-caption text-muted-foreground">
@@ -107,6 +110,6 @@ export function AdminCareBoxAudit({ rows }: { rows: AuditRow[] }) {
           ))}
         </tbody>
       </table>
-    </Panel>
+    </ScrollRegion>
   )
 }

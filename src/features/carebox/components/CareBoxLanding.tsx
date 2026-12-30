@@ -1,4 +1,5 @@
 import { Gift, Lock, PackageCheck, ShieldCheck, Sparkles } from 'lucide-react'
+import { MEMBER_PREFERENCE_ACCESS } from './careboxCopy'
 import { Button } from '@/components/ui/button'
 import WomanLineArt from '@/components/brand/WomanLineArt'
 import { CATEGORY_LABEL, type CareBoxPackage } from '../types'
@@ -17,15 +18,16 @@ interface CareBoxLandingProps {
 
 const CTA_LABEL: Record<Exclude<LandingCta, 'none'>, string> = {
   sign_in: 'Sign in to check eligibility',
-  see_plans: 'See eligible plans',
+  see_plans: 'See SIRILA plans',
   claim: 'Claim your CareBox',
 }
 
 const BENEFITS = [
-  { icon: Sparkles, title: 'Thoughtfully curated', body: 'Fewer, better essentials, chosen with care.' },
+  { icon: Sparkles, title: 'Thoughtfully curated', body: 'A small set of everyday essentials, chosen with care.' },
   { icon: Gift, title: 'Shaped by your choices', body: 'Tell us what suits you. Every question is optional.' },
-  { icon: PackageCheck, title: 'Discreet delivery', body: 'A plain outer carton with nothing printed about what’s inside.' },
-  { icon: ShieldCheck, title: 'Sealed and traceable', body: 'Original sealed products with batch and expiry tracked.' },
+  // Packaging and labelling wording awaits the regulatory and tax-invoice review (doc 09 §8); no discretion promise yet.
+  { icon: PackageCheck, title: 'Packaging under review', body: 'We’re reviewing packaging and labelling before launch, and will describe it here once it’s confirmed.' },
+  { icon: ShieldCheck, title: 'Sealed products', body: 'Products are planned to arrive in their original sealed packaging, with batch and expiry recorded.' },
 ]
 
 /** CareBox landing (doc 03 §3.1). */
@@ -46,8 +48,8 @@ function CareBoxLanding({ packages, cta, notYetAvailable, onViewPackage, onCta }
               A Little Care, Delivered to You.
             </h1>
             <p className="max-w-md text-body text-hero-panel-foreground/80">
-              A thoughtfully curated box of menstrual care, comfort and personal care essentials for SIRILA members,
-              shaped by what you choose.
+              A thoughtfully curated box of menstrual care, comfort and personal care essentials, or a Wellness box
+              without menstrual products, for SIRILA members, shaped by what you choose.
             </p>
             {notYetAvailable ? (
               <p className="w-fit rounded-full border border-hero-panel-foreground/20 px-3 py-1 text-caption text-hero-panel-foreground/80">
@@ -129,13 +131,14 @@ function CareBoxLanding({ packages, cta, notYetAvailable, onViewPackage, onCta }
             We never use your cycle or health tracking to choose products, and never use your CareBox answers for
             advertising. CareBox never includes medicines, supplements or treatments.
           </p>
+          <p className="mt-2 text-muted-foreground">{MEMBER_PREFERENCE_ACCESS}</p>
         </div>
       </Panel>
 
       <Panel aria-labelledby="carebox-eligibility">
         <h2 id="carebox-eligibility" className="text-heading font-display text-foreground">Who can receive CareBox</h2>
         <p className="mt-1 text-body text-muted-foreground">
-          CareBox will be available to members with an active SIRILA plan.
+          CareBox will be an optional paid add-on for members with an active SIRILA plan.
           {notYetAvailable ? ' It isn’t offered yet, and no pricing has been set.' : ''}
         </p>
       </Panel>

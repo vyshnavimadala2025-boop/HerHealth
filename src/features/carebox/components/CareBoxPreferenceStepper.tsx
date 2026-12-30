@@ -1,6 +1,17 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Lock } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 import { cn } from '@/lib/utils'
 import {
   CHOCOLATE_OPTIONS,
@@ -18,6 +29,7 @@ import {
   type PackageTier,
   type PreferenceStep,
 } from '../model/preferences'
+import { MEMBER_PREFERENCE_ACCESS, NO_HEALTH_DETAILS_HINT } from './careboxCopy'
 
 const LABELS: Record<string, string> = {
   pads: 'Pads',
@@ -56,7 +68,7 @@ interface StepperProps {
   initial?: CareBoxPreferences
   /** Tiers the member's benefit covers; decided server-side. */
   allowedTiers: PackageTier[]
-  onSave: (prefs: CareBoxPreferences, giftMessage: string) => void
+  onSave: (prefs: CareBoxPreferences, personalNote: string) => void
   onDelete?: () => void
 }
 
@@ -92,15 +104,32 @@ function Group({ legend, hint, children }: { legend: string; hint?: string; chil
   )
 }
 
-/** Preference selection (doc 03 §3.3). Every question is optional. */
+/**
+ * Preference selection (doc 03 §3.3). Every question is optional.
+ * On each step change, focus moves to the step heading and a polite live
+ * region announces "Step n of m: title" (WCAG 2.4.3, 4.1.3).
+ */
 function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, onSave, onDelete }: StepperProps) {
   const uid = useId()
   const [prefs, setPrefs] = useState<CareBoxPreferences>(initial)
-  const [giftMessage, setGiftMessage] = useState('')
+  const [personalNote, setPersonalNote] = useState('')
   const [index, setIndex] = useState(0)
   const steps = preferenceSteps(prefs)
-  const step = steps[Math.min(index, steps.length - 1)]
+  const position = Math.min(index, steps.length - 1)
+  const step = steps[position]
   const isLast = index >= steps.length - 1
+  const stepLabel = `Step ${position + 1} of ${steps.length}: ${STEP_TITLE[step]}`
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // Nothing is announced or focused until the member first changes step.
+  const [hasNavigated, setHasNavigated] = useState(false)
+  const announcement = hasNavigated ? stepLabel : ''
+  const goTo = (nextIndex: number) => {
+    setHasNavigated(true)
+    setIndex(nextIndex)
+  }
+  useEffect(() => {
+    if (hasNavigated) headingRef.current?.focus()
+  }, [index, hasNavigated])
   const set = <K extends keyof CareBoxPreferences>(key: K, value: CareBoxPreferences[K]) => setPrefs((p) => ({ ...p, [key]: value }))
   const toggle = <K extends 'menstrualProductTypes' | 'foodExclusions' | 'personalCareExclusions'>(key: K, value: CareBoxPreferences[K][number]) =>
     setPrefs((p) => {
@@ -120,17 +149,26 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
     </>
   )
 
-  const next = () => (isLast ? onSave(normalisePreferences(prefs), giftMessage.trim().slice(0, GIFT_MESSAGE_LIMIT)) : setIndex((i) => i + 1))
+  const next = () => (isLast ? onSave(normalisePreferences(prefs), personalNote.trim().slice(0, GIFT_MESSAGE_LIMIT)) : goTo(index + 1))
+  const freeTextHintId = `${uid}-no-health`
 
   return (
     <div className="flex flex-col gap-5">
+      <h1 className="font-display text-2xl text-foreground">Your CareBox preferences</h1>
       <div className="flex gap-3 rounded-2xl border border-border bg-support/40 p-4 text-sm">
         <Lock className="mt-0.5 size-4 shrink-0 text-support-foreground" aria-hidden="true" />
-        <p className="text-foreground">
-          Every question is optional. We use your answers only to pack your box. We never use your cycle data to
-          choose products, and never use these answers for advertising.
-        </p>
+        <div className="flex flex-col gap-1.5 text-foreground">
+          <p>
+            Every question is optional. We use your answers only to pack your box. We never use your cycle data to
+            choose products, and never use these answers for advertising.
+          </p>
+          <p>{MEMBER_PREFERENCE_ACCESS}</p>
+        </div>
       </div>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
 
       <ol className="flex flex-wrap gap-2" aria-label="Steps">
         {steps.map((s, i) => (
@@ -148,7 +186,10 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
       </ol>
 
       <section aria-labelledby={`${uid}-title`} className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-        <h2 id={`${uid}-title`} className="font-display text-xl text-foreground">{STEP_TITLE[step]}</h2>
+        <h2 id={`${uid}-title`} ref={headingRef} tabIndex={-1} className="font-display text-xl text-foreground outline-none">
+          <span className="sr-only">{`Step ${position + 1} of ${steps.length}: `}</span>
+          {STEP_TITLE[step]}
+        </h2>
 
         {step === 'box_type' && (
           <fieldset className="flex flex-col gap-2">
@@ -200,7 +241,9 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
                 maxLength={PREFERENCE_TEXT_LIMIT}
                 value={prefs.foodExclusionsOther}
                 onChange={(e) => set('foodExclusionsOther', e.target.value)}
+                aria-describedby={`${freeTextHintId}-food`}
               />
+              <span id={`${freeTextHintId}-food`} className="text-caption text-muted-foreground">{NO_HEALTH_DETAILS_HINT}</span>
             </label>
             <p className="text-caption text-muted-foreground">
               We avoid items you exclude, but packaged foods may be made where allergens are handled. Check each label
@@ -225,7 +268,9 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
                 maxLength={PREFERENCE_TEXT_LIMIT}
                 value={prefs.personalCareOther}
                 onChange={(e) => set('personalCareOther', e.target.value)}
+                aria-describedby={`${freeTextHintId}-pc`}
               />
+              <span id={`${freeTextHintId}-pc`} className="text-caption text-muted-foreground">{NO_HEALTH_DETAILS_HINT}</span>
             </label>
           </>
         )}
@@ -237,7 +282,7 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
                 You&apos;ll receive the <strong>Wellness CareBox</strong>: care without menstrual products.
               </p>
             ) : (
-              <Group legend="Preferred package" hint="Only the packages your plan includes are shown.">
+              <Group legend="Preferred package" hint="Choose the box you’d like. You’ll see the price before you pay.">
                 {allowedTiers.map((t) => (
                   <Choice key={t} name={`${uid}-tier`} value={t} checked={prefs.preferredTier === t} onChange={() => set('preferredTier', t)}>
                     {LABELS[t]}
@@ -247,15 +292,17 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
             )}
             {prefs.preferredTier === 'signature' && prefs.wantsMenstrualProducts !== false && (
               <label className="flex flex-col gap-1 text-sm">
-                <span className="font-medium text-foreground">Gift message (optional)</span>
+                <span className="font-medium text-foreground">Personal note (optional)</span>
                 <textarea
                   className="min-h-20 rounded-xl border border-input bg-card px-3 py-2 text-sm"
                   maxLength={GIFT_MESSAGE_LIMIT}
-                  value={giftMessage}
-                  onChange={(e) => setGiftMessage(e.target.value)}
+                  value={personalNote}
+                  onChange={(e) => setPersonalNote(e.target.value)}
+                  aria-describedby={`${uid}-note-hint`}
                 />
-                <span className="text-caption text-muted-foreground">
-                  {giftMessage.length}/{GIFT_MESSAGE_LIMIT} · Printed on a card in your box.
+                <span id={`${uid}-note-hint`} className="text-caption text-muted-foreground">
+                  {personalNote.length}/{GIFT_MESSAGE_LIMIT} · Printed on a card in your own box. During the pilot,
+                  CareBox can only be delivered to you.
                 </span>
               </label>
             )}
@@ -265,12 +312,12 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button variant="ghost" onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0}>
+        <Button variant="ghost" onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0}>
           Back
         </Button>
         <div className="flex gap-2">
           {!isLast && (
-            <Button variant="outline" onClick={() => setIndex((i) => i + 1)}>
+            <Button variant="outline" onClick={() => goTo(index + 1)}>
               Skip
             </Button>
           )}
@@ -279,9 +326,28 @@ function CareBoxPreferenceStepper({ initial = EMPTY_PREFERENCES, allowedTiers, o
       </div>
 
       {onDelete && (
-        <Button variant="link" className="w-fit px-0 text-destructive" onClick={onDelete}>
-          Delete my CareBox preferences
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="link" className="w-fit px-0 text-destructive">
+              Delete my CareBox preferences
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete your CareBox preferences?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This removes all your CareBox answers, including product choices, exclusions and notes. Orders you’ve
+                already placed aren’t changed. You can set your preferences again at any time.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep my preferences</AlertDialogCancel>
+              <AlertDialogAction className={buttonVariants({ variant: 'destructive' })} onClick={onDelete}>
+                Delete preferences
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </div>
   )

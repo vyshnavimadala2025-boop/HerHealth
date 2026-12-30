@@ -65,6 +65,7 @@ export interface OrderItemSnapshot {
 export interface CareBoxOrderView {
   orderRef: string
   createdAt: string
+  packageSlug: PackageSlug
   packageName: string
   status: OrderStatus
   events: OrderEvent[]

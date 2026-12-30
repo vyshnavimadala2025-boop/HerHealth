@@ -8,6 +8,7 @@
  */
 import type { CareBoxOrderView, CareBoxPackage, ProductCategory } from '../types'
 import type { OrderStatus } from '../model/orderStatus'
+import type { PackageSlug } from '../model/preferences'
 
 export const EXAMPLE_PACKAGES: CareBoxPackage[] = [
   {
@@ -46,14 +47,14 @@ export const EXAMPLE_PACKAGES: CareBoxPackage[] = [
     slug: 'signature',
     name: 'Signature CareBox',
     tagline: 'Our most generous care.',
-    highlights: ['Everything in Comfort', 'Premium care and self-care', 'A personal gift message'],
+    highlights: ['Everything in Comfort', 'Premium care and self-care', 'A personal note card'],
     containsMenstrualProducts: true,
     includesPackage: 'comfort',
     items: [
       { name: 'Premium menstrual care', category: 'menstrual_care', quantityLabel: '1 pack', description: 'Matched to the product type you prefer.', personalisable: true },
       { name: 'Premium self-care', category: 'personal_care', quantityLabel: '1–2 items', description: 'Chosen around your exclusions.', personalisable: true },
       { name: 'Reusable comfort accessory', category: 'comfort_accessory', quantityLabel: '1', description: 'Made to last beyond this box.', personalisable: false },
-      { name: 'Personal gift message', category: 'brand_insert', quantityLabel: '1 card', description: 'Your words, printed on a card.', personalisable: true },
+      { name: 'Personal note card', category: 'brand_insert', quantityLabel: '1 card', description: 'Your own words, printed on a card in your own box.', personalisable: true },
       { name: 'SIRILA wellness keepsake', category: 'merchandise', quantityLabel: '1', description: 'A small SIRILA keepsake.', personalisable: false },
     ],
     price: { verified: false },
@@ -88,6 +89,7 @@ export const EXAMPLE_ORDERS: CareBoxOrderView[] = [
   {
     orderRef: 'CB-EXAMPLE2',
     createdAt: '2027-03-04T09:30:00Z',
+    packageSlug: 'comfort',
     packageName: 'Comfort CareBox',
     status: 'dispatched',
     events: [
@@ -111,6 +113,7 @@ export const EXAMPLE_ORDERS: CareBoxOrderView[] = [
   {
     orderRef: 'CB-EXAMPLE1',
     createdAt: '2026-12-02T10:00:00Z',
+    packageSlug: 'mini',
     packageName: 'Mini CareBox',
     status: 'delivered',
     events: [
@@ -156,6 +159,7 @@ export const EXAMPLE_PRODUCTS: ExampleProductRow[] = [
 
 export interface ExampleQueueOrder {
   orderRef: string
+  packageSlug: PackageSlug
   packageName: string
   status: OrderStatus
   createdAt: string
@@ -163,10 +167,10 @@ export interface ExampleQueueOrder {
 }
 
 export const EXAMPLE_QUEUE: ExampleQueueOrder[] = [
-  { orderRef: 'CB-EXAMPLE5', packageName: 'Mini CareBox', status: 'order_created', createdAt: '2027-03-07T08:12:00Z', pincodeRegion: 'Region A' },
-  { orderRef: 'CB-EXAMPLE4', packageName: 'Wellness CareBox', status: 'processing', createdAt: '2027-03-06T16:40:00Z', pincodeRegion: 'Region B' },
-  { orderRef: 'CB-EXAMPLE3', packageName: 'Signature CareBox', status: 'failed', createdAt: '2027-03-02T11:05:00Z', pincodeRegion: 'Region A' },
-  { orderRef: 'CB-EXAMPLE2', packageName: 'Comfort CareBox', status: 'dispatched', createdAt: '2027-03-04T09:30:00Z', pincodeRegion: 'Region C' },
+  { orderRef: 'CB-EXAMPLE5', packageSlug: 'mini', packageName: 'Mini CareBox', status: 'order_created', createdAt: '2027-03-07T08:12:00Z', pincodeRegion: 'Region A' },
+  { orderRef: 'CB-EXAMPLE4', packageSlug: 'wellness', packageName: 'Wellness CareBox', status: 'processing', createdAt: '2027-03-06T16:40:00Z', pincodeRegion: 'Region B' },
+  { orderRef: 'CB-EXAMPLE3', packageSlug: 'signature', packageName: 'Signature CareBox', status: 'failed', createdAt: '2027-03-02T11:05:00Z', pincodeRegion: 'Region A' },
+  { orderRef: 'CB-EXAMPLE2', packageSlug: 'comfort', packageName: 'Comfort CareBox', status: 'dispatched', createdAt: '2027-03-04T09:30:00Z', pincodeRegion: 'Region C' },
 ]
 
 export interface ExampleAuditRow {

@@ -47,11 +47,14 @@ function AdminCareBoxOverview({ kpis, alerts }: { kpis: CareBoxKpis; alerts: Car
       <div className="grid gap-4 md:grid-cols-2">
         {alertGroups.map(({ icon: Icon, title, items }) => (
           <Panel key={title} aria-label={title}>
-            <h3 className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
               <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
               {title}
-              <span className="ml-auto rounded-full bg-muted px-2 text-caption tabular-nums text-muted-foreground">{items.length}</span>
-            </h3>
+              <span className="ml-auto rounded-full bg-muted px-2 text-caption tabular-nums text-muted-foreground">
+                {items.length}
+                <span className="sr-only">{items.length === 1 ? ' item' : ' items'}</span>
+              </span>
+            </h2>
             {items.length === 0 ? (
               <p className="mt-2 text-caption text-muted-foreground">Nothing needs attention.</p>
             ) : (

@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { ORDER_STATUS_LABEL, buildTimeline } from '../model/orderStatus'
 import type { CareBoxOrderView } from '../types'
 import { Panel } from './careboxUi'
+import { SUPPORT_PENDING_NOTE } from './careboxCopy'
 import { formatCareBoxDate } from './careboxFormat'
 
 const EXCEPTION_COPY: Partial<Record<CareBoxOrderView['status'], string>> = {
@@ -100,10 +101,18 @@ function CareBoxOrderTracking({ order, onSupport }: { order: CareBoxOrderView; o
         </ul>
       </Panel>
 
-      <Button variant="outline" className="w-fit" onClick={onSupport}>
-        <LifeBuoy className="size-4" aria-hidden="true" />
-        Need help with this order?
-      </Button>
+      {/* Without a support handler (channel undecided, doc 01 §10.2) the button is disabled and says why. */}
+      <div className="flex flex-col gap-1.5">
+        <Button variant="outline" className="w-fit" onClick={onSupport} disabled={!onSupport} aria-describedby={onSupport ? undefined : 'carebox-support-pending'}>
+          <LifeBuoy className="size-4" aria-hidden="true" />
+          Need help with this order?
+        </Button>
+        {!onSupport && (
+          <p id="carebox-support-pending" className="text-caption text-muted-foreground">
+            {SUPPORT_PENDING_NOTE}
+          </p>
+        )}
+      </div>
     </div>
   )
 }
