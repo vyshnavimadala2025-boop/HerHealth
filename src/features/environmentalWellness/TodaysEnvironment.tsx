@@ -57,7 +57,7 @@ const TRACKABLE_TODAY = [
   {
     key: 'sleep',
     icon: Moon,
-    label: 'Sleep Intelligence',
+    label: 'Sleep Tracker',
     description: 'Sleep duration and quality',
     href: '/sleep-intelligence',
   },

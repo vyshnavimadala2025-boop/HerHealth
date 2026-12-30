@@ -8,6 +8,7 @@ import PeriodForm from '@/features/periods/PeriodForm'
 import PeriodHistory from '@/features/periods/PeriodHistory'
 import CycleOverview from '@/features/periods/CycleOverview'
 import PageHeader from '@/components/shared/PageHeader'
+import HowThisWorks from '@/components/shared/HowThisWorks'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PeriodRecord } from '@/features/periods/types'
 import { cycleTrackerHero } from '@/assets/images/hero'
@@ -120,6 +121,7 @@ function CycleTrackerPage() {
           <PageHeader
             title="Cycle Tracker"
             description="Track your cycle and understand your personal patterns."
+            uses="The period start and end dates you log. Two or more logged periods give an estimate."
             captions={[
               'Your cycle information is private and visible only to you. You can review and manage it anytime.',
               'Cycle estimates are based on your recorded dates and are not medical predictions.',
@@ -129,6 +131,17 @@ function CycleTrackerPage() {
           <PrivacyBadge label="Your cycle information is private to your account" />
 
           <CycleOverview status={status} records={records} />
+
+          <HowThisWorks summary="How the estimates are worked out">
+            <p>
+              <span className="text-foreground">Cycle length</span> is the average number of days between the start dates of your
+              most recent periods (up to the last six gaps). It needs at least two logged periods.
+            </p>
+            <p>
+              <span className="text-foreground">Next period</span> is your latest start date plus that average. It is an estimate
+              from your own dates only — not a medical prediction, and not a method of contraception.
+            </p>
+          </HowThisWorks>
 
           {user && (
             <div id="add-period" className="scroll-mt-24">

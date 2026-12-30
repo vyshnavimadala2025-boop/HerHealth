@@ -25,6 +25,7 @@ import LifestyleLearningCenter from '@/features/lifestyleIntelligence/LifestyleL
 import WeeklyReflection from '@/features/lifestyleIntelligence/WeeklyReflection'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import Main from '@/components/shared/Main'
+import HowThisWorks from '@/components/shared/HowThisWorks'
 
 /**
  * Lifestyle Intelligence is a presentation-layer feature per its spec: no
@@ -104,12 +105,23 @@ function LifestyleIntelligencePage() {
         stressRecoverySummary={stressRecoverySummary}
       />
 
+      <HowThisWorks summary="How the lifestyle score is calculated">
+        <p>
+          The score is the share of the last 30 days on which you recorded a check-in. It measures how regularly you track,
+          not how healthy you are.
+        </p>
+        <p>
+          Sleep, hydration, stress and recovery are shown alongside it from your own logs in those trackers. They are not
+          blended into the score. Anything you haven&apos;t tracked is shown as not recorded, never as zero.
+        </p>
+      </HowThisWorks>
+
       <LifestyleLearningCenter />
 
       <WeeklyReflection status={status} reflection={reflection} />
 
       <p className="text-center text-caption text-muted-foreground">
-        Lifestyle Intelligence is an educational wellness companion. It never diagnoses illness,
+        Lifestyle Overview is an educational wellness companion. It never diagnoses illness,
         provides medical advice, or predicts disease.
       </p>
     </Main>

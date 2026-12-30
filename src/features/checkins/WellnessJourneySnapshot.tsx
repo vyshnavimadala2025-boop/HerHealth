@@ -32,7 +32,7 @@ function WellnessJourneySnapshot() {
     sleepData.status,
     sleepSummary.hasSufficientData && sleepSummary.qualityTrend !== 'Limited data',
     `Quality trend: ${sleepSummary.qualityTrend}`,
-    'Sleep Intelligence',
+    'Sleep Tracker',
   )
 
   const nutritionData = useNutritionData()

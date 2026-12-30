@@ -10,6 +10,15 @@ import type { SleepEntry } from '@/features/sleepIntelligence/types'
 import type { NutritionEntry } from '@/features/nutritionCompanion/types'
 import type { StressRecoveryEntry } from '@/features/stressRecovery/types'
 import type { ScreeningItem } from '@/features/screeningPlanner/types'
+import type { FertilityEntry } from '@/features/fertility/types'
+import type {
+  PregnancyAppointment,
+  PregnancyChecklistItem,
+  PregnancyEntry,
+  PregnancyKickSession,
+  PregnancyMilestone,
+  PregnancyProfile,
+} from '@/features/pregnancy/types'
 import type { ExportBundle } from '@/features/reports/types'
 
 export const EXPORT_DISCLAIMER =
@@ -28,6 +37,13 @@ export interface ExportSourceData {
   nutritionEntries: NutritionEntry[]
   stressRecoveryEntries: StressRecoveryEntry[]
   screeningItems: ScreeningItem[]
+  fertilityEntries: FertilityEntry[]
+  pregnancyProfile: PregnancyProfile | null
+  pregnancyEntries: PregnancyEntry[]
+  pregnancyAppointments: PregnancyAppointment[]
+  pregnancyMilestones: PregnancyMilestone[]
+  pregnancyChecklistItems: PregnancyChecklistItem[]
+  pregnancyKickSessions: PregnancyKickSession[]
 }
 
 /** Maps already-fetched, already-typed rows into the flat export shape. No Supabase calls here. */
@@ -118,6 +134,71 @@ export function buildExportBundle(source: ExportSourceData): ExportBundle {
       status: item.status,
       note: item.note,
     })),
+    fertilityEntries: source.fertilityEntries.map((entry) => ({
+      entryDate: entry.entryDate,
+      cervicalMucus: entry.cervicalMucus,
+      bbtCelsius: entry.bbtCelsius,
+      ovulationTest: entry.ovulationTest,
+      mood: entry.mood,
+      energyLevel: entry.energyLevel,
+      sleepQuality: entry.sleepQuality,
+      stressLevel: entry.stressLevel,
+      nutritionQuality: entry.nutritionQuality,
+      waterIntakeGlasses: entry.waterIntakeGlasses,
+      exerciseMinutes: entry.exerciseMinutes,
+      intimacy: entry.intimacy,
+      habits: entry.habits,
+      note: entry.note,
+    })),
+    pregnancyProfile: source.pregnancyProfile
+      ? {
+          dueDate: source.pregnancyProfile.dueDate,
+          preferredHospital: source.pregnancyProfile.preferredHospital,
+          emergencyContact: source.pregnancyProfile.emergencyContact,
+          supportPerson: source.pregnancyProfile.supportPerson,
+          painManagementPreference: source.pregnancyProfile.painManagementPreference,
+          birthPlanNotes: source.pregnancyProfile.birthPlanNotes,
+        }
+      : null,
+    pregnancyEntries: source.pregnancyEntries.map((entry) => ({
+      entryDate: entry.entryDate,
+      mood: entry.mood,
+      energyLevel: entry.energyLevel,
+      sleepQuality: entry.sleepQuality,
+      waterIntakeGlasses: entry.waterIntakeGlasses,
+      exerciseMinutes: entry.exerciseMinutes,
+      weightKg: entry.weightKg,
+      bloodPressureSystolic: entry.bloodPressureSystolic,
+      bloodPressureDiastolic: entry.bloodPressureDiastolic,
+      babyMovementNote: entry.babyMovementNote,
+      symptoms: entry.symptoms,
+      nutritionHabits: entry.nutritionHabits,
+      reflection: entry.reflection,
+    })),
+    pregnancyAppointments: source.pregnancyAppointments.map((appointment) => ({
+      appointmentType: appointment.appointmentType,
+      title: appointment.title,
+      appointmentDate: appointment.appointmentDate,
+      appointmentTime: appointment.appointmentTime,
+      note: appointment.note,
+    })),
+    pregnancyMilestones: source.pregnancyMilestones.map((milestone) => ({
+      milestoneType: milestone.milestoneType,
+      title: milestone.title,
+      milestoneDate: milestone.milestoneDate,
+      note: milestone.note,
+    })),
+    pregnancyChecklistItems: source.pregnancyChecklistItems.map((item) => ({
+      itemName: item.itemName,
+      category: item.category,
+      isChecked: item.isChecked,
+    })),
+    pregnancyKickSessions: source.pregnancyKickSessions.map((session) => ({
+      startedAt: session.startedAt,
+      endedAt: session.endedAt,
+      movementCount: session.movementCount,
+      note: session.note,
+    })),
   }
 }
 
@@ -163,6 +244,13 @@ export function buildExportCsv(bundle: ExportBundle): string {
     csvSection('Nutrition entries', bundle.nutritionEntries),
     csvSection('Stress & recovery entries', bundle.stressRecoveryEntries),
     csvSection('Preventive screening plans', bundle.screeningItems),
+    csvSection('Fertility journey entries', bundle.fertilityEntries),
+    csvSection('Pregnancy profile', bundle.pregnancyProfile ? [bundle.pregnancyProfile] : []),
+    csvSection('Pregnancy daily entries', bundle.pregnancyEntries),
+    csvSection('Pregnancy appointments', bundle.pregnancyAppointments),
+    csvSection('Pregnancy milestones', bundle.pregnancyMilestones),
+    csvSection('Pregnancy checklist', bundle.pregnancyChecklistItems),
+    csvSection('Kick-count sessions', bundle.pregnancyKickSessions),
   ]
   if (bundle.pcosWellnessEntries) {
     sections.push(csvSection('PCOS/PCOD wellness entries', bundle.pcosWellnessEntries))

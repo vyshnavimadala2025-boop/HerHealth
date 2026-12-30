@@ -49,7 +49,7 @@ export function describeActivityEvent(eventType: ActivityEventType): string {
     case 'cycle_tracker_saved':
       return 'Cycle Tracker entry saved'
     case 'sleep_activity_saved':
-      return 'Sleep Intelligence entry saved'
+      return 'Sleep Tracker entry saved'
     case 'nutrition_activity_saved':
       return 'Nutrition Companion entry saved'
     case 'stress_recovery_saved':

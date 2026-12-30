@@ -56,7 +56,7 @@ function HormoneBalancePage() {
       <ProgressTimeline status={status} weeklyProgress={weeklyProgress} />
 
       <p className="text-center text-caption text-muted-foreground">
-        Hormone Balance is an educational wellness companion. It never diagnoses conditions,
+        Cycle & Mood Patterns is an educational wellness companion. It never diagnoses conditions,
         predicts health outcomes, or replaces professional medical advice.
       </p>
     </Main>

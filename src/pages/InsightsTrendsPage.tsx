@@ -308,10 +308,10 @@ function InsightsTrendsPage() {
                 <EmptyState
                   icon={Moon}
                   title="Not shown here yet"
-                  description="Sleep Intelligence is now available as its own page. Sleep trends aren't integrated into Health Trends yet, but you can track and review them there."
+                  description="Sleep Tracker is now available as its own page. Sleep trends aren't integrated into Health Trends yet, but you can track and review them there."
                   action={
                     <Link to="/sleep-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                      Open Sleep Intelligence
+                      Open Sleep Tracker
                     </Link>
                   }
                 />
@@ -332,10 +332,10 @@ function InsightsTrendsPage() {
               <CardContent className="flex flex-col gap-2">
                 <p className="text-sm text-muted-foreground">
                   The real, tracked lifestyle signal SIRILA has today is check-in consistency, already shown above.
-                  Lifestyle Intelligence has its own dedicated Lifestyle Score and weekly progress view.
+                  Lifestyle Overview has its own dedicated Lifestyle Score and weekly progress view.
                 </p>
                 <Link to="/lifestyle-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                  Open Lifestyle Intelligence
+                  Open Lifestyle Overview
                 </Link>
               </CardContent>
             </Card>

@@ -46,8 +46,9 @@ function SleepIntelligencePage() {
           <Moon className="size-6" aria-hidden="true" />
         </div>
         <PageHeader
-          title="Sleep Intelligence"
-          description="Understand your own tracked sleep patterns over time."
+          title="Sleep Tracker"
+          description="Log your sleep and see your own patterns over time."
+          uses="The bedtimes, wake times and sleep quality you enter yourself. Three or more nights give a summary."
           captions={[
             'Educational only. SIRILA never diagnoses a sleep disorder or predicts a health outcome — consider discussing persistent sleep concerns with a healthcare professional.',
           ]}

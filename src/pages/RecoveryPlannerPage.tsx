@@ -69,7 +69,7 @@ function RecoveryPlannerPage() {
             <Lightbulb className="size-4 text-primary" aria-hidden="true" />
             <CardTitle>Your Recovery Focus</CardTitle>
           </div>
-          <CardDescription>Based only on what you&apos;ve tracked in Sleep Intelligence and Stress &amp; Recovery.</CardDescription>
+          <CardDescription>Based only on what you&apos;ve tracked in Sleep Tracker and Stress &amp; Recovery.</CardDescription>
         </CardHeader>
         <CardContent>
           {suggestions.length > 0 ? (
@@ -84,7 +84,7 @@ function RecoveryPlannerPage() {
           ) : (
             <p className="text-sm text-muted-foreground">
               Choose a small recovery action below and track your progress over time. Once you&apos;ve tracked a bit
-              more in Sleep Intelligence or Stress &amp; Recovery, personal focus suggestions will appear here.
+              more in Sleep Tracker or Stress &amp; Recovery, personal focus suggestions will appear here.
             </p>
           )}
         </CardContent>

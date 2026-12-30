@@ -36,7 +36,7 @@ export interface InsightGroup {
 export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     key: 'ai',
-    label: 'Pattern Insights',
+    label: 'Your patterns',
     description: 'Rule-based, educational observations across every part of SIRILA you use.',
     icon: Lightbulb,
     href: '/insights/ai',
@@ -44,14 +44,14 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
   {
     key: 'weekly',
     label: 'Weekly',
-    description: 'A premium weekly wellness report — mood, energy, activity, and a rule-based reflection.',
+    description: 'Your weekly wellness report — mood, energy, activity, and a rule-based reflection.',
     icon: NotebookPen,
     href: '/insights/weekly',
   },
   {
     key: 'overview',
-    label: 'Monthly Summary',
-    description: 'A premium, in-depth wellness report for the last 30 days — score, trends, and a rule-based reflection.',
+    label: 'Monthly summary',
+    description: 'An in-depth wellness report for the last 30 days — score, trends, and a rule-based reflection.',
     icon: CalendarRange,
     href: '/insights/overview',
   },
@@ -71,7 +71,7 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
   },
   {
     key: 'recommendations',
-    label: 'Recommendations',
+    label: 'Suggestions',
     description: 'Gentle, educational suggestions based on your own recorded patterns.',
     icon: Feather,
     href: '/insights/recommendations',
@@ -84,6 +84,53 @@ export const INSIGHT_GROUPS: InsightGroup[] = [
     href: '/insights/reports',
   },
 ]
+
+export type InsightSectionKey = 'this-week' | 'trends' | 'reports'
+
+export interface InsightSection {
+  key: InsightSectionKey
+  label: string
+  description: string
+  /** Pages in this section, first one is the section's landing page. */
+  groups: InsightGroupKey[]
+}
+
+/**
+ * The three top-level Insights sections. Every existing Insights page
+ * belongs to exactly one, so navigation shows three choices instead of
+ * seven, while every page and URL stays as it was.
+ */
+export const INSIGHT_SECTIONS: InsightSection[] = [
+  {
+    key: 'this-week',
+    label: 'This week',
+    description: 'Your last 7 days, the patterns in what you recorded, and gentle suggestions.',
+    groups: ['weekly', 'ai', 'recommendations'],
+  },
+  {
+    key: 'trends',
+    label: 'Trends',
+    description: 'How your recorded signals have moved over weeks and months.',
+    groups: ['trends', 'overview'],
+  },
+  {
+    key: 'reports',
+    label: 'Reports',
+    description: 'Everything you have recorded, in order, and copies to export or print.',
+    groups: ['reports', 'history'],
+  },
+]
+
+export function insightGroup(key: InsightGroupKey): InsightGroup {
+  const group = INSIGHT_GROUPS.find((item) => item.key === key)
+  if (!group) throw new Error(`Unknown insight group: ${key}`)
+  return group
+}
+
+/** The section whose pages include this pathname, or null (e.g. the hub). */
+export function insightSectionForPath(pathname: string): InsightSection | null {
+  return INSIGHT_SECTIONS.find((section) => section.groups.some((key) => insightGroup(key).href === pathname)) ?? null
+}
 
 export interface InsightCardConfig {
   key: string
@@ -108,7 +155,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
   {
     key: 'weekly-summary',
     name: 'Weekly Summary',
-    description: 'A premium report of your recorded activity over the last 7 days.',
+    description: 'A report of your recorded activity over the last 7 days.',
     icon: NotebookPen,
     group: 'weekly',
   },
@@ -116,7 +163,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
   {
     key: 'monthly-summary',
     name: 'Monthly Summary',
-    description: 'A premium wellness score, trends, and a rule-based reflection for the last 30 days.',
+    description: 'Your wellness score, trends, and a rule-based reflection for the last 30 days.',
     icon: CalendarRange,
     group: 'overview',
   },
@@ -140,7 +187,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
   {
     key: 'sleep-trends',
     name: 'Sleep',
-    description: 'Trends from your Sleep Intelligence log.',
+    description: 'Trends from your Sleep Tracker log.',
     icon: Moon,
     group: 'trends',
     anchor: 'sleep',
@@ -156,7 +203,7 @@ export const INSIGHT_CARDS: InsightCardConfig[] = [
   {
     key: 'lifestyle-trends',
     name: 'Lifestyle',
-    description: 'Patterns from Lifestyle Intelligence.',
+    description: 'Patterns from Lifestyle Overview.',
     icon: Compass,
     group: 'trends',
     anchor: 'lifestyle',

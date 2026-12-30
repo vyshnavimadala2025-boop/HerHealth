@@ -297,8 +297,8 @@ export function buildAiInsightCategories(input: AiInsightCategoriesInput): AiIns
             tracked: false,
             confidence: 'Limited data',
             observation: 'Not enough recorded nights yet to describe a sleep pattern.',
-            wellnessInterpretation: 'Once you log a few more nights in Sleep Intelligence, a pattern will appear here.',
-            suggestedNextHabit: 'Log tonight’s sleep in Sleep Intelligence.',
+            wellnessInterpretation: 'Once you log a few more nights in Sleep Tracker, a pattern will appear here.',
+            suggestedNextHabit: 'Log tonight’s sleep in Sleep Tracker.',
             lastUpdated: input.lastSleepEntryDate,
           }
         : {
@@ -314,7 +314,7 @@ export function buildAiInsightCategories(input: AiInsightCategoriesInput): AiIns
                 : input.sleepSummary.qualityTrend === 'Decreasing'
                   ? 'Your recorded sleep quality has dipped recently — routine and rest can both play a part.'
                   : 'Your recorded sleep quality appears fairly steady.',
-            suggestedNextHabit: 'Keep a consistent bedtime — track it in Sleep Intelligence.',
+            suggestedNextHabit: 'Keep a consistent bedtime — track it in Sleep Tracker.',
             lastUpdated: input.lastSleepEntryDate,
           },
   )
@@ -360,9 +360,9 @@ export function buildAiInsightCategories(input: AiInsightCategoriesInput): AiIns
     icon: Compass,
     tracked: true,
     confidence: 'Moderate consistency',
-    observation: 'Lifestyle Intelligence has its own dedicated pattern view, built on your check-in history.',
+    observation: 'Lifestyle Overview has its own dedicated pattern view, built on your check-in history.',
     wellnessInterpretation: 'Rather than duplicate that analysis here, this points you to the real thing.',
-    suggestedNextHabit: 'Visit Lifestyle Intelligence for your Lifestyle Score and weekly progress.',
+    suggestedNextHabit: 'Visit Lifestyle Overview for your Lifestyle Score and weekly progress.',
     lastUpdated: null,
   })
 

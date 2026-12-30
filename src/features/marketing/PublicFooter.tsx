@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import AmbientOrb from '@/components/shared/AmbientOrb'
-import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
+import { SIRILA_CHAT_IN_NAV } from '@/features/aiIntelligence/constants'
 import SirilaLogo from '@/components/brand/SirilaLogo'
 
 interface FooterColumn {
@@ -13,7 +13,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Product',
     links: [
       { label: 'Daily Check-In', href: '/dashboard#checkin' },
-      ...(SIRILA_CHAT_VISIBLE ? [{ label: 'SIRILA Intelligence', href: '/ai' }] : []),
+      ...(SIRILA_CHAT_IN_NAV ? [{ label: 'SIRILA Intelligence', href: '/ai' }] : []),
       { label: 'Cycle Tracker', href: '/cycle-tracker' },
       { label: 'Wellness Insights', href: '/dashboard#insights' },
       { label: 'Private Journal', href: '/journal' },

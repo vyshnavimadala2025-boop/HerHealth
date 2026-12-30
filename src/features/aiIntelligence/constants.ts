@@ -16,7 +16,11 @@ import { isFeatureEnabled, isFeatureVisible } from '@/features/featureAvailabili
  * - FEATURE_SIRILA_CHAT: true only when chat is fully enabled. Gates every
  *   action that would call the chat backend.
  * - SIRILA_CHAT_VISIBLE: true while the pages should be shown at all
- *   ('enabled' or 'unavailable'). Gates nav links and routes.
+ *   ('enabled' or 'unavailable'). Gates the routes.
+ * - SIRILA_CHAT_IN_NAV: true only when chat is fully enabled. Gates the
+ *   navigation and footer links, so an unavailable feature is not
+ *   advertised in primary navigation (owner decision O2, 30 Dec 2026).
+ *   The pages stay reachable by URL and explain that chat is unavailable.
  *
  * KNOWN, STILL-OPEN GAP (Phase 5 safety-wording audit — unchanged by this
  * file): the emergency-tier override in
@@ -31,6 +35,8 @@ import { isFeatureEnabled, isFeatureVisible } from '@/features/featureAvailabili
 export const FEATURE_SIRILA_CHAT = isFeatureEnabled('aiConversation')
 
 export const SIRILA_CHAT_VISIBLE = isFeatureVisible('aiConversation')
+
+export const SIRILA_CHAT_IN_NAV = FEATURE_SIRILA_CHAT
 
 /**
  * Visual Insight — disabled for the initial launch. The full

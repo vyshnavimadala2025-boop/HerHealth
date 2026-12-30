@@ -176,4 +176,67 @@ export interface ExportBundle {
     status: string
     note: string | null
   }>
+  fertilityEntries: Array<{
+    entryDate: string
+    cervicalMucus: string | null
+    bbtCelsius: number | null
+    ovulationTest: string | null
+    mood: string | null
+    energyLevel: string | null
+    sleepQuality: string | null
+    stressLevel: string | null
+    nutritionQuality: string | null
+    waterIntakeGlasses: number | null
+    exerciseMinutes: number | null
+    intimacy: boolean
+    habits: string[]
+    note: string | null
+  }>
+  pregnancyProfile: {
+    dueDate: string
+    preferredHospital: string | null
+    emergencyContact: string | null
+    supportPerson: string | null
+    painManagementPreference: string | null
+    birthPlanNotes: string | null
+  } | null
+  pregnancyEntries: Array<{
+    entryDate: string
+    mood: string | null
+    energyLevel: string | null
+    sleepQuality: string | null
+    waterIntakeGlasses: number | null
+    exerciseMinutes: number | null
+    weightKg: number | null
+    bloodPressureSystolic: number | null
+    bloodPressureDiastolic: number | null
+    babyMovementNote: string | null
+    symptoms: string[]
+    nutritionHabits: string[]
+    reflection: string | null
+  }>
+  pregnancyAppointments: Array<{
+    appointmentType: string
+    title: string
+    appointmentDate: string
+    appointmentTime: string | null
+    note: string | null
+  }>
+  pregnancyMilestones: Array<{
+    milestoneType: string
+    title: string
+    milestoneDate: string
+    note: string | null
+  }>
+  pregnancyChecklistItems: Array<{
+    itemName: string
+    category: string
+    isChecked: boolean
+  }>
+  pregnancyKickSessions: Array<{
+    startedAt: string
+    endedAt: string
+    movementCount: number
+    note: string | null
+  }>
 }

@@ -41,9 +41,9 @@ const HELP_TOPICS: HelpTopic[] = [
   },
   {
     key: 'local-only-tools',
-    question: 'Some tools say "saved on this device only" — what does that mean?',
+    question: 'Where is what I log saved?',
     answer:
-      'A few newer tools (like Sleep Intelligence and Nutrition Companion) store what you log in your browser’s local storage rather than in your SIRILA account. That means the data stays private to this device and browser, and won’t sync to your account or other devices — it’s clearly labeled wherever this applies.',
+      'Everything you log in SIRILA’s trackers — check-ins, periods, sleep, nutrition, symptoms, journal entries and the rest — is saved to your SIRILA account, where only you can read it. The one setting saved on this device only is your appearance choice (light, dark or system). You can export or delete your data at any time from Reports and Profile.',
   },
   {
     key: 'missing-feature',

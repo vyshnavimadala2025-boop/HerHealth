@@ -14,9 +14,8 @@ import Main from '@/components/shared/Main'
  * backward-compatible addition (an optional onRetry prop, unused by the
  * two existing embedded callers) so this page can offer a retry control on
  * load failure — no new service, no new table, no new calculation, no new
- * copy about delivery: the form's own CardDescription already states these
- * are in-app saved preferences only, and SIRILA does not send push/
- * email/SMS notifications — that disclaimer is reused verbatim.
+ * copy promising delivery: the captions state plainly that SIRILA cannot
+ * send reminders of any kind yet (no push/email/SMS/in-app alerts).
  */
 function PreventiveRemindersPage() {
   const { preferences, status, save, retry } = useReminderPreferences()
@@ -29,9 +28,10 @@ function PreventiveRemindersPage() {
         </div>
         <PageHeader
           title="Preventive Reminders"
-          description="Choose which wellness activities you'd like a gentle in-app reminder for, and when."
+          description="Save which wellness activities you'd like to be reminded about, and on which days."
           captions={[
-            'These are saved reminder preferences, not medical reminders — SIRILA does not send push, email, or SMS notifications yet.',
+            "SIRILA can't send reminders yet — no push, email, SMS, or in-app alerts. Your choices are saved and will be used once reminders are available.",
+            'These are wellness preferences, not medical reminders.',
           ]}
         />
       </div>

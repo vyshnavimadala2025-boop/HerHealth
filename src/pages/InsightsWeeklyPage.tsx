@@ -61,7 +61,7 @@ function InsightsWeeklyPage() {
     sleepData.status,
     sleepSummary.hasSufficientData,
     sleepSummary.qualityTrend,
-    'From Sleep Intelligence',
+    'From Sleep Tracker',
   )
   const recoveryReady =
     stressRecoveryData.status === 'ready' &&
@@ -141,7 +141,7 @@ function InsightsWeeklyPage() {
       label: 'Sleep tracking',
       status: sleepDisplay.statusText,
       trend: sleepDisplay.trendText,
-      caption: 'From your Sleep Intelligence log.',
+      caption: 'From your Sleep Tracker log.',
       accentClassName: 'bg-lavender text-lavender-foreground',
       tracked: true,
     },
@@ -324,9 +324,9 @@ function InsightsWeeklyPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-2">
-                  <p className="text-sm text-muted-foreground">Lifestyle Intelligence has its own weekly progress view.</p>
+                  <p className="text-sm text-muted-foreground">Lifestyle Overview has its own weekly progress view.</p>
                   <Link to="/lifestyle-intelligence" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                    Open Lifestyle Intelligence
+                    Open Lifestyle Overview
                   </Link>
                 </CardContent>
               </Card>

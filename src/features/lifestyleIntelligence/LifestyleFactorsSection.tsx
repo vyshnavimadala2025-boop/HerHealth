@@ -45,7 +45,7 @@ const UNTRACKED_FACTORS: UntrackedFactor[] = [
 
 /** Where each tracked factor is actually logged in SIRILA. */
 const LOG_LINKS: Record<string, { label: string; href: string }> = {
-  sleep: { label: 'Open Sleep Intelligence', href: '/sleep-intelligence' },
+  sleep: { label: 'Open Sleep Tracker', href: '/sleep-intelligence' },
   nutrition: { label: 'Open Nutrition Companion', href: '/nutrition-companion' },
   hydration: { label: 'Open Nutrition Companion', href: '/nutrition-companion' },
   stress: { label: 'Open Stress & Recovery', href: '/stress-recovery' },

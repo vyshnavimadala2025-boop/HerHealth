@@ -15,8 +15,8 @@ const HABIT_TIPS = [
 ]
 
 const EXPLORE_MORE = [
-  { key: 'hormone-balance', name: 'Hormone Balance', href: '/hormone-balance', icon: Waves },
-  { key: 'lifestyle-intelligence', name: 'Lifestyle Intelligence', href: '/lifestyle-intelligence', icon: Compass },
+  { key: 'hormone-balance', name: 'Cycle & Mood Patterns', href: '/hormone-balance', icon: Waves },
+  { key: 'lifestyle-intelligence', name: 'Lifestyle Overview', href: '/lifestyle-intelligence', icon: Compass },
   { key: 'environmental-wellness', name: 'Environmental Wellness', href: '/environmental-wellness', icon: Wind },
   { key: 'wellness-goals', name: 'Wellness Goals', href: '/goals', icon: Target },
   { key: 'fertility-journey', name: 'Fertility Journey', href: '/fertility-journey', icon: HeartPulse },

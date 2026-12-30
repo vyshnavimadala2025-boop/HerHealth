@@ -147,7 +147,7 @@ function DashboardPage() {
           />
           <NextStepTile
             icon={Compass}
-            label="Lifestyle Intelligence"
+            label="Lifestyle Overview"
             description="Explore lifestyle and wellness patterns"
             href="/lifestyle-intelligence"
             accentClassName="bg-support text-support-foreground"

@@ -58,7 +58,7 @@ export const LINE_ART: Record<LineArtVariant, LineArtDefinition> = {
   },
   'serene-rest': {
     description: 'A woman resting with eyes closed beneath a crescent moon.',
-    surfaces: ['Sleep Intelligence', 'Stress & Recovery'],
+    surfaces: ['Sleep Tracker', 'Stress & Recovery'],
     strokes: [
       { d: 'M20 196 C46 186 64 170 78 168 C92 166 104 176 118 178 C134 180 150 168 168 170 C182 172 190 182 194 196' },
       { d: 'M78 168 C70 150 76 128 96 122 C116 116 132 128 132 146 C132 160 122 170 108 172', weight: 0.9 },
@@ -70,7 +70,7 @@ export const LINE_ART: Record<LineArtVariant, LineArtDefinition> = {
   },
   'botanical-flow': {
     description: 'A woman in profile whose flowing hair becomes a vine with leaves.',
-    surfaces: ['Cycle Tracker', 'Hormone Balance', 'PCOS / PCOD Wellness', 'Fertility Journey'],
+    surfaces: ['Cycle Tracker', 'Cycle & Mood Patterns', 'PCOS / PCOD Wellness', 'Fertility Journey'],
     strokes: [
       { d: `${PROFILE} C124 158 140 168 158 176` },
       { d: 'M64 78 C50 98 56 122 46 144 C36 166 44 192 64 206 C80 218 86 232 84 240' },

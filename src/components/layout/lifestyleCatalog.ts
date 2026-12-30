@@ -38,7 +38,7 @@ export interface LifestyleCatalogItem {
 export const LIFESTYLE_ITEMS: LifestyleCatalogItem[] = [
   {
     key: 'sleep-intelligence',
-    name: 'Sleep Intelligence',
+    name: 'Sleep Tracker',
     description: 'Understand patterns in your rest and recovery over time.',
     href: '/sleep-intelligence',
     icon: Moon,
@@ -62,7 +62,7 @@ export const LIFESTYLE_ITEMS: LifestyleCatalogItem[] = [
   },
   {
     key: 'lifestyle-intelligence',
-    name: 'Lifestyle Intelligence',
+    name: 'Lifestyle Overview',
     description: 'Discover how your daily lifestyle may influence your wellness.',
     href: '/lifestyle-intelligence',
     icon: Compass,

@@ -206,8 +206,8 @@ function ReminderPreferencesForm({ status, preferences, onSave, onRetry }: Remin
           <CardTitle>Reminders</CardTitle>
         </div>
         <CardDescription>
-          In-app reminder preferences only — SIRILA does not send notifications outside the
-          app yet. This shows your saved settings; it does not alert you automatically.
+          Saved reminder preferences only — SIRILA can&apos;t send reminders yet, inside or
+          outside the app. This shows your saved settings; it does not alert you.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

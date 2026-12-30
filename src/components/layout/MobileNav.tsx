@@ -27,7 +27,7 @@ import { LIFESTYLE_ITEMS } from '@/components/layout/lifestyleCatalog'
 import { SUPPORT_ITEMS } from '@/components/layout/supportCatalog'
 import { isProductItemActive } from '@/components/layout/navUtils'
 import { useLogout } from '@/features/auth/useLogout'
-import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
+import { SIRILA_CHAT_IN_NAV } from '@/features/aiIntelligence/constants'
 import { cn } from '@/lib/utils'
 import SirilaLogo from '@/components/brand/SirilaLogo'
 
@@ -183,7 +183,7 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
                   Learn
                 </Link>
               </SheetClose>
-              {SIRILA_CHAT_VISIBLE && (
+              {SIRILA_CHAT_IN_NAV && (
                 <SheetClose asChild>
                   <Link to="/ai" className={TOP_LINK_CLASS}>
                     SIRILA Intelligence

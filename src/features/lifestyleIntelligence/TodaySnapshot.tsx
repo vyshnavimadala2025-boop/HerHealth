@@ -80,7 +80,7 @@ function TodaySnapshot({
     sleepStatus,
     sleepSummary.hasSufficientData,
     sleepSummary.qualityTrend,
-    'From Sleep Intelligence',
+    'From Sleep Tracker',
   )
   const hydration = describeTrackedFactor(
     nutritionStatus,

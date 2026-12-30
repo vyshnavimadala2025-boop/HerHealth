@@ -11,7 +11,7 @@ function LifestyleIntelligenceHero() {
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
       <div className="flex animate-in flex-col items-start gap-4 fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
         <p className="text-caption font-medium tracking-wide text-primary uppercase">Women&apos;s Wellness</p>
-        <h1 className="text-title font-display text-foreground">Lifestyle Intelligence</h1>
+        <h1 className="text-title font-display text-foreground">Lifestyle Overview</h1>
         <p className="max-w-md text-body text-muted-foreground">
           Discover how your everyday lifestyle and surroundings may influence your overall
           wellness through thoughtful tracking and rule-based observations.

@@ -11,13 +11,14 @@ function HormoneBalanceHero() {
     <section className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
       <div className="flex animate-in flex-col items-start gap-4 fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
         <p className="text-caption font-medium tracking-wide text-primary uppercase">Women&apos;s Wellness</p>
-        <h1 className="text-title font-display text-foreground">Hormone Balance</h1>
+        <h1 className="text-title font-display text-foreground">Cycle & Mood Patterns</h1>
         <p className="max-w-md text-body text-muted-foreground">
-          Understand your body&apos;s natural hormonal patterns through daily wellness tracking,
-          educational insights, and rule-based observations.
+          See how your recorded mood and energy line up with your cycle, alongside educational
+          content about hormones and wellbeing.
         </p>
         <p className="text-caption text-muted-foreground">
-          Educational and wellness-focused only. SIRILA never diagnoses conditions, predicts
+          SIRILA doesn&apos;t measure hormones. These patterns come only from your check-ins and
+          period logs. Educational and wellness-focused only. SIRILA never diagnoses conditions, predicts
           health outcomes, or replaces professional medical care.
         </p>
       </div>
