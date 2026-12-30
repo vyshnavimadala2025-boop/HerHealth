@@ -4,8 +4,9 @@
 --
 -- STATUS: approved by the owner to be added to the repo (30 Dec 2026).
 -- VERIFIED 30 Dec 2026 on a throwaway local database (supabase/postgres
--- 17.12.0.012) after 0001–0027b; see supabase/MIGRATIONS.md. NOT APPLIED to
--- the local Supabase stack or to any hosted project.
+-- 17.12.0.012) after 0001–0027b; see supabase/MIGRATIONS.md. Applied to the
+-- LOCAL development stack ONLY (127.0.0.1:54322) on 30 Dec 2026, owner
+-- approval. NOT applied to staging or production (no hosted project).
 --
 -- Order: depends only on 0001–0027, 0027a and 0027b. It does not depend on,
 -- and must not be applied together with, the held 0028–0054. The name sorts

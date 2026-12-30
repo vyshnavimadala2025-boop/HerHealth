@@ -13,7 +13,7 @@ table, so this file is the record of order and status.
 | 1 | `0001` – `0027` (core: profiles, wellness modules, admin, feedback) | Verified on a disposable local database. **Not yet applied to hosted.** |
 | 2 | `0027a_core_hardening.sql` | Verified locally (622/622 checks). **Not yet applied to hosted.** |
 | 3 | `0027b_user_data_deletion.sql` | Verified locally (838/838 database checks, 14/14 prerequisite-guard checks, 10/10 concurrency checks; 55/55 + 61/61 local Supabase Auth/Storage checks, re-run after the IR-01 entry-point fix). **Not yet applied to hosted.** |
-| 3a | `0027c_activity_and_hydration.sql` | Added 30 Dec 2026 on owner approval. Verified the same day on a throwaway local database. **Not applied to the local stack or any hosted project.** |
+| 3a | `0027c_activity_and_hydration.sql` | Added 30 Dec 2026 on owner approval. Verified the same day on a throwaway local database, then applied to the local development stack only (127.0.0.1:54322). **Not applied to staging or production (no hosted project).** |
 | 4 | `0028` onward | **Held.** Each block needs its own separate approval (AI and clinical safety, Visual Insight, Interaction Intelligence, subscriptions, payments). |
 
 Apply step 2 **only after 0027**, step 3 **only after 0027a**, step 3a **only after 0027b**, and all of them before anything from 0028 onward. 0027b checks the 0027a security state itself and refuses to run without it.
@@ -216,7 +216,8 @@ Tables for daily activity and water (platform-enhancement P1, doc 05): `activity
 
 ### Status and next steps
 
-- **Verified 30 Dec 2026 on a throwaway database.** This was a separate `supabase/postgres:17.12.0.012` container (the image the local stack uses), removed afterwards. **Not applied to the local stack or any hosted project.**
+- **Verified 30 Dec 2026 on a throwaway database.** This was a separate `supabase/postgres:17.12.0.012` container (the image the local stack uses), removed afterwards.
+- **Applied to the local development stack only (127.0.0.1:54322) on 30 Dec 2026, owner approval.** It ran as one transaction. Afterwards: RLS is on with 4 policies per table, `anon` has no access (the API returns 401 for each table), the shared purge has 22 deletes (19 before), and `authenticated` still can't call it. **Not applied to staging or production (no hosted project).**
   - **Applying:** 0001–0027b applied in order without errors. 0027c then applied cleanly, and a second run also succeeded (idempotent).
   - **Prerequisite guard:** on an empty database, 0027c stopped with its prerequisite message and created nothing.
   - **24 behaviour checks passed:**
