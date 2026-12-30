@@ -1,4 +1,4 @@
-/** Parsing and validation for manual activity entry. Ranges match the draft migration's checks. */
+/** Parsing and validation for manual activity entry. Ranges match the checks in migration 0027c. */
 
 export interface ParsedManualActivity {
   steps: number | null

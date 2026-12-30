@@ -1,22 +1,29 @@
--- SIRILA — P1 activity, movement goals and hydration
+-- SIRILA — 0027c: activity, movement goals and hydration (platform-enhancement P1)
+-- Run this manually in the Supabase SQL Editor, after 0027b_user_data_deletion.sql.
+-- This repo does not run migrations automatically and never uses the service-role key.
 --
--- STATUS: DRAFT FOR OWNER REVIEW. Not in supabase/migrations/, not applied
--- anywhere, no number assigned. Owner decision (30 Dec 2026): draft only.
+-- STATUS: approved by the owner to be added to the repo (30 Dec 2026).
+-- NOT VERIFIED and NOT APPLIED anywhere (local or hosted). Verify on a
+-- disposable local database before applying (see supabase/MIGRATIONS.md).
 --
--- Numbering: 0028–0054 are held. This file must NOT depend on any of them
--- and depends only on 0001–0027, 0027a and 0027b. Before it moves into
--- supabase/migrations/, agree a number that cannot cause the held
--- migrations to be applied with it (doc 11, sequencing note 3).
+-- Order: depends only on 0001–0027, 0027a and 0027b. It does not depend on,
+-- and must not be applied together with, the held 0028–0054. The name sorts
+-- after 0027b and before 0028, like 0027a/0027b, and shares their Supabase
+-- CLI caveat (the CLI filename pattern does not match it).
 --
 -- Design: docs/product/platform-enhancement/05-DAILY-ACTIVITY-AND-STEP-TRACKING.md
 --   - Daily totals only. No samples, no location, no heart rate.
 --   - One row per (user, local date, source). Sources are never summed.
 --   - null means "not provided" and must never be shown as 0.
 --   - Own-row RLS only. No admin read policy. No anon privileges.
---   - Covered by account/data deletion in this same file (below).
+--   - Replaces _purge_user_wellness_data() (from 0027b) with the same body
+--     plus the three new tables, so "delete all my wellness data" and account
+--     deletion remove activity and hydration too. No held migration redefines
+--     that function (checked 30 Dec 2026).
 --
--- After applying, the web app also needs: export sections for these
--- tables, and the deletion-category UI entry for "Activity & water".
+-- After applying, the web app also needs: export sections for these tables,
+-- the deletion-category entry for "Activity & water", and /activity moved out
+-- of the development-only route list.
 
 begin;
 
@@ -25,7 +32,7 @@ do $guard$
 begin
   if to_regprocedure('public._purge_user_wellness_data(uuid)') is null
      or to_regprocedure('public.set_profiles_updated_at()') is null then
-    raise exception 'P1 activity draft: prerequisites missing (apply 0001–0027b first). Nothing was changed.'
+    raise exception '0027c prerequisite check failed: apply 0001–0027, 0027a and 0027b first. Nothing was changed.'
       using errcode = 'P0001';
   end if;
 end

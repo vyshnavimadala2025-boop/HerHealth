@@ -45,6 +45,17 @@ describe('ActivityPage', () => {
     await screen.findByText('Today')
   })
 
+  it('loads 30 days of activity and shows the trend card as a dev preview', async () => {
+    renderPage()
+    await screen.findByText('Your last 30 days')
+    expect(screen.getByText(/Development preview of a planned premium feature: Activity trends/)).toBeTruthy()
+    expect(screen.getByText('0 of 14 days with steps logged — 14 more to go.')).toBeTruthy()
+    const [, since] = service.getActivityDays.mock.calls[0]
+    const [, waterSince] = service.getHydrationDays.mock.calls[0]
+    expect(Math.round((Date.parse(today) - Date.parse(since)) / 86_400_000)).toBe(29)
+    expect(Math.round((Date.parse(today) - Date.parse(waterSince)) / 86_400_000)).toBe(6)
+  })
+
   it('shows dashes, not zeros, when nothing is recorded', async () => {
     renderPage()
     await screen.findByText(/No activity recorded yet today/)

@@ -3,7 +3,7 @@ import type { ActivityDay, ActivitySource, HydrationDay, MovementGoal } from '@/
 
 /**
  * Reads and writes the P1 activity tables. These tables exist only as a
- * draft migration until the owner approves and applies it; until then
+ * migration 0027c, which is not yet verified or applied anywhere; until then
  * every call here fails and the (development-only) Activity page shows an
  * honest "not set up yet" error rather than invented values.
  */

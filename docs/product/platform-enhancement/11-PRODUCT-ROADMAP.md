@@ -44,8 +44,8 @@ P0 and P1 need **no payments and no subscription restoration**. They can proceed
 
 ## P1 — High value
 
-**Status (30 Dec 2026):** started, uncommitted. Owner decisions: new tables are **draft only**; mobile is a **research spike only** (no packages).
-- Draft migration: `migrations-draft/P1_activity_and_hydration.draft.sql` (`activity_daily`, `movement_goals`, `hydration_daily`, own-row RLS, no anon access, added to the shared deletion purge). Not applied or executed anywhere, no number yet.
+**Status (30 Dec 2026):** started, uncommitted. Owner decisions: new tables first drafted, then approved into the repo as 0027c (unapplied); mobile packages approved for install (30 Dec 2026).
+- Migration `supabase/migrations/0027c_activity_and_hydration.sql` (moved from draft on owner approval, 30 Dec 2026; not verified or applied) (`activity_daily`, `movement_goals`, `hydration_daily`, own-row RLS, no anon access, added to the shared deletion purge). Not applied or executed anywhere, no number yet.
 - Web Activity & Water page (`/activity`), **development builds only** until the draft is applied: today card with goal ring, water counter, 7-day chart with gaps, manual entry, movement goal, streak, "How these numbers work".
 - Shipped without new tables: mood calendar (Insights → Trends), cycle calendar with symptom days and the next-period estimate (Cycle Tracker), one-minute guided breathing (Stress & Recovery).
 - Mobile: `HealthAdapter` interface, unavailable and fake adapters, foreground sync rules with tests; package comparison in doc 13.
@@ -80,6 +80,23 @@ P0 and P1 need **no payments and no subscription restoration**. They can proceed
 | Timeline, milestones, personal challenges, sleep routine planner, wellness calendar | 4–6 wk | P1 | Low–Medium |
 | CareBox Stages 3–4 (per CareBox roadmap) | See CareBox doc 10 | CareBox B1–B5 | See CareBox doc 10 |
 | **P2 total (excluding CareBox)** | **≈ 19–28 wk** | | |
+
+**P2 status (30 Dec 2026, uncommitted):** Owner decision: dev-only until gated.
+- **Started:**
+  - Entitlement layer in `src/features/entitlements/`. `premiumCatalog.ts` holds the new keys, kept outside `subscription/entitlements.ts` because the 0044 drift test pins that file. `resolveEntitlement` / `useEntitlement` allow everything in development builds and nothing in production. `<Entitled>` renders nothing in production.
+  - A test fails if a plan-ID comparison appears outside the subscription module.
+  - First feature: the 30-day activity trend (`advanced_activity`) on the dev-only Activity page. It needs 14 days with steps, plus 5 in each 15-day half to compare. Gaps are never counted as 0.
+- **Deliberately not built:** preview and upgrade cards. A "Premium" badge on something nobody can buy would break doc 04 §5. They come with subscription restoration.
+- **Also done this turn (owner approval):**
+  - The activity/water SQL moved to `supabase/migrations/0027c_activity_and_hydration.sql`. Not verified, not applied.
+  - The mobile health and notification packages are installed and the native adapters written (doc 13 §5). Not yet tried on a device.
+- **Remaining P2:**
+  - printable reports and appointment prep
+  - dashboard personalisation
+  - other advanced insights
+  - medication reminders (needs notification copy review)
+  - timeline and challenges
+  - wiring production gating to the restored subscription check
 
 ## P3 — Expansion
 

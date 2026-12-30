@@ -70,7 +70,7 @@ const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
 // CareBox Stage 2 prototype (illustrative data, no backend). Development builds only:
 // in production this is null, so neither the route nor the chunk exists.
 const CareBoxPrototypePage = import.meta.env.DEV ? lazy(() => import('@/pages/CareBoxPrototypePage')) : null
-// Activity & Water (P1). Development builds only until its draft migration is approved and applied.
+// Activity & Water (P1). Development builds only until migration 0027c is verified and applied.
 const ActivityPage = import.meta.env.DEV ? lazy(() => import('@/pages/ActivityPage')) : null
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
 const TermsPage = lazy(() => import('@/pages/TermsPage'))

@@ -2,8 +2,8 @@
  * Daily activity and hydration (platform-enhancement P1, doc 05).
  *
  * The tables behind these types (activity_daily, movement_goals,
- * hydration_daily) exist only as a draft migration
- * (docs/product/platform-enhancement/migrations-draft/). Until it is
+ * hydration_daily) come from supabase/migrations/0027c_activity_and_hydration.sql,
+ * which is not yet verified or applied. Until it is
  * approved and applied, the Activity page is a development-only preview.
  */
 

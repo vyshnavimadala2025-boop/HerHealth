@@ -13,9 +13,10 @@ table, so this file is the record of order and status.
 | 1 | `0001` – `0027` (core: profiles, wellness modules, admin, feedback) | Verified on a disposable local database. **Not yet applied to hosted.** |
 | 2 | `0027a_core_hardening.sql` | Verified locally (622/622 checks). **Not yet applied to hosted.** |
 | 3 | `0027b_user_data_deletion.sql` | Verified locally (838/838 database checks, 14/14 prerequisite-guard checks, 10/10 concurrency checks; 55/55 + 61/61 local Supabase Auth/Storage checks, re-run after the IR-01 entry-point fix). **Not yet applied to hosted.** |
+| 3a | `0027c_activity_and_hydration.sql` | Added 30 Dec 2026 on owner approval. **Not yet verified locally. Not applied anywhere.** |
 | 4 | `0028` onward | **Held.** Each block needs its own separate approval (AI and clinical safety, Visual Insight, Interaction Intelligence, subscriptions, payments). |
 
-Apply step 2 **only after 0027**, step 3 **only after 0027a**, and both before anything from 0028 onward. 0027b checks the 0027a security state itself and refuses to run without it.
+Apply step 2 **only after 0027**, step 3 **only after 0027a**, step 3a **only after 0027b**, and all of them before anything from 0028 onward. 0027b checks the 0027a security state itself and refuses to run without it.
 
 ## `0027a_core_hardening.sql`
 
@@ -199,6 +200,25 @@ These must be resolved before the corresponding held migrations are applied:
      Users who never paid can therefore be affected.
    - The held sequence now runs to `0054`.
 3. **New user-owned tables** must cascade from `auth.users` (or be purged by `account_deletion_purge`). They must be added to `_purge_user_wellness_data` if they hold wellness data.
+
+## `0027c_activity_and_hydration.sql`
+
+### Purpose
+
+Tables for daily activity and water (platform-enhancement P1, doc 05): `activity_daily` (one row per user, local date and source: `healthkit`, `health_connect` or `manual`), `movement_goals` (one row per user) and `hydration_daily` (one row per user and date).
+
+### What it does
+
+- Creates the three tables with own-row RLS (select, insert, update, delete), no admin read policy, and **no privileges for `anon`** (the 0027a lesson).
+- Range checks match the web input validation. Dates may be up to one day ahead of the server's UTC date, since local dates can run ahead.
+- **Replaces `_purge_user_wellness_data()`** with the 0027b body plus the three new tables. So "Delete all wellness data" and account deletion now cover 22 wellness tables. No held migration redefines this function.
+- A prerequisite guard refuses to run, creating nothing, unless 0027b's purge function and the `set_profiles_updated_at()` trigger function exist. A post-check confirms RLS is enabled on the three tables.
+
+### Status and next steps
+
+- **Not verified.** Before applying anywhere: run it on a disposable local database after 0001–0027b, then re-run it (it should be idempotent). Check two-account isolation, that `anon` is denied, and that `delete_my_wellness_data()` removes rows from all three tables.
+- Shares the 0027a/0027b Supabase CLI filename caveat.
+- After applying: add the three tables to the web export, add an "Activity & water" deletion category, and make `/activity` a normal route.
 
 ## Rules for every migration
 

@@ -14,7 +14,11 @@ import type { ActivityDay, HydrationDay, MovementGoal } from '@/features/activit
 
 type Status = 'loading' | 'ready' | 'error'
 
-/** Loads the last 7 days of activity and water plus the movement goal, and exposes save actions. */
+/**
+ * Loads the last 30 days of activity (the 30-day trend needs them; the
+ * weekly views use the last 7), the last 7 days of water and the movement
+ * goal, and exposes save actions.
+ */
 export function useActivityData() {
   const { user } = useAuth()
   const today = getLocalDateString()
@@ -27,10 +31,9 @@ export function useActivityData() {
     if (!user) return
     setStatus('loading')
     try {
-      const since = addDays(today, -6)
       const [activityRows, hydrationRows, goalRow] = await Promise.all([
-        getActivityDays(user.id, since),
-        getHydrationDays(user.id, since),
+        getActivityDays(user.id, addDays(today, -29)),
+        getHydrationDays(user.id, addDays(today, -6)),
         getMovementGoal(user.id),
       ])
       setActivity(activityRows)

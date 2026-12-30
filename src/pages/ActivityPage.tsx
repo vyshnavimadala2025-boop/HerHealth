@@ -11,21 +11,24 @@ import WeeklyStepsChart from '@/features/activity/WeeklyStepsChart'
 import ManualActivityForm from '@/features/activity/ManualActivityForm'
 import MovementGoalForm from '@/features/activity/MovementGoalForm'
 import WaterTracker from '@/features/activity/WaterTracker'
+import ActivityTrendsCard from '@/features/activity/ActivityTrendsCard'
+import Entitled from '@/features/entitlements/Entitled'
 
 /**
  * Activity & Water (platform-enhancement P1, doc 05). Development-only
- * preview: its tables are a draft migration that has not been approved or
+ * preview: its tables come from migration 0027c, which has not been verified or
  * applied, so the route is registered only in development builds.
  */
 function ActivityPage() {
   const { status, today, activity, hydration, goal, retry, saveActivity, saveGoal, setWater } = useActivityData()
   const days = buildRecentDays(activity, today)
+  const monthDays = buildRecentDays(activity, today, 30)
   const streak = calculateStepStreak(days, goal?.dailySteps ?? null)
 
   return (
     <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <p role="note" className="rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3 text-caption text-muted-foreground">
-        Development preview. Activity and water tracking need new database tables that are still a draft awaiting approval,
+        Development preview. Activity and water tracking need new database tables (migration 0027c) that haven&apos;t been applied yet,
         so this page isn&apos;t in the live app yet.
       </p>
 
@@ -50,7 +53,7 @@ function ActivityPage() {
 
       {status === 'error' && (
         <ErrorState
-          message="We couldn't load your activity. If you're running this preview locally, the draft activity tables may not be set up yet."
+          message="We couldn't load your activity. If you're running this preview locally, the activity tables (migration 0027c) may not be set up yet."
           onRetry={retry}
         />
       )}
@@ -60,6 +63,9 @@ function ActivityPage() {
           <TodayActivityCard days={days} goal={goal} />
           <WaterTracker today={today} days={hydration} onChange={setWater} />
           <WeeklyStepsChart days={days} dailyStepGoal={goal?.dailySteps ?? null} streak={streak} />
+          <Entitled feature="advanced_activity">
+            <ActivityTrendsCard days={monthDays} dailyStepGoal={goal?.dailySteps ?? null} />
+          </Entitled>
           <ManualActivityForm today={today} onSave={saveActivity} />
           <MovementGoalForm key={`${goal?.dailySteps}-${goal?.dailyActiveMinutes}`} goal={goal} onSave={saveGoal} />
           <HowThisWorks summary="How these numbers work">
