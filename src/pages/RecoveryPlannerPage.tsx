@@ -12,6 +12,7 @@ import { calculateStressRecoverySummary } from '@/features/stressRecovery/stress
 import { buildRecoveryFocusSuggestions } from '@/features/recoveryPlanner/recoveryFocusSuggestions'
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { WellnessGoal } from '@/features/goals/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Recovery Planner (Stage 3E) — a focused view over the EXISTING Wellness
@@ -48,7 +49,7 @@ function RecoveryPlannerPage() {
   const suggestions = buildRecoveryFocusSuggestions(sleepSummary, stressRecoverySummary)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Feather className="size-6" aria-hidden="true" />
@@ -110,7 +111,7 @@ function RecoveryPlannerPage() {
         onDeleted={handleDeleted}
         onRetry={goalsData.retry}
       />
-    </main>
+    </Main>
   )
 }
 

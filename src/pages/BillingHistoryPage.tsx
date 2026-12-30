@@ -8,6 +8,7 @@ import { useSubscription } from '@/features/subscription/useSubscription'
 import { useBillingHistory } from '@/features/subscription/useBillingHistory'
 import { describeBillingEvent, formatBillingDate } from '@/features/subscription/billingHistoryPresentation'
 import { SUBSCRIPTION_STATUSES } from '@/features/subscription/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Stage 6E-4 (P0) — READ-ONLY subscription/billing history for the
@@ -26,7 +27,7 @@ function BillingHistoryPage() {
   const statusLabel = SUBSCRIPTION_STATUSES.find((s) => s.value === subscription?.status)?.label ?? 'Free'
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Receipt className="size-6" aria-hidden="true" />
@@ -144,7 +145,7 @@ function BillingHistoryPage() {
           </div>
         </div>
       )}
-    </main>
+    </Main>
   )
 }
 

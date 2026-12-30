@@ -27,6 +27,7 @@ import type { PcosWellnessEntry } from '@/features/pcosWellness/types'
 import { cn } from '@/lib/utils'
 import { pcosWellnessHero } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 /**
  * These five map directly to the real OBSERVATION_OPTIONS tracked by
@@ -147,7 +148,7 @@ function WellnessTrackerPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section
         className="relative bg-hero-panel lg:flex lg:min-h-[560px] lg:items-center xl:min-h-[640px]"
         aria-labelledby="pcos-hero-heading"
@@ -379,7 +380,7 @@ function WellnessTrackerPage() {
         SIRILA supports personal wellness awareness and is not a substitute for professional
         medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

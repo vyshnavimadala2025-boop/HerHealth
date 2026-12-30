@@ -1,5 +1,6 @@
 import { Flower2 } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
+import Main from '@/components/shared/Main'
 
 interface ArticleSection {
   key: string
@@ -76,7 +77,7 @@ const ARTICLE_SECTIONS: ArticleSection[] = [
  */
 function WomensHealthArticlePage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-support text-support-foreground">
           <Flower2 className="size-6" aria-hidden="true" />
@@ -107,7 +108,7 @@ function WomensHealthArticlePage() {
         This content is general and educational only. It does not replace personalized medical
         advice — consider discussing your own health questions with a healthcare professional.
       </p>
-    </main>
+    </Main>
   )
 }
 

@@ -26,6 +26,7 @@ import DashboardCycleCard from '@/features/periods/DashboardCycleCard'
 import { useHealthTrendsData } from '@/features/insights/useHealthTrendsData'
 import type { HealthTrendRangeKey, PatternTone } from '@/features/insights/healthTrendsCalculations'
 import { formatFriendlyDate, getLocalDateString } from '@/features/periods/dateUtils'
+import Main from '@/components/shared/Main'
 
 function toneBadgeClassName(tone: PatternTone) {
   if (tone === 'positive') return 'bg-support text-support-foreground'
@@ -77,7 +78,7 @@ function InsightsTrendsPage() {
   const maxGoalValue = Math.max(1, ...trends.buckets.map((bucket) => bucket.progressEntriesInRange))
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <TrendingUp className="size-6" aria-hidden="true" />
@@ -368,7 +369,7 @@ function InsightsTrendsPage() {
           </p>
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

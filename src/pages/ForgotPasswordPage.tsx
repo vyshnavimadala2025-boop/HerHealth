@@ -18,6 +18,7 @@ import {
 import { forgotPasswordSchema, type ForgotPasswordFormValues } from '@/features/auth/schemas'
 import { requestPasswordReset } from '@/features/auth/authService'
 import SirilaLogo from '@/components/brand/SirilaLogo'
+import Main from '@/components/shared/Main'
 
 function ForgotPasswordPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -42,7 +43,7 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center p-6 animate-in fade-in duration-500 motion-reduce:animate-none">
+    <Main className="flex flex-1 flex-col items-center justify-center p-6 animate-in fade-in duration-500 motion-reduce:animate-none">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -106,7 +107,7 @@ function ForgotPasswordPage() {
           </form>
         )}
       </Card>
-    </main>
+    </Main>
   )
 }
 

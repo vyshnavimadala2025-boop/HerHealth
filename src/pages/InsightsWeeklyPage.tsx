@@ -23,6 +23,7 @@ import { calculateSleepSummary } from '@/features/sleepIntelligence/sleepCalcula
 import { useStressRecoveryData } from '@/features/stressRecovery/useStressRecoveryData'
 import { calculateStressRecoverySummary } from '@/features/stressRecovery/stressRecoveryCalculations'
 import { describeTrackedFactor, capitalize } from '@/components/shared/dataStateText'
+import Main from '@/components/shared/Main'
 
 /**
  * Insights → Weekly Summary. Reuses useInsightsData() (mood/energy trend,
@@ -189,7 +190,7 @@ function InsightsWeeklyPage() {
       : null
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <NotebookPen className="size-6" aria-hidden="true" />
@@ -403,7 +404,7 @@ function InsightsWeeklyPage() {
           </div>
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

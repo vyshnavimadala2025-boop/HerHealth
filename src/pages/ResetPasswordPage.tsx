@@ -22,6 +22,7 @@ import { supabase } from '@/lib/supabaseClient'
 import { useAuth } from '@/features/auth/useAuth'
 import FullScreenLoader from '@/components/shared/FullScreenLoader'
 import SirilaLogo from '@/components/brand/SirilaLogo'
+import Main from '@/components/shared/Main'
 
 function ResetPasswordPage() {
   const { status } = useAuth()
@@ -53,7 +54,7 @@ function ResetPasswordPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center p-6 animate-in fade-in duration-500 motion-reduce:animate-none">
+    <Main className="flex flex-1 flex-col items-center justify-center p-6 animate-in fade-in duration-500 motion-reduce:animate-none">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -123,7 +124,7 @@ function ResetPasswordPage() {
           </form>
         )}
       </Card>
-    </main>
+    </Main>
   )
 }
 

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import PageHeader from '@/components/shared/PageHeader'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import { useAuth } from '@/features/auth/useAuth'
+import Main from '@/components/shared/Main'
 
 /**
  * Catch-all for any unmatched URL. Self-contained (no AppShell) so it
@@ -16,7 +17,7 @@ function NotFoundPage() {
   const isAuthenticated = status === 'authenticated'
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 overflow-hidden p-4 py-16 text-center sm:p-6">
+    <Main className="relative mx-auto flex min-h-screen w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 overflow-hidden p-4 py-16 text-center sm:p-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -57,7 +58,7 @@ function NotFoundPage() {
           </Button>
         </ScrollReveal>
       </div>
-    </main>
+    </Main>
   )
 }
 

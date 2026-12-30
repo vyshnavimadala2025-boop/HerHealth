@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import { useInsightsData } from '@/features/insights/useInsightsData'
 import { generateHabitRecommendations } from '@/features/lifestyleIntelligence/lifestyleInsightEngine'
+import Main from '@/components/shared/Main'
 
 const HABIT_TIPS = [
   'Keep a consistent sleep and wake time, even on weekends.',
@@ -35,7 +36,7 @@ function InsightsRecommendationsPage() {
   const suggestions = generateHabitRecommendations({ moodTrend, energyTrend })
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-support text-support-foreground">
           <Feather className="size-6" aria-hidden="true" />
@@ -122,7 +123,7 @@ function InsightsRecommendationsPage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </Main>
   )
 }
 

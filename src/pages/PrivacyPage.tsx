@@ -16,6 +16,7 @@ import ScrollReveal from '@/components/shared/ScrollReveal'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import { privacyPersonalSpace } from '@/assets/images/hero'
 import ResponsiveImage from '@/components/shared/ResponsiveImage'
+import Main from '@/components/shared/Main'
 
 const PRINCIPLES: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -66,7 +67,7 @@ const DOES_NOT = [
  */
 function PrivacyPage() {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden">
+    <Main className="relative flex flex-1 flex-col overflow-hidden">
       <AmbientOrb color="var(--lavender)" size={480} top="-160px" left="-100px" opacity={0.13} />
 
       <section className="relative mx-auto w-full max-w-6xl px-4 pt-14 pb-4 sm:px-6 lg:pt-20 lg:pb-10">
@@ -212,7 +213,7 @@ function PrivacyPage() {
           </div>
         </section>
       </div>
-    </main>
+    </Main>
   )
 }
 

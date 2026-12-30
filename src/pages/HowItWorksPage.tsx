@@ -6,6 +6,7 @@ import AmbientOrb from '@/components/shared/AmbientOrb'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
 import { howItWorksHero } from '@/assets/images/hero'
 import ResponsiveImage from '@/components/shared/ResponsiveImage'
+import Main from '@/components/shared/Main'
 
 const STEPS = [
   {
@@ -33,7 +34,7 @@ const STEPS = [
 
 function HowItWorksPage() {
   return (
-    <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 overflow-hidden px-4 py-14 sm:px-6">
+    <Main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 overflow-hidden px-4 py-14 sm:px-6">
       <AmbientOrb color="var(--primary)" size={520} top="-220px" left="50%" className="-translate-x-1/2" opacity={0.14} />
       <AmbientOrb color="var(--lavender)" size={380} top="120px" right="-140px" opacity={0.16} />
 
@@ -123,7 +124,7 @@ function HowItWorksPage() {
           <Link to="/">Back to Home</Link>
         </Button>
       </div>
-    </main>
+    </Main>
   )
 }
 

@@ -15,6 +15,7 @@ import { useAiMemory } from '@/features/aiIntelligence/useAiMemory'
 import { getConsentState, hasGrantedProcessingConsent } from '@/features/aiIntelligence/consent'
 import { AI_CAPABILITIES, FEATURE_SIRILA_CHAT, FEATURE_VISUAL_INSIGHT } from '@/features/aiIntelligence/constants'
 import type { AiCapability } from '@/features/aiIntelligence/types'
+import Main from '@/components/shared/Main'
 
 const CAPABILITY_ICON: Record<AiCapability, typeof MessageCircleHeart> = {
   ask_sirila: MessageCircleHeart,
@@ -53,7 +54,7 @@ function AiIntelligenceHomePage() {
   }
 
   return (
-    <main className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <AmbientOrb color="var(--lavender)" size={380} top="-140px" right="-100px" opacity={0.08} drift={false} />
 
       {FEATURE_SIRILA_CHAT ? <PreviewGateNotice /> : <AiUnavailableNotice />}
@@ -179,7 +180,7 @@ function AiIntelligenceHomePage() {
           )}
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

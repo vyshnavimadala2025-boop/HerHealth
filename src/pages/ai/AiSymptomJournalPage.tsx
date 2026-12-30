@@ -10,12 +10,13 @@ import PreviewGateNotice from '@/features/aiIntelligence/PreviewGateNotice'
 import AiUnavailableNotice from '@/features/aiIntelligence/AiUnavailableNotice'
 import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 import { useAiSymptomJournal } from '@/features/aiIntelligence/useAiSymptomJournal'
+import Main from '@/components/shared/Main'
 
 function AiSymptomJournalPage() {
   const { entries, status, remove, retry } = useAiSymptomJournal()
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       {FEATURE_SIRILA_CHAT ? <PreviewGateNotice /> : <AiUnavailableNotice />}
 
       <Button asChild variant="ghost" size="sm" className="w-fit">
@@ -101,7 +102,7 @@ function AiSymptomJournalPage() {
           ))}
         </ul>
       )}
-    </main>
+    </Main>
   )
 }
 

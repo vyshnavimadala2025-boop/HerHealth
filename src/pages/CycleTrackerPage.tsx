@@ -12,6 +12,7 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PeriodRecord } from '@/features/periods/types'
 import { cycleTrackerHero } from '@/assets/images/hero'
 import ResponsiveImage from '@/components/shared/ResponsiveImage'
+import Main from '@/components/shared/Main'
 
 const FEATURE_HIGHLIGHTS: { icon: LucideIcon; accent: string; title: string; description: string }[] = [
   {
@@ -58,7 +59,7 @@ function CycleTrackerPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section className="bg-blush/10">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[56fr_44fr] lg:items-center lg:gap-14 lg:py-20">
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
@@ -148,7 +149,7 @@ function CycleTrackerPage() {
           />
         </div>
       </div>
-    </main>
+    </Main>
   )
 }
 

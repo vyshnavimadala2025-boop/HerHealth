@@ -26,6 +26,7 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { WellnessGoal } from '@/features/goals/types'
 import { goalsHero } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 const HERO_OVERLAY =
   'linear-gradient(90deg, rgba(28, 8, 25, 0.88) 0%, rgba(28, 8, 25, 0.7) 40%, rgba(28, 8, 25, 0.22) 68%, rgba(28, 8, 25, 0.04) 100%)'
@@ -111,7 +112,7 @@ function GoalsPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       {/*
         Same proven full-bleed hero mechanics as the landing/About/PCOS
         heroes: fixed hero-panel tokens (text stays readable regardless of
@@ -342,7 +343,7 @@ function GoalsPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

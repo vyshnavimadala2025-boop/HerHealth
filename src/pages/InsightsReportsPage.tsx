@@ -6,6 +6,7 @@ import PageHeader from '@/components/shared/PageHeader'
 import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import { useReportData } from '@/features/reports/useReportData'
 import DataExportCard from '@/features/reports/DataExportCard'
+import Main from '@/components/shared/Main'
 
 /**
  * Insights → Reports. Export reuses the exact real DataExportCard and
@@ -35,7 +36,7 @@ function InsightsReportsPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6 print:p-0">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6 print:p-0">
       <div className="flex flex-col items-start gap-4 print:hidden">
         <div className="flex size-14 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <Download className="size-6" aria-hidden="true" />
@@ -107,7 +108,7 @@ function InsightsReportsPage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </Main>
   )
 }
 

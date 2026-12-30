@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import { aboutHero } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
+import Main from '@/components/shared/Main'
 
 const VALUE_POINTS: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -98,7 +99,7 @@ const HERO_OVERLAY =
 
 function AboutPage() {
   return (
-    <main className="flex flex-1 flex-col">
+    <Main className="flex flex-1 flex-col">
       <section className="relative bg-background lg:flex lg:min-h-[560px] lg:items-center xl:min-h-[680px]">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-6 sm:px-6 lg:py-16">
           <div className="flex max-w-lg animate-in fade-in slide-in-from-bottom-4 flex-col items-start gap-5 text-left duration-700 lg:ml-auto">
@@ -305,7 +306,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </Main>
   )
 }
 

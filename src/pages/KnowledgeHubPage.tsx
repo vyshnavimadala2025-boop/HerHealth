@@ -2,11 +2,12 @@ import { BookOpen } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import CardLinkGrid from '@/components/shared/CardLinkGrid'
 import { KNOWLEDGE_HUB_TOPICS } from '@/components/layout/knowledgeHubCatalog'
+import Main from '@/components/shared/Main'
 
 /** Knowledge Hub — searchable, educational topic cards. */
 function KnowledgeHubPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-support text-support-foreground">
           <BookOpen className="size-6" aria-hidden="true" />
@@ -29,7 +30,7 @@ function KnowledgeHubPage() {
         searchable
         searchPlaceholder="Search topics…"
       />
-    </main>
+    </Main>
   )
 }
 

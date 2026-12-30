@@ -8,6 +8,7 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import AiConsentSettings from '@/features/aiIntelligence/AiConsentSettings'
 import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 import AppearanceSettings from '@/features/theme/AppearanceSettings'
+import Main from '@/components/shared/Main'
 
 // Dev-only CareBox preview entry: removed from production builds.
 const CareBoxPreviewEntry = import.meta.env.DEV ? lazy(() => import('@/features/carebox/preview/CareBoxPreviewEntry')) : null
@@ -18,7 +19,7 @@ function ProfilePage() {
   const [profileVersion, setProfileVersion] = useState(0)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <PageHeader
         title="Profile & Account"
         captions={[
@@ -42,7 +43,7 @@ function ProfilePage() {
           </Suspense>
         )}
       </div>
-    </main>
+    </Main>
   )
 }
 

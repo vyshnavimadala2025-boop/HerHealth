@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PageHeader from '@/components/shared/PageHeader'
+import Main from '@/components/shared/Main'
 
 interface FeatureUnavailableNoticeProps {
   icon: LucideIcon
@@ -34,7 +35,7 @@ function FeatureUnavailableNotice({
   children,
 }: FeatureUnavailableNoticeProps) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-6 p-4 py-16 text-center animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-6 p-4 py-16 text-center animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex size-16 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
         <Icon className="size-7" aria-hidden="true" />
       </div>
@@ -50,7 +51,7 @@ function FeatureUnavailableNotice({
           {backLabel}
         </Link>
       </Button>
-    </main>
+    </Main>
   )
 }
 

@@ -14,6 +14,7 @@ import CareSummarySheet from '@/features/aiIntelligence/CareSummarySheet'
 import { useConversation } from '@/features/aiIntelligence/useConversation'
 import { useAiSymptomJournal } from '@/features/aiIntelligence/useAiSymptomJournal'
 import { AI_CAPABILITIES, FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
+import Main from '@/components/shared/Main'
 
 /**
  * While chat is unavailable (FEATURE_SIRILA_CHAT false — central
@@ -46,7 +47,7 @@ function AiConversationPage() {
   const capabilityLabel = AI_CAPABILITIES.find((item) => item.value === conversation.capability)?.label
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col animate-in fade-in duration-500 motion-reduce:animate-none">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col animate-in fade-in duration-500 motion-reduce:animate-none">
       <div className="flex flex-col gap-3 border-b border-border/70 p-4 pb-3 sm:p-6 sm:pb-4">
         {FEATURE_SIRILA_CHAT ? <PreviewGateNotice /> : <AiUnavailableNotice variant="conversation" />}
         <div className="flex items-start justify-between gap-2">
@@ -101,7 +102,7 @@ function AiConversationPage() {
       </div>
 
       {FEATURE_SIRILA_CHAT && <MessageComposer isSending={sendStatus === 'sending'} onSend={send} onStop={stop} />}
-    </main>
+    </Main>
   )
 }
 

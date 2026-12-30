@@ -17,6 +17,7 @@ import SubscriptionDashboardTile from '@/features/subscription/SubscriptionDashb
 import InteractionIntelligenceDashboardTile from '@/features/interactionIntelligence/InteractionIntelligenceDashboardTile'
 import { isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
 import AmbientOrb from '@/components/shared/AmbientOrb'
+import Main from '@/components/shared/Main'
 
 // Dev-only CareBox preview entry: removed from production builds.
 const CareBoxPreviewEntry = import.meta.env.DEV ? lazy(() => import('@/features/carebox/preview/CareBoxPreviewEntry')) : null
@@ -64,7 +65,7 @@ function DashboardPage() {
   const showSubscription = isFeatureVisible('payments')
 
   return (
-    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 overflow-hidden p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <AmbientOrb color="var(--primary)" size={420} top="-160px" right="-120px" opacity={0.06} drift={false} />
 
       <DashboardWelcomeHero firstName={firstName ?? ''} />
@@ -172,7 +173,7 @@ function DashboardPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

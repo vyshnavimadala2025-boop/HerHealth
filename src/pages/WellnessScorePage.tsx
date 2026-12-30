@@ -11,6 +11,7 @@ import { useHealthTrendsData } from '@/features/insights/useHealthTrendsData'
 import TrendRangeSelector from '@/features/insights/TrendRangeSelector'
 import { formatFriendlyDate } from '@/features/periods/dateUtils'
 import type { HealthTrendRangeKey } from '@/features/insights/healthTrendsCalculations'
+import Main from '@/components/shared/Main'
 
 /**
  * Wellness Score (Stage 2) — a standalone product page, not a new
@@ -32,7 +33,7 @@ function WellnessScorePage() {
   const trendPoints = trends.buckets.map((bucket) => ({ label: bucket.label, value: bucket.wellnessScore }))
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Target className="size-6" aria-hidden="true" />
@@ -156,7 +157,7 @@ function WellnessScorePage() {
           </p>
         </>
       )}
-    </main>
+    </Main>
   )
 }
 

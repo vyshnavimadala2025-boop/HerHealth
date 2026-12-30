@@ -24,6 +24,7 @@ import LifestyleScore from '@/features/lifestyleIntelligence/LifestyleScore'
 import LifestyleLearningCenter from '@/features/lifestyleIntelligence/LifestyleLearningCenter'
 import WeeklyReflection from '@/features/lifestyleIntelligence/WeeklyReflection'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
+import Main from '@/components/shared/Main'
 
 /**
  * Lifestyle Intelligence is a presentation-layer feature per its spec: no
@@ -58,7 +59,7 @@ function LifestyleIntelligencePage() {
   const reflection = generateWeeklyReflection({ weeklySummary, moodTrend, energyTrend })
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <LifestyleIntelligenceHero />
 
       <PrivacyBadge label="Your wellness information is private to your account" />
@@ -111,7 +112,7 @@ function LifestyleIntelligencePage() {
         Lifestyle Intelligence is an educational wellness companion. It never diagnoses illness,
         provides medical advice, or predicts disease.
       </p>
-    </main>
+    </Main>
   )
 }
 

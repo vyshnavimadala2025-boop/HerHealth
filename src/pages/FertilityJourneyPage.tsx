@@ -15,6 +15,7 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import { getPeriodRecords } from '@/features/periods/periodService'
 import type { PeriodRecord } from '@/features/periods/types'
 import type { FertilityEntry } from '@/features/fertility/types'
+import Main from '@/components/shared/Main'
 
 /**
  * Fertility Journey — a wellness companion, not a medical device or
@@ -73,7 +74,7 @@ function FertilityJourneyPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Sparkles className="size-6" aria-hidden="true" />
@@ -146,7 +147,7 @@ function FertilityJourneyPage() {
         SIRILA supports personal wellness awareness and reflection. It is not a substitute for
         professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

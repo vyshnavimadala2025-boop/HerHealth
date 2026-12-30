@@ -8,6 +8,7 @@ import LearningCenter from '@/features/hormoneBalance/LearningCenter'
 import WellnessSuggestions from '@/features/hormoneBalance/WellnessSuggestions'
 import ProgressTimeline from '@/features/hormoneBalance/ProgressTimeline'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
+import Main from '@/components/shared/Main'
 
 /**
  * Hormone Balance — a presentation-layer feature per its spec: no new
@@ -29,7 +30,7 @@ function HormoneBalancePage() {
   const suggestions = generateHormoneSuggestions({ moodTrend, energyTrend })
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <HormoneBalanceHero />
 
       <PrivacyBadge label="Your wellness information is private to your account" />
@@ -58,7 +59,7 @@ function HormoneBalancePage() {
         Hormone Balance is an educational wellness companion. It never diagnoses conditions,
         predicts health outcomes, or replaces professional medical advice.
       </p>
-    </main>
+    </Main>
   )
 }
 

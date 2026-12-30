@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { onboardingWellness } from '@/assets/images/hero'
 import { heroBackgroundStyle } from '@/components/shared/heroBackground'
 import SirilaLogo from '@/components/brand/SirilaLogo'
+import Main from '@/components/shared/Main'
 
 interface OnboardingLayoutProps {
   children: ReactNode
@@ -32,7 +33,7 @@ function OnboardingLayout({ children }: OnboardingLayoutProps) {
         style={heroBackgroundStyle(onboardingWellness)}
       />
 
-      <main className="flex flex-1 flex-col bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[52%] lg:px-12 lg:py-10">
+      <Main className="flex flex-1 flex-col bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[52%] lg:px-12 lg:py-10">
         <Link
           to="/"
           className="flex shrink-0 items-center self-start text-foreground"
@@ -45,7 +46,7 @@ function OnboardingLayout({ children }: OnboardingLayoutProps) {
             {children}
           </div>
         </div>
-      </main>
+      </Main>
     </div>
   )
 }

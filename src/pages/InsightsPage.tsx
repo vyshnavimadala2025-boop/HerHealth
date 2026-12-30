@@ -11,6 +11,7 @@ import InsightsSubNav from '@/features/insights/InsightsSubNav'
 import { INSIGHT_GROUPS, INSIGHT_CARDS, insightCardHref } from '@/components/layout/insightsCatalog'
 import { formatFriendlyDate } from '@/features/periods/dateUtils'
 import { cn } from '@/lib/utils'
+import Main from '@/components/shared/Main'
 
 function trendBadgeClassName(trend: string) {
   if (trend === 'Improving') return 'bg-support text-support-foreground'
@@ -35,7 +36,7 @@ function InsightsPage() {
   const recentActivity = timeline.slice(0, 5)
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <LineChart className="size-6" aria-hidden="true" />
@@ -164,7 +165,7 @@ function InsightsPage() {
           </div>
         </section>
       ))}
-    </main>
+    </Main>
   )
 }
 

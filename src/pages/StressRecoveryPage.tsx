@@ -13,6 +13,7 @@ import StressRecoverySummaryCard from '@/features/stressRecovery/StressRecoveryS
 import StressRecoveryHistoryList from '@/features/stressRecovery/StressRecoveryHistoryList'
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { StressRecoveryEntry } from '@/features/stressRecovery/types'
+import Main from '@/components/shared/Main'
 
 const GENERAL_WELLNESS_ACTIONS = [
   'Rest when you can, and protect time for sleep.',
@@ -55,7 +56,7 @@ function StressRecoveryPage() {
   const sleepObservation = buildSleepRecoveryObservation(sleepSummary.qualityTrend, summary.recoveryTrend)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
+    <Main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 py-8 animate-in fade-in duration-500 motion-reduce:animate-none sm:p-6">
       <div className="flex flex-col items-start gap-4">
         <div className="flex size-14 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
           <Brain className="size-6" aria-hidden="true" />
@@ -113,7 +114,7 @@ function StressRecoveryPage() {
           </p>
         </CardContent>
       </Card>
-    </main>
+    </Main>
   )
 }
 

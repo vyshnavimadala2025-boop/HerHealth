@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom"
+import { InsideMainLandmark } from '@/components/shared/Main'
 import { Suspense } from "react"
 import RouteFallback from "@/components/shared/RouteFallback"
 import PublicNavbar from "@/components/layout/PublicNavbar"
@@ -32,11 +33,13 @@ function AppShell({ variant }: AppShellProps) {
       </a>
       {variant === "public" ? <PublicNavbar /> : <AuthenticatedNav />}
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-        <PageTransition>
-          <Suspense fallback={<RouteFallback />}>
-          <Outlet />
-        </Suspense>
-        </PageTransition>
+        <InsideMainLandmark>
+          <PageTransition>
+            <Suspense fallback={<RouteFallback />}>
+              <Outlet />
+            </Suspense>
+          </PageTransition>
+        </InsideMainLandmark>
       </main>
       <PublicFooter />
     </div>

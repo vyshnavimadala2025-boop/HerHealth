@@ -5,6 +5,7 @@ import { heroBackgroundStyle } from '@/components/shared/heroBackground'
 import AmbientOrb from '@/components/shared/AmbientOrb'
 import SirilaGlassCard from '@/components/shared/SirilaGlassCard'
 import SirilaLogo from '@/components/brand/SirilaLogo'
+import Main from '@/components/shared/Main'
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -35,7 +36,7 @@ function AuthLayout({ children }: AuthLayoutProps) {
         style={heroBackgroundStyle(authWellness)}
       />
 
-      <main className="relative flex flex-1 flex-col overflow-hidden bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[44%] lg:px-12 lg:py-10">
+      <Main className="relative flex flex-1 flex-col overflow-hidden bg-auth-panel px-5 py-6 sm:px-10 sm:py-8 lg:w-[44%] lg:px-12 lg:py-10">
         <AmbientOrb color="var(--primary)" size={420} top="-140px" right="-100px" opacity={0.14} />
         <AmbientOrb color="var(--lavender)" size={360} bottom="-120px" left="-120px" opacity={0.12} />
 
@@ -54,7 +55,7 @@ function AuthLayout({ children }: AuthLayoutProps) {
             {children}
           </SirilaGlassCard>
         </div>
-      </main>
+      </Main>
     </div>
   )
 }
