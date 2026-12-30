@@ -160,7 +160,7 @@ function InteractionDemo() {
             onKeyDown={handleInputKeyDown}
             onKeyUp={handleInputKeyUp}
             onClick={() => typingSurfaceRef.current?.focus()}
-            className="flex h-9 cursor-text items-center rounded-lg border border-hero-panel-foreground/15 bg-hero-panel-foreground/5 px-3 outline-none focus-visible:border-peach/50 sm:h-10"
+            className="flex h-9 cursor-text items-center rounded-lg border border-hero-panel-foreground/15 bg-hero-panel-foreground/5 px-3 outline-none focus-visible:border-hero-panel-accent sm:h-10"
           >
             {typedDots > 0 ? (
               <span aria-hidden="true" className="text-sm tracking-widest text-hero-panel-foreground/70">
@@ -288,7 +288,7 @@ function InteractionDemo() {
           <button
             type="button"
             onClick={reset}
-            className="text-caption text-hero-panel-foreground/50 underline-offset-2 hover:text-hero-panel-foreground/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60 rounded"
+            className="text-caption text-hero-panel-foreground/50 underline-offset-2 hover:text-hero-panel-foreground/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-panel-accent rounded"
           >
             Try again
           </button>

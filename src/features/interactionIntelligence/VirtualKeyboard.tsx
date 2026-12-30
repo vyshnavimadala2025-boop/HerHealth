@@ -39,7 +39,7 @@ function VirtualKey({ code, label, active, onKeyPress, onKeyRelease, className, 
       }}
       className={cn(
         'flex h-10 flex-1 items-center justify-center rounded-md bg-hero-panel-foreground/[0.07] text-xs font-medium text-hero-panel-foreground/85 transition-all duration-100',
-        'hover:bg-hero-panel-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60 active:scale-90 sm:h-11 sm:rounded-lg sm:text-sm',
+        'hover:bg-hero-panel-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-panel-accent active:scale-90 sm:h-11 sm:rounded-lg sm:text-sm',
         active &&
           'scale-90 bg-peach/40 text-hero-panel shadow-[0_0_16px_color-mix(in_oklch,var(--peach),transparent_35%)]',
         className,

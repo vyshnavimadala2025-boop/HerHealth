@@ -60,7 +60,7 @@ function CategoryDropdownMenu({ label, items, theme = 'light' }: CategoryDropdow
           <NavigationMenuTrigger
             className={
               hero
-                ? 'text-hero-panel-foreground/85 hover:text-hero-panel-foreground data-[state=open]:text-hero-panel-foreground'
+                ? 'text-hero-panel-foreground/85 hover:text-hero-panel-foreground data-[state=open]:text-hero-panel-foreground focus-visible:ring-hero-panel-accent'
                 : undefined
             }
           >
@@ -91,7 +91,7 @@ function CategoryDropdownMenu({ label, items, theme = 'light' }: CategoryDropdow
                     <NavigationMenuLink
                       asChild
                       aria-current={active ? 'page' : undefined}
-                      className={hero ? 'hover:bg-hero-panel-foreground/8 focus-visible:bg-hero-panel-foreground/8 focus-visible:ring-peach/40' : undefined}
+                      className={hero ? 'hover:bg-hero-panel-foreground/8 focus-visible:bg-hero-panel-foreground/8 focus-visible:ring-hero-panel-accent' : undefined}
                     >
                       <Link to={item.href} className={cn(active && (hero ? 'bg-hero-panel-foreground/12' : 'bg-accent/60'))}>
                         <span

@@ -32,7 +32,7 @@ function MessageComposer({ isSending, onSend, onStop }: MessageComposerProps) {
     <div className="border-t border-border/70 bg-background p-3 sm:p-4">
       <form
         onSubmit={handleSubmit}
-        className="mx-auto flex w-full max-w-2xl flex-col gap-2 rounded-2xl border border-border bg-card p-2.5 shadow-xs transition-shadow focus-within:border-ring/60 focus-within:shadow-sm sm:p-3"
+        className="mx-auto flex w-full max-w-2xl flex-col gap-2 rounded-2xl border border-border bg-card p-2.5 shadow-xs transition-shadow focus-within:border-ring focus-within:shadow-sm sm:p-3"
       >
         <Textarea
           value={value}
