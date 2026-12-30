@@ -1,0 +1,25 @@
+/*
+ * CareBox hero: the still render of the 3D gift box floats gently (a 7s
+ * drift of 1.2%), and stays completely still under reduced motion.
+ * Imported only by CareBoxGiftVisual, so it ships only with the CareBox
+ * chunk (development builds today), not in the global stylesheet.
+ */
+@keyframes carebox-gift-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2%);
+  }
+}
+
+.carebox-gift-float {
+  animation: carebox-gift-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carebox-gift-float {
+    animation: none;
+  }
+}

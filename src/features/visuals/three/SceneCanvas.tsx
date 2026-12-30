@@ -18,6 +18,11 @@ interface SceneCanvasProps {
   children: ReactNode
   fov?: number
   cameraZ?: number
+  /**
+   * Shadow maps (off by default; only scenes that cast shadows need the cost).
+   * 'percentage' = PCF filtering (PCFSoftShadowMap was removed in three r18x).
+   */
+  shadows?: boolean | 'percentage'
 }
 
 /**
@@ -27,7 +32,7 @@ interface SceneCanvasProps {
  *   or the tab is hidden, so idle scenes cost nothing.
  * - webglcontextlost → lifecycle.onLost() → SceneSlot shows the 2D twin.
  */
-function SceneCanvas({ lifecycle, children, fov = 35, cameraZ = 5 }: SceneCanvasProps) {
+function SceneCanvas({ lifecycle, children, fov = 35, cameraZ = 5, shadows = false }: SceneCanvasProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [onScreen, setOnScreen] = useState(true)
   const [tabVisible, setTabVisible] = useState(() => document.visibilityState !== 'hidden')
@@ -49,6 +54,7 @@ function SceneCanvas({ lifecycle, children, fov = 35, cameraZ = 5 }: SceneCanvas
     <div ref={ref} className="size-full">
       <Canvas
         dpr={[1, 1.75]}
+        shadows={shadows}
         frameloop={onScreen && tabVisible ? 'always' : 'never'}
         gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
         camera={{ fov, position: [0, 0, cameraZ], near: 0.1, far: 50 }}

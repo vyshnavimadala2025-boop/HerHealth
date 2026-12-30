@@ -1,7 +1,7 @@
 import { Gift, Lock, PackageCheck, ShieldCheck, Sparkles } from 'lucide-react'
 import { MEMBER_PREFERENCE_ACCESS } from './careboxCopy'
 import { Button } from '@/components/ui/button'
-import WomanLineArt from '@/components/brand/WomanLineArt'
+import CareBoxGiftVisual from '../visuals/CareBoxGiftVisual'
 import { CATEGORY_LABEL, type CareBoxPackage } from '../types'
 import { Panel, TierChip } from './careboxUi'
 
@@ -35,40 +35,40 @@ function CareBoxLanding({ packages, cta, notYetAvailable, onViewPackage, onCta }
   const sample = packages.find((p) => p.slug === 'mini')
   return (
     <div className="flex flex-col gap-8">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-hero-panel px-6 py-10 text-hero-panel-foreground sm:px-10 sm:py-14">
+      {/* Studio hero: blush-to-ivory light (deep rose in dark mode) behind the 3D gift box. */}
+      <section className="relative isolate overflow-hidden rounded-3xl border border-blush px-6 py-10 text-foreground sm:px-10 sm:py-12 lg:py-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
-          style={{ background: 'radial-gradient(55% 70% at 80% 40%, color-mix(in oklch, var(--lotus-gold-2), transparent 82%) 0%, transparent 70%)' }}
+          style={{
+            background:
+              'radial-gradient(60% 75% at 72% 58%, color-mix(in oklch, var(--background), white 35%) 0%, transparent 70%), linear-gradient(135deg, var(--blush) 0%, color-mix(in oklch, var(--blush), var(--background) 55%) 55%, var(--background) 100%)',
+          }}
         />
-        <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-6">
           <div className="flex flex-col gap-4">
-            <p className="eyebrow text-hero-panel-accent">SIRILA CareBox</p>
+            <p className="eyebrow text-blush-foreground">SIRILA CareBox</p>
             <h1 className="font-display text-[clamp(2.25rem,6vw,3.75rem)] leading-[1.02] font-light tracking-[-0.02em]">
               A Little Care, Delivered to You.
             </h1>
-            <p className="max-w-md text-body text-hero-panel-foreground/80">
+            <p className="max-w-md text-body text-foreground/80">
               A thoughtfully curated box of menstrual care, comfort and personal care essentials, or a Wellness box
               without menstrual products, for SIRILA members, shaped by what you choose.
             </p>
             {notYetAvailable ? (
-              <p className="w-fit rounded-full border border-hero-panel-foreground/20 px-3 py-1 text-caption text-hero-panel-foreground/80">
+              <p className="w-fit rounded-full border border-foreground/20 bg-background/60 px-3 py-1 text-caption text-foreground/85">
                 CareBox isn&apos;t available yet. We&apos;ll let you know when it is.
               </p>
             ) : (
               cta !== 'none' && (
-                <Button size="lg" className="w-fit bg-hero-panel-foreground text-hero-panel hover:bg-hero-panel-foreground/90" onClick={onCta}>
+                <Button size="lg" className="w-fit" onClick={onCta}>
                   {CTA_LABEL[cta]}
                 </Button>
               )
             )}
           </div>
-          <WomanLineArt
-            variant="botanical-flow"
-            motion="draw-breathe"
-            className="mx-auto h-56 w-auto text-hero-panel-foreground/85 sm:h-64"
-            style={{ '--line-accent': 'var(--lotus-gold-2)' } as React.CSSProperties}
-          />
+          {/* Below lg the box leads (visual order only; the headline stays first for screen readers). */}
+          <CareBoxGiftVisual className="order-first -mx-5 w-[calc(100%+2.5rem)] max-w-none sm:mx-auto sm:w-full sm:max-w-[600px] lg:order-none lg:-my-10 lg:max-w-none" />
         </div>
       </section>
 
