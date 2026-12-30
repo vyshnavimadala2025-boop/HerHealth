@@ -1,0 +1,146 @@
+import { Gift, Lock, PackageCheck, ShieldCheck, Sparkles } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import WomanLineArt from '@/components/brand/WomanLineArt'
+import { CATEGORY_LABEL, type CareBoxPackage } from '../types'
+import { Panel, TierChip } from './careboxUi'
+
+export type LandingCta = 'none' | 'sign_in' | 'see_plans' | 'claim'
+
+interface CareBoxLandingProps {
+  packages: CareBoxPackage[]
+  cta: LandingCta
+  /** True while CareBox is not offered (payments paused / feature disabled). */
+  notYetAvailable: boolean
+  onViewPackage?: (slug: CareBoxPackage['slug']) => void
+  onCta?: () => void
+}
+
+const CTA_LABEL: Record<Exclude<LandingCta, 'none'>, string> = {
+  sign_in: 'Sign in to check eligibility',
+  see_plans: 'See eligible plans',
+  claim: 'Claim your CareBox',
+}
+
+const BENEFITS = [
+  { icon: Sparkles, title: 'Thoughtfully curated', body: 'Fewer, better essentials, chosen with care.' },
+  { icon: Gift, title: 'Shaped by your choices', body: 'Tell us what suits you. Every question is optional.' },
+  { icon: PackageCheck, title: 'Discreet delivery', body: 'A plain outer carton with nothing printed about what’s inside.' },
+  { icon: ShieldCheck, title: 'Sealed and traceable', body: 'Original sealed products with batch and expiry tracked.' },
+]
+
+/** CareBox landing (doc 03 §3.1). */
+function CareBoxLanding({ packages, cta, notYetAvailable, onViewPackage, onCta }: CareBoxLandingProps) {
+  const sample = packages.find((p) => p.slug === 'mini')
+  return (
+    <div className="flex flex-col gap-8">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-hero-panel px-6 py-10 text-hero-panel-foreground sm:px-10 sm:py-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: 'radial-gradient(55% 70% at 80% 40%, color-mix(in oklch, var(--lotus-gold-2), transparent 82%) 0%, transparent 70%)' }}
+        />
+        <div className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-hero-panel-accent">SIRILA CareBox</p>
+            <h1 className="font-display text-[clamp(2.25rem,6vw,3.75rem)] leading-[1.02] font-light tracking-[-0.02em]">
+              A Little Care, Delivered to You.
+            </h1>
+            <p className="max-w-md text-body text-hero-panel-foreground/80">
+              A thoughtfully curated box of menstrual care, comfort and personal care essentials for SIRILA members,
+              shaped by what you choose.
+            </p>
+            {notYetAvailable ? (
+              <p className="w-fit rounded-full border border-hero-panel-foreground/20 px-3 py-1 text-caption text-hero-panel-foreground/80">
+                CareBox isn&apos;t available yet. We&apos;ll let you know when it is.
+              </p>
+            ) : (
+              cta !== 'none' && (
+                <Button size="lg" className="w-fit bg-hero-panel-foreground text-hero-panel hover:bg-hero-panel-foreground/90" onClick={onCta}>
+                  {CTA_LABEL[cta]}
+                </Button>
+              )
+            )}
+          </div>
+          <WomanLineArt
+            variant="botanical-flow"
+            motion="draw-breathe"
+            className="mx-auto h-56 w-auto text-hero-panel-foreground/85 sm:h-64"
+            style={{ '--line-accent': 'var(--lotus-gold-2)' } as React.CSSProperties}
+          />
+        </div>
+      </section>
+
+      {sample && (
+        <Panel aria-labelledby="carebox-sample">
+          <h2 id="carebox-sample" className="text-heading font-display text-foreground">What&apos;s inside</h2>
+          <p className="text-caption text-muted-foreground">Sample contents — final items may vary.</p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {sample.items.map((item) => (
+              <li key={item.name} className="flex items-center justify-between gap-2 rounded-xl bg-muted/50 px-3 py-2 text-sm">
+                <span className="text-foreground">{item.name}</span>
+                <span className="text-caption text-muted-foreground">{CATEGORY_LABEL[item.category]}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
+
+      <section aria-labelledby="carebox-packages" className="flex flex-col gap-4">
+        <h2 id="carebox-packages" className="text-heading font-display text-foreground">Choose your care</h2>
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {packages.map((pkg) => (
+            <li key={pkg.slug} className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <TierChip slug={pkg.slug}>{pkg.containsMenstrualProducts ? 'With menstrual care' : 'No menstrual products'}</TierChip>
+              <h3 className="font-display text-xl text-foreground">{pkg.name}</h3>
+              <p className="text-caption text-muted-foreground">{pkg.tagline}</p>
+              <ul className="flex flex-col gap-1 text-sm text-foreground">
+                {pkg.highlights.map((h) => (
+                  <li key={h} className="flex gap-2">
+                    <span aria-hidden="true" className="text-primary">·</span>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <Button variant="outline" className="mt-auto" onClick={() => onViewPackage?.(pkg.slug)} aria-label={`View details: ${pkg.name}`}>
+                View details
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {BENEFITS.map(({ icon: Icon, title, body }) => (
+          <li key={title} className="flex gap-3 rounded-2xl border border-border bg-card p-4">
+            <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-medium text-foreground">{title}</p>
+              <p className="text-caption text-muted-foreground">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Panel className="flex gap-3 bg-support/40" aria-label="Privacy">
+        <Lock className="mt-0.5 size-5 shrink-0 text-support-foreground" aria-hidden="true" />
+        <div className="text-sm text-foreground">
+          <p className="font-medium">Your privacy comes first</p>
+          <p className="text-muted-foreground">
+            We never use your cycle or health tracking to choose products, and never use your CareBox answers for
+            advertising. CareBox never includes medicines, supplements or treatments.
+          </p>
+        </div>
+      </Panel>
+
+      <Panel aria-labelledby="carebox-eligibility">
+        <h2 id="carebox-eligibility" className="text-heading font-display text-foreground">Who can receive CareBox</h2>
+        <p className="mt-1 text-body text-muted-foreground">
+          CareBox will be available to members with an active SIRILA plan.
+          {notYetAvailable ? ' It isn’t offered yet, and no pricing has been set.' : ''}
+        </p>
+      </Panel>
+    </div>
+  )
+}
+
+export default CareBoxLanding

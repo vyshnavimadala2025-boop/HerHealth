@@ -1,4 +1,5 @@
 import type React from 'react'
+import { Link } from 'react-router-dom'
 import { CalendarHeart, FlaskConical, HeartPulse } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -94,6 +95,16 @@ function DesignSystemPage() {
           product.
         </p>
       </section>
+
+      {import.meta.env.DEV && (
+        <Link
+          to="/design-system/carebox"
+          className="flex w-fit items-center gap-2 rounded-2xl border border-attention bg-attention/40 px-4 py-3 text-sm text-attention-foreground hover:bg-attention/60"
+        >
+          <FlaskConical className="size-4" aria-hidden="true" />
+          CareBox prototype (development only) →
+        </Link>
+      )}
 
       <section className="flex flex-col gap-4">
         <h2 className="text-heading font-display">Color</h2>

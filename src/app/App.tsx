@@ -67,6 +67,9 @@ const BillingHistoryPage = lazy(() => import('@/pages/BillingHistoryPage'))
 const InteractionIntelligencePage = lazy(() => import('@/pages/InteractionIntelligencePage'))
 const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'))
 const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
+// CareBox Stage 2 prototype (illustrative data, no backend). Development builds only:
+// in production this is null, so neither the route nor the chunk exists.
+const CareBoxPrototypePage = import.meta.env.DEV ? lazy(() => import('@/pages/CareBoxPrototypePage')) : null
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
 const TermsPage = lazy(() => import('@/pages/TermsPage'))
 const MedicalDisclaimerPage = lazy(() => import('@/pages/MedicalDisclaimerPage'))
@@ -96,6 +99,7 @@ function App() {
         <Route element={<AppShell variant="public" />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/design-system" element={<DesignSystemPage />} />
+          {CareBoxPrototypePage && <Route path="/design-system/carebox" element={<CareBoxPrototypePage />} />}
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

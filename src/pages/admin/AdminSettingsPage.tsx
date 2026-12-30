@@ -33,6 +33,7 @@ function SafetyStatCell({ label, value }: { label: string; value: ReactNode }) {
 const PLATFORM_FEATURES: { key: FeatureKey; label: string }[] = [
   { key: 'interactionIntelligence', label: 'Interaction Intelligence' },
   { key: 'payments', label: 'Subscriptions & payments' },
+  { key: 'carebox', label: 'SIRILA CareBox' },
 ]
 
 const AVAILABILITY_LABEL: Record<FeatureAvailabilityState, string> = {

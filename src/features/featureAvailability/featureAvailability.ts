@@ -29,7 +29,7 @@
  * supabase/MIGRATIONS.md). Flipping a flag alone does not make a feature
  * safe to use.
  */
-export type FeatureKey = 'interactionIntelligence' | 'payments' | 'aiConversation'
+export type FeatureKey = 'interactionIntelligence' | 'payments' | 'aiConversation' | 'carebox'
 
 export type FeatureAvailabilityState = 'enabled' | 'unavailable' | 'paused' | 'disabled'
 
@@ -60,6 +60,16 @@ const FEATURE_AVAILABILITY: Readonly<Record<FeatureKey, FeatureAvailabilityState
    * conversations and saved items viewable; sending is never offered.
    */
   aiConversation: 'unavailable',
+
+  /**
+   * SIRILA CareBox (physical care packages for eligible subscribers).
+   * Disabled: Stage 2 UI prototype only (docs/product/carebox/). No CareBox
+   * schema, entitlement issuance or orders exist, and it depends on the held
+   * subscription/payment migrations. No /carebox route is registered; the
+   * prototype is previewed at /design-system/carebox in development builds
+   * only, with illustrative data.
+   */
+  carebox: 'disabled',
 })
 
 export function getFeatureAvailability(feature: FeatureKey): FeatureAvailabilityState {

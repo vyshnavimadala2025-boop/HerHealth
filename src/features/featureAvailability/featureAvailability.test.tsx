@@ -43,6 +43,12 @@ describe('central feature-availability config — current decisions', () => {
     expect(isFeatureVisible('aiConversation')).toBe(true)
   })
 
+  it('CareBox is disabled (Stage 2 prototype only; depends on held payments)', () => {
+    expect(getFeatureAvailability('carebox')).toBe('disabled')
+    expect(isFeatureEnabled('carebox')).toBe(false)
+    expect(isFeatureVisible('carebox')).toBe(false)
+  })
+
   it('the AI constants derive from the central config rather than a separate hardcoded flag', () => {
     expect(FEATURE_SIRILA_CHAT).toBe(isFeatureEnabled('aiConversation'))
     expect(SIRILA_CHAT_VISIBLE).toBe(isFeatureVisible('aiConversation'))
@@ -50,7 +56,7 @@ describe('central feature-availability config — current decisions', () => {
 })
 
 describe('assertFeatureEnabled', () => {
-  it.each(['interactionIntelligence', 'payments', 'aiConversation'] as const)(
+  it.each(['interactionIntelligence', 'payments', 'aiConversation', 'carebox'] as const)(
     'throws FeatureUnavailableError for %s while it is not enabled',
     (feature) => {
       expect(() => assertFeatureEnabled(feature)).toThrow(FeatureUnavailableError)
