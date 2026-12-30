@@ -35,6 +35,7 @@ vi.mock('@/lib/supabaseClient', () => ({
 }))
 
 const { getAdminAiSafetyMetrics } = await import('@/features/admin/aiSafety/adminAiSafetyService')
+const { FeatureUnavailableError } = await import('@/lib/supabaseErrors')
 
 beforeEach(() => {
   rpcMock.mockClear()
@@ -125,5 +126,18 @@ describe('getAdminAiSafetyMetrics', () => {
     })
 
     await expect(getAdminAiSafetyMetrics()).rejects.toMatchObject({ code: '42501' })
+  })
+
+  it('a 42501 permission error is never reported as "unavailable"', async () => {
+    singleMock.mockResolvedValue({ data: null, error: { code: '42501', message: 'admin access required' } })
+    await expect(getAdminAiSafetyMetrics()).rejects.not.toBeInstanceOf(FeatureUnavailableError)
+  })
+
+  it('throws FeatureUnavailableError when the RPC does not exist in this database (PGRST202, RQ-05)', async () => {
+    singleMock.mockResolvedValue({
+      data: null,
+      error: { code: 'PGRST202', message: 'Could not find the function public.admin_ai_safety_metrics' },
+    })
+    await expect(getAdminAiSafetyMetrics()).rejects.toBeInstanceOf(FeatureUnavailableError)
   })
 })

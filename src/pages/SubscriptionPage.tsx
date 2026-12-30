@@ -233,7 +233,7 @@ function SubscriptionPage() {
               aria-pressed={billingInterval === interval.value}
               onClick={() => setBillingInterval(interval.value)}
               className={cn(
-                'rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60',
+                'rounded-full px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-panel-accent',
                 billingInterval === interval.value
                   ? 'bg-hero-panel-foreground text-hero-panel'
                   : 'text-hero-panel-foreground/65 hover:text-hero-panel-foreground',
@@ -302,7 +302,7 @@ function SubscriptionPage() {
             type="button"
             onClick={handleCancel}
             disabled={processingPlanId === 'premium'}
-            className="text-caption text-hero-panel-foreground/50 underline-offset-2 hover:text-hero-panel-foreground/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60 rounded"
+            className="text-caption text-hero-panel-foreground/50 underline-offset-2 hover:text-hero-panel-foreground/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-panel-accent rounded"
           >
             Cancel subscription
           </button>
@@ -326,7 +326,7 @@ function SubscriptionPage() {
         </p>
         <Link
           to="/subscription/history"
-          className="text-caption text-hero-panel-foreground/60 underline-offset-2 hover:text-hero-panel-foreground/90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/60 rounded"
+          className="text-caption text-hero-panel-foreground/60 underline-offset-2 hover:text-hero-panel-foreground/90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-panel-accent rounded"
         >
           View billing history
         </Link>

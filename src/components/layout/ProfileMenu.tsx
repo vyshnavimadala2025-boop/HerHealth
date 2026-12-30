@@ -63,7 +63,7 @@ function ProfileMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex size-8 items-center justify-center rounded-full bg-peach text-xs font-semibold text-peach-foreground outline-none ring-1 ring-hero-panel-foreground/15 transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-peach/40"
+        className="flex size-8 items-center justify-center rounded-full bg-peach text-xs font-semibold text-peach-foreground outline-none ring-1 ring-hero-panel-foreground/15 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-hero-panel-accent"
         aria-label="Open profile menu"
       >
         {initials}

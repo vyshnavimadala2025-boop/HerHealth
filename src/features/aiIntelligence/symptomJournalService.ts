@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient'
+import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
 import type { AiSymptomJournalEntry, AiSymptomSeverity } from '@/features/aiIntelligence/types'
 
 interface JournalRow {
@@ -45,7 +46,10 @@ export async function listJournalEntries(userId: string): Promise<AiSymptomJourn
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
 
-  if (error) throw new Error('Unable to load your symptom journal. Please try again.')
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw new Error('Unable to load your symptom journal. Please try again.')
+  }
   return (data ?? []).map(mapJournalEntry)
 }
 

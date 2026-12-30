@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isFeatureUnavailableError } from '@/lib/supabaseErrors'
 import { useAuth } from '@/features/auth/useAuth'
 import { clearAllMemory, forgetThis, listMemory, rememberThis } from '@/features/aiIntelligence/memoryService'
 import type { AiMemoryItem } from '@/features/aiIntelligence/types'
 
-type LoadStatus = 'loading' | 'ready' | 'error'
+type LoadStatus = 'loading' | 'ready' | 'error' | 'unavailable'
 
 export function useAiMemory() {
   const { user } = useAuth()
@@ -16,8 +17,8 @@ export function useAiMemory() {
     try {
       setItems(await listMemory(user.id))
       setStatus('ready')
-    } catch {
-      setStatus('error')
+    } catch (error) {
+      setStatus(isFeatureUnavailableError(error) ? 'unavailable' : 'error')
     }
   }, [user])
 

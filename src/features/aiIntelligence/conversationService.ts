@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient'
+import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
 import { assertFeatureEnabled } from '@/features/featureAvailability/featureAvailability'
 import type {
   AiCapability,
@@ -62,7 +63,10 @@ export async function listConversations(userId: string): Promise<AiConversation[
     .eq('user_id', userId)
     .order('updated_at', { ascending: false })
 
-  if (error) throw new Error('Unable to load your SIRILA Intelligence conversations. Please try again.')
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw new Error('Unable to load your SIRILA Intelligence conversations. Please try again.')
+  }
   return (data ?? []).map(mapConversation)
 }
 
@@ -90,7 +94,10 @@ export async function getConversation(conversationId: string): Promise<AiConvers
     .eq('id', conversationId)
     .maybeSingle()
 
-  if (error) throw new Error('Unable to load this conversation. Please try again.')
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw new Error('Unable to load this conversation. Please try again.')
+  }
   return data ? mapConversation(data) : null
 }
 
@@ -134,7 +141,10 @@ export async function getMessages(conversationId: string): Promise<AiMessage[]> 
     .eq('conversation_id', conversationId)
     .order('created_at', { ascending: true })
 
-  if (error) throw new Error('Unable to load messages for this conversation. Please try again.')
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw new Error('Unable to load messages for this conversation. Please try again.')
+  }
   return (data ?? []).map(mapMessage)
 }
 

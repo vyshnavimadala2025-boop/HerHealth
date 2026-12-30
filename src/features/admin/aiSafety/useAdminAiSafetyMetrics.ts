@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isFeatureUnavailableError } from '@/lib/supabaseErrors'
 import { getAdminAiSafetyMetrics } from '@/features/admin/aiSafety/adminAiSafetyService'
 import type { AdminAiSafetyMetrics } from '@/features/admin/aiSafety/types'
 
-export type AdminAiSafetyStatus = 'loading' | 'ready' | 'error'
+/** 'unavailable': admin_ai_safety_metrics() isn't in this database (0038 not applied, RQ-05). */
+export type AdminAiSafetyStatus = 'loading' | 'ready' | 'error' | 'unavailable'
 
 export function useAdminAiSafetyMetrics() {
   const [status, setStatus] = useState<AdminAiSafetyStatus>('loading')
@@ -15,9 +17,9 @@ export function useAdminAiSafetyMetrics() {
         setMetrics(result)
         setStatus('ready')
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         setMetrics(null)
-        setStatus('error')
+        setStatus(isFeatureUnavailableError(error) ? 'unavailable' : 'error')
       })
   }, [])
 

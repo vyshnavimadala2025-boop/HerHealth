@@ -12,7 +12,7 @@ import { SUPPORT_ITEMS } from '@/components/layout/supportCatalog'
 function SupportMenu() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="group inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium text-hero-panel-foreground/75 outline-none transition-colors duration-200 hover:text-hero-panel-foreground focus-visible:ring-3 focus-visible:ring-peach/40 data-[state=open]:text-hero-panel-foreground">
+      <DropdownMenuTrigger className="group inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium text-hero-panel-foreground/75 outline-none transition-colors duration-200 hover:text-hero-panel-foreground focus-visible:ring-2 focus-visible:ring-hero-panel-accent data-[state=open]:text-hero-panel-foreground">
         <LifeBuoy className="size-4" aria-hidden="true" />
         Support
       </DropdownMenuTrigger>

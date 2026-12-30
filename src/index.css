@@ -256,9 +256,24 @@
    * their own: a solid ring-colour outline (≥ 3:1 against the surface in both
    * themes, WCAG 2.4.7 / 1.4.11). :where() keeps specificity at zero, and the
    * base layer means any focus utility on a component still wins.
+   *
+   * --focus-ring is the ring colour by default. The dark hero panel (navbars,
+   * menus, marketing sections) keeps the same dark surface in both themes,
+   * where --ring is only 2.5:1 in light mode, so there it switches to the
+   * hero accent (~11:1 in both themes). Light surfaces nested inside a hero
+   * panel switch back.
    */
+  :root {
+    --focus-ring: var(--ring);
+  }
+  :where([class~='bg-hero-panel'], [class*='bg-hero-panel/']) {
+    --focus-ring: var(--hero-panel-accent);
+  }
+  :where([class~='bg-hero-panel'], [class*='bg-hero-panel/']) :where(.bg-card, .bg-background, .bg-popover, .bg-muted) {
+    --focus-ring: var(--ring);
+  }
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
   body {
