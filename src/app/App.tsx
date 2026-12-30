@@ -70,6 +70,8 @@ const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
 // CareBox Stage 2 prototype (illustrative data, no backend). Development builds only:
 // in production this is null, so neither the route nor the chunk exists.
 const CareBoxPrototypePage = import.meta.env.DEV ? lazy(() => import('@/pages/CareBoxPrototypePage')) : null
+// Activity & Water (P1). Development builds only until its draft migration is approved and applied.
+const ActivityPage = import.meta.env.DEV ? lazy(() => import('@/pages/ActivityPage')) : null
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'))
 const TermsPage = lazy(() => import('@/pages/TermsPage'))
 const MedicalDisclaimerPage = lazy(() => import('@/pages/MedicalDisclaimerPage'))
@@ -216,6 +218,7 @@ function App() {
               <Route path="/coming-soon/:slug" element={<ComingSoonPage />} />
               {/* CareBox member preview: development builds only, illustrative data (flag stays 'disabled'). */}
               {CareBoxPrototypePage && <Route path="/carebox" element={<CareBoxPrototypePage mode="member" />} />}
+              {ActivityPage && <Route path="/activity" element={<ActivityPage />} />}
 
               {/*
                 SIRILA Intelligence — conversational chat is

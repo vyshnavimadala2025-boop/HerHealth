@@ -27,6 +27,7 @@ import { useHealthTrendsData } from '@/features/insights/useHealthTrendsData'
 import type { HealthTrendRangeKey, PatternTone } from '@/features/insights/healthTrendsCalculations'
 import { formatFriendlyDate, getLocalDateString } from '@/features/periods/dateUtils'
 import Main from '@/components/shared/Main'
+import MoodCalendar from '@/features/checkins/MoodCalendar'
 
 function toneBadgeClassName(tone: PatternTone) {
   if (tone === 'positive') return 'bg-support text-support-foreground'
@@ -369,6 +370,8 @@ function InsightsTrendsPage() {
           </p>
         </>
       )}
+
+      <MoodCalendar />
     </Main>
   )
 }

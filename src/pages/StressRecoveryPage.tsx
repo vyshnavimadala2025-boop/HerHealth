@@ -14,6 +14,7 @@ import StressRecoveryHistoryList from '@/features/stressRecovery/StressRecoveryH
 import { getLocalDateString } from '@/features/periods/dateUtils'
 import type { StressRecoveryEntry } from '@/features/stressRecovery/types'
 import Main from '@/components/shared/Main'
+import BreathingExercise from '@/features/stressRecovery/BreathingExercise'
 
 const GENERAL_WELLNESS_ACTIONS = [
   'Rest when you can, and protect time for sleep.',
@@ -80,6 +81,8 @@ function StressRecoveryPage() {
         chartEntries={stressRecoveryData.entries}
         sleepObservation={sleepObservation}
       />
+
+      <BreathingExercise />
 
       <StressRecoveryEntryForm
         editingEntry={editingEntry}

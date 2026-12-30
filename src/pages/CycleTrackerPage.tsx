@@ -9,6 +9,7 @@ import PeriodHistory from '@/features/periods/PeriodHistory'
 import CycleOverview from '@/features/periods/CycleOverview'
 import PageHeader from '@/components/shared/PageHeader'
 import HowThisWorks from '@/components/shared/HowThisWorks'
+import CycleCalendar from '@/features/periods/CycleCalendar'
 import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import type { PeriodRecord } from '@/features/periods/types'
 import { cycleTrackerHero } from '@/assets/images/hero'
@@ -142,6 +143,8 @@ function CycleTrackerPage() {
               from your own dates only — not a medical prediction, and not a method of contraception.
             </p>
           </HowThisWorks>
+
+          {status === 'ready' && <CycleCalendar records={records} />}
 
           {user && (
             <div id="add-period" className="scroll-mt-24">

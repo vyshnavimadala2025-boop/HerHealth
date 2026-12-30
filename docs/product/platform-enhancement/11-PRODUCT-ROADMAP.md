@@ -44,6 +44,13 @@ P0 and P1 need **no payments and no subscription restoration**. They can proceed
 
 ## P1 — High value
 
+**Status (30 Dec 2026):** started, uncommitted. Owner decisions: new tables are **draft only**; mobile is a **research spike only** (no packages).
+- Draft migration: `migrations-draft/P1_activity_and_hydration.draft.sql` (`activity_daily`, `movement_goals`, `hydration_daily`, own-row RLS, no anon access, added to the shared deletion purge). Not applied or executed anywhere, no number yet.
+- Web Activity & Water page (`/activity`), **development builds only** until the draft is applied: today card with goal ring, water counter, 7-day chart with gaps, manual entry, movement goal, streak, "How these numbers work".
+- Shipped without new tables: mood calendar (Insights → Trends), cycle calendar with symptom days and the next-period estimate (Cycle Tracker), one-minute guided breathing (Stress & Recovery).
+- Mobile: `HealthAdapter` interface, unavailable and fake adapters, foreground sync rules with tests; package comparison in doc 13.
+- Still open: applying the migration (then export sections, deletion-category entry, and making `/activity` a normal route); dashboard redesign; notification delivery (needs `expo-notifications` approval); native adapters (need package approval and a development build); mobile parity screens.
+
 | Item | Effort | Dependencies | Risk |
 |---|---|---|---|
 | Migration: `activity_daily`, `movement_goals`, `hydration_daily` with RLS, deletion, export, tests | 1.5–2 wk | Owner approval of new migrations; must sit after approved set without depending on held migrations | Medium (migration sequencing with held 0028–0054) |
