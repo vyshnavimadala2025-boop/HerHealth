@@ -11,7 +11,7 @@ import { MEMBER_ADDRESS_ACCESS, MEMBER_PREFERENCE_ACCESS, NO_HEALTH_DETAILS_HINT
 import { AdminCareBoxOrderDetail, AdminCareBoxOrderQueue } from '../admin/AdminCareBoxOrders'
 import { AdminCareBoxProducts } from '../admin/AdminCareBoxCatalog'
 import { AdminCareBoxInventory } from '../admin/AdminCareBoxOperations'
-import { EXAMPLE_ORDERS, EXAMPLE_PACKAGES, EXAMPLE_PRODUCTS, EXAMPLE_QUEUE } from '../prototype/illustrativeData'
+import { EXAMPLE_ORDERS, EXAMPLE_PACKAGES, EXAMPLE_PREFERENCES, EXAMPLE_PRODUCTS, EXAMPLE_QUEUE } from '../prototype/illustrativeData'
 import CareBoxPrototypePage from '@/pages/CareBoxPrototypePage'
 
 /**
@@ -196,6 +196,42 @@ describe('AdminCareBoxOrderDetail role masking and personal note (D2)', () => {
     expect(text()).not.toContain('Example personal note')
     fireEvent.click(screen.getByRole('button', { name: 'CB-EXAMPLE3' }))
     expect(text()).toContain('Example personal note')
+  })
+})
+
+describe('Privacy role (doc 04 §2.2)', () => {
+  it('sees no order items, address, note or status — only the reason-gated viewer', () => {
+    render(<AdminCareBoxOrderDetail order={signatureOrder} role="carebox_privacy" personalNote="Example personal note" preferences={EXAMPLE_PREFERENCES} />)
+    expect(text()).not.toContain(shipped.address.lines[0])
+    expect(text()).not.toContain(shipped.address.city)
+    expect(text()).not.toContain('Example personal note')
+    expect(text()).not.toContain('Items (packing slip)')
+    expect(text()).not.toMatch(/Status:/)
+    expect(text()).toContain('Raw preferences (logged access)')
+  })
+
+  it('shows raw answers only after a recorded reason of at least 10 characters', () => {
+    render(<AdminCareBoxOrderDetail order={shipped} role="carebox_privacy" preferences={EXAMPLE_PREFERENCES} />)
+    const view = screen.getByRole('button', { name: 'View preferences (logged)' }) as HTMLButtonElement
+    expect(view.disabled).toBe(true)
+    expect(text()).not.toContain('Pad size')
+
+    const reason = screen.getByRole('textbox', { name: /Reason for viewing/ })
+    fireEvent.change(reason, { target: { value: 'short' } })
+    expect(view.disabled).toBe(true)
+    fireEvent.change(reason, { target: { value: 'Support case EXAMPLE-101' } })
+    expect(view.disabled).toBe(false)
+    fireEvent.click(view)
+
+    expect(text()).toContain('Pad size')
+    expect(text()).toContain('Large')
+    expect(text()).toContain('Tree nuts')
+    expect(screen.getByRole('status').textContent).toMatch(/recorded in the audit log/)
+  })
+
+  it('the prototype role switch offers the privacy role', () => {
+    renderPage('admin-orders')
+    expect(screen.getByRole('option', { name: 'Privacy (logged access)' })).toBeTruthy()
   })
 })
 

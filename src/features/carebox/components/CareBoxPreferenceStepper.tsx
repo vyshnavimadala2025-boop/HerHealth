@@ -30,31 +30,8 @@ import {
   type PreferenceStep,
 } from '../model/preferences'
 import { MEMBER_PREFERENCE_ACCESS, NO_HEALTH_DETAILS_HINT } from './careboxCopy'
+import { PREFERENCE_LABELS as LABELS } from './preferenceLabels'
 
-const LABELS: Record<string, string> = {
-  pads: 'Pads',
-  liners: 'Panty liners',
-  regular: 'Regular',
-  large: 'Large',
-  extra_large: 'Extra-large',
-  day: 'Day',
-  night: 'Night',
-  mixed: 'Mixed',
-  milk: 'Milk chocolate',
-  dark: 'Dark chocolate',
-  none: 'No chocolate',
-  nuts: 'Tree nuts',
-  peanuts: 'Peanuts',
-  dairy: 'Dairy',
-  gluten: 'Gluten',
-  soy: 'Soy',
-  egg: 'Egg',
-  fragrance: 'Fragrance',
-  alcohol_based: 'Alcohol-based',
-  mini: 'Mini CareBox',
-  comfort: 'Comfort CareBox',
-  signature: 'Signature CareBox',
-}
 
 const STEP_TITLE: Record<PreferenceStep, string> = {
   box_type: 'Your box',

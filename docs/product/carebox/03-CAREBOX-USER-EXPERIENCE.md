@@ -98,7 +98,7 @@ A short stepper (5 steps) with a progress indicator. Every step has "Skip" and "
 | 4. Personal care | Exclusions | Fragrance · Alcohol-based · Other | Optional. |
 | 5. Package and delivery | Preferred package | Mini · Comfort · Signature · Wellness | Limited to what the entitlement covers. |
 | | Delivery address | Saved address or new | Required only at claim time. |
-| | Gift message | Text, Signature only | Optional; length limit; shown on a printed card. |
+| | Personal note | Text, Signature only | Optional; length limit; printed on a card in the member's own box (no gifting in the pilot, doc 01 §10.1 D2). |
 
 **Copy at the top:** "Every question is optional. We use your answers only to pack your box. We never use your cycle data to choose products, and never use these answers for advertising."
 

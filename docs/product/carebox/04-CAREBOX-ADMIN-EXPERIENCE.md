@@ -54,7 +54,7 @@ Today `admin_roles` allows only `'admin'`. Two options for adding CareBox roles:
 | Plan eligibility mapping | ✎ | — | — | — | 👁 | — | ✎ |
 | Order queue and items (SKUs) | 👁 | ✎ | 👁 | 👁 | 👁 agg. | — | 👁 |
 | Delivery address on order | — | 👁 (for dispatch) | — | 👁 masked | — | — | 👁 masked |
-| Gift message | — | 👁 (to print) | — | — | — | — | — |
+| Personal note card (Signature, member's own box) | — | 👁 (to print) | — | — | — | — | — |
 | Status transitions / tracking | — | ✎ | — | — | — | — | — |
 | Replacement request | — | ✎ approve | — | ✎ create | — | — | ✎ approve |
 | Stock receipts / adjustments | — | — | ✎ | — | 👁 | — | 👁 |
@@ -98,7 +98,7 @@ Today `admin_roles` allows only `'admin'`. Two options for adding CareBox roles:
 - Filters: status, package, date, exception type, pincode region.
 - Order detail:
   - entitlement verification panel ("Verified from subscription event <type> on <date>", period key, plan);
-  - items (SKU snapshot), address (role-dependent masking), gift message (fulfilment only);
+  - items (SKU snapshot), address (role-dependent masking), personal note card (fulfilment only, Signature orders only);
   - event timeline;
   - actions allowed by the state machine (doc 06 §4).
 - **Status actions** (each calls an RPC that validates the transition and writes `carebox_delivery_events`): Start processing → Mark packed → Dispatch (courier, tracking reference required) → Mark delivered (with source: courier confirmation / customer confirmation) → Mark failed (reason) → Mark returned → Request replacement → Approve replacement → Cancel (reason) → Mark refunded (only when a payment refund is recorded).

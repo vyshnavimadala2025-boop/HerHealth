@@ -100,7 +100,7 @@ The frontend subscription module (`src/features/subscription/`) is kept but hidd
 | Visitor or free user | Understand CareBox and what makes someone eligible. No pricing until it is verified. |
 | Gift recipient (later) | Receive a box with a message. Their address is held only for that order. |
 | Catalogue manager | Products, variants, images, packages, prices. |
-| Fulfilment operator | Pick, pack and dispatch orders. Needs SKUs, the address and the gift message, **not** labelled menstrual preferences. |
+| Fulfilment operator | Pick, pack and dispatch orders. Needs SKUs, the address and the personal note card (Signature only), **not** labelled menstrual preferences. |
 | Inventory manager | Stock in and out, adjustments, batches, expiry, suppliers. |
 | Support agent | Order status, delivery issues, replacements. Limited personal data. |
 | Privacy officer (restricted) | The only role that can view raw sensitive preferences, for a justified, logged reason. |
@@ -206,7 +206,7 @@ These are the working defaults. They can change after the pilot, but further wor
 | # | Decision | Detail |
 |---|---|---|
 | D1 | Launch commercial model | **Model B for the pilot**: a paid add-on available to active subscribers. **Hybrid later**, after pilot data is measured (doc 08 §6). Pure Model A is not planned for launch. |
-| D2 | Gifting | **Not in the pilot.** Boxes go only to the member's own address. The Signature gift message is a card in the member's own box. |
+| D2 | Gifting | **Not in the pilot.** Boxes go only to the member's own address. The Signature personal note is a card in the member's own box; the prototype calls it a "personal note card" everywhere. |
 | D3 | Wellness box | **Always offered**, alongside every package level, for members who do not want menstrual products. |
 
 Because of D1, a one-time payment flow (blocker B3, doc 10 §3) is now on the pilot's critical path.

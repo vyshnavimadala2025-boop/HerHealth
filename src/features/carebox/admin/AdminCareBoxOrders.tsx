@@ -6,7 +6,8 @@ import { ORDER_STATUS_LABEL, ORDER_TRANSITIONS, TRANSITION_ACTION_LABEL, type Or
 import type { CareBoxOrderView } from '../types'
 import { Panel, ScrollRegion } from '../components/careboxUi'
 import { STAFF_PREFERENCE_NOTICE } from '../components/careboxCopy'
-import type { PackageSlug } from '../model/preferences'
+import AdminCareBoxPrivacyViewer from './AdminCareBoxPrivacyViewer'
+import type { CareBoxPreferences, PackageSlug } from '../model/preferences'
 import { formatCareBoxDate } from '../components/careboxFormat'
 import { STAFF_ROLE_LABEL, type CareBoxStaffRole } from '../model/staffRoles'
 
@@ -73,11 +74,33 @@ export function AdminCareBoxOrderQueue({ orders, selected, onSelect }: { orders:
  * the resolved items. The personal note card exists only on Signature orders
  * and always goes in the member's own box (no gifting in the pilot, D2).
  */
-export function AdminCareBoxOrderDetail({ order, role, personalNote }: { order: CareBoxOrderView; role: CareBoxStaffRole; personalNote?: string }) {
+export function AdminCareBoxOrderDetail({
+  order,
+  role,
+  personalNote,
+  preferences,
+}: {
+  order: CareBoxOrderView
+  role: CareBoxStaffRole
+  personalNote?: string
+  /** Raw answers; rendered only for the privacy role, behind a recorded reason. */
+  preferences?: CareBoxPreferences
+}) {
   const uid = useId()
   const actions = ORDER_TRANSITIONS[order.status]
   const canAct = role === 'carebox_fulfilment'
   const showNote = canAct && order.packageSlug === 'signature' && !!personalNote
+
+  // The privacy role has no access to orders, items, addresses or notes (doc 04 §2.2):
+  // only the member's raw answers, behind a recorded reason.
+  if (role === 'carebox_privacy') {
+    return preferences ? (
+      <AdminCareBoxPrivacyViewer preferences={preferences} />
+    ) : (
+      <p className="text-caption text-muted-foreground">No preferences on record for this member.</p>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <Panel className="flex gap-3 bg-support/30" aria-label="Entitlement verification">

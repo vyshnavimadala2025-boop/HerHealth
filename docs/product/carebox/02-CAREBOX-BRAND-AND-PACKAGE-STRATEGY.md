@@ -24,8 +24,8 @@
 | Feminine, not childish | Plum, blush and lotus-gold tones. No cartoon icons or glitter. Mature editorial typography. |
 | Healthcare-conscious | Clear product facts and safety notes. Never "relieves cramps" or "balances hormones". |
 | Modern | Clean grids, real product photography, subtle motion. |
-| Personal | Preference-led contents and an optional gift message, without asking for health details. |
-| Gift-worthy | Unboxing order, tissue wrap, card placement, plain outer carton (discretion). |
+| Personal | Preference-led contents and an optional personal note card (in the member's own box), without asking for health details. |
+| Gift-worthy | Unboxing order, tissue wrap, card placement. Outer packaging and labelling wording awaits the regulatory and tax-invoice review (doc 09 §8); no discretion promise until then. |
 
 ---
 
@@ -113,7 +113,7 @@ flowchart LR
 | Premium menstrual care products | Menstrual care | Type preference |
 | Premium self-care products | Personal care | Exclusions |
 | Reusable comfort accessories | Comfort | — |
-| Personalised gift message | Brand | Text (moderated length) |
+| Personal note card | Brand | Text (moderated length) |
 | SIRILA wellness merchandise | Merchandise | — |
 
 ### 4.4 SIRILA Wellness CareBox (non-menstrual alternative, proposed)
@@ -183,5 +183,5 @@ Every catalogue entry must carry the fields below before it can be added to a pa
 |---|---|---|---|---|
 | Promise | The essentials, thoughtfully | Essentials plus comfort | Our most generous care | Care without menstrual products |
 | Accent token | `--blush` | `--peach` | `--lotus-gold-*` | `--support` |
-| Personalisation | Menstrual product type, size | + comfort choice, exclusions | + gift message | Exclusions, comfort choice |
+| Personalisation | Menstrual product type, size | + comfort choice, exclusions | + personal note card | Exclusions, comfort choice |
 | Pricing shown | Only when verified | Only when verified | Only when verified | Only when verified |

@@ -8,7 +8,7 @@
  */
 import type { CareBoxOrderView, CareBoxPackage, ProductCategory } from '../types'
 import type { OrderStatus } from '../model/orderStatus'
-import type { PackageSlug } from '../model/preferences'
+import type { CareBoxPreferences, PackageSlug } from '../model/preferences'
 
 export const EXAMPLE_PACKAGES: CareBoxPackage[] = [
   {
@@ -186,3 +186,17 @@ export const EXAMPLE_AUDIT: ExampleAuditRow[] = [
   { at: '2027-03-05T10:02:00Z', actorRole: 'carebox_inventory', action: 'stock.adjustment', detail: 'EX-HWB −1 · reason: damaged in storage' },
   { at: '2027-03-04T09:00:00Z', actorRole: 'carebox_catalog', action: 'price.verify_pending', detail: 'Comfort CareBox · price not yet verified' },
 ]
+
+/** Example raw answers, shown only to the privacy role after a recorded reason. */
+export const EXAMPLE_PREFERENCES: CareBoxPreferences = {
+  wantsMenstrualProducts: true,
+  menstrualProductTypes: ['pads'],
+  padSize: 'large',
+  packType: 'night',
+  chocolate: 'dark',
+  foodExclusions: ['nuts'],
+  foodExclusionsOther: '',
+  personalCareExclusions: ['fragrance'],
+  personalCareOther: '',
+  preferredTier: 'comfort',
+}

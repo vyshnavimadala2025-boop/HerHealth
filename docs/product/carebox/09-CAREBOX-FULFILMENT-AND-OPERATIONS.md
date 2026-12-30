@@ -59,7 +59,7 @@ Failed lots → `quarantined`, then a supplier return or write-off with a reason
 
 1. **Hygiene:** clean packing surface, hand hygiene, gloves for food handling, no eating or drinking at the station.
 2. **Pick by packing slip:** SKUs and lots (FEFO), scanned or ticked. Slips show **no preference labels**.
-3. **Assembly order:** base tissue → care products → comfort items → treats (sealed) → journal → affirmation card on top → gift message card (if any).
+3. **Assembly order:** base tissue → care products → comfort items → treats (sealed) → journal → affirmation card on top → personal note card (Signature only, if any).
 4. **Inspection:** second check of SKU, quantities and seal integrity on each item; photo of the packed box (optional, kept for the dispute window).
 5. **Seal:** tamper-evident seal on the inner box; plain outer carton with a neutral label (**no** wording about menstrual products).
 6. **Dispatch:** label printed from the order's address snapshot; courier pickup scan; tracking reference entered → `Dispatched`.

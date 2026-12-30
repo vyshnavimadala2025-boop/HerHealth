@@ -25,7 +25,7 @@
 | Menstrual product type, pad size, pack type | `carebox_preferences` | **Sensitive personal** (reveals menstruation-related information) | Owner; `carebox_privacy` via logged RPC |
 | Food and personal-care exclusions, free text | `carebox_preferences` | **Sensitive personal** (may reveal health conditions) | Owner; `carebox_privacy` via logged RPC |
 | Order items (resolved SKUs) | `carebox_order_items` | Personal (indirectly sensitive) | Owner; fulfilment; support; aggregated for analytics with small-cell suppression |
-| Gift message | `carebox_orders.gift_message` | Personal | Owner; fulfilment (to print) |
+| Personal note card | `carebox_orders.personal_note` | Personal | Owner; fulfilment (to print) |
 | Entitlement, plan, period | `carebox_entitlements` | Personal / financial | Owner; support; admin |
 | Payment references, totals, tax | `carebox_orders` | Financial | Owner; finance (aggregate); admin |
 | Wellness data (cycles, symptoms…) | Existing 19 tables | Sensitive health | **Never read by CareBox** |
@@ -103,7 +103,7 @@ Review items:
 | Saved addresses | Until the user deletes them or the account is deleted | Minimisation |
 | Orders, order items, invoices, tax data | Statutory period for accounting and tax records, **to be confirmed by a chartered accountant** (GST and Companies Act record-keeping) | Legal obligation |
 | Address snapshot on orders | Redact after the delivery-dispute window (proposal: 180 days after the final status), unless needed for an open dispute; keep pincode region if approved | Minimisation vs. dispute handling |
-| Gift message | Redact after delivery + dispute window | Minimisation |
+| Personal note card | Redact after delivery + dispute window | Minimisation |
 | Delivery events | With order | Audit |
 | Inventory and supplier records | Statutory period | Legal obligation |
 | Audit log | Proposal 3 years | Security accountability |

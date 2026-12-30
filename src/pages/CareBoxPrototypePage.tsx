@@ -19,6 +19,7 @@ import {
   EXAMPLE_AUDIT,
   EXAMPLE_ORDERS,
   EXAMPLE_PACKAGES,
+  EXAMPLE_PREFERENCES,
   EXAMPLE_PRODUCTS,
   EXAMPLE_QUEUE,
 } from '@/features/carebox/prototype/illustrativeData'
@@ -81,7 +82,7 @@ function CareBoxPrototypePage() {
             aria-current={screen === key ? 'page' : undefined}
             onClick={() => go(key)}
             className={cn(
-              'rounded-full border px-3 py-1 text-sm transition-colors',
+              'min-h-9 rounded-full border px-3 py-1 text-sm transition-colors',
               screen === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:bg-muted',
             )}
           >
@@ -157,7 +158,7 @@ function CareBoxPrototypePage() {
                 type="button"
                 aria-pressed={p.slug === packageSlug}
                 onClick={() => setPackageSlug(p.slug)}
-                className={cn('rounded-full border px-3 py-1 text-sm', p.slug === packageSlug ? 'border-primary bg-accent' : 'border-border')}
+                className={cn('min-h-9 rounded-full border px-3 py-1 text-sm', p.slug === packageSlug ? 'border-primary bg-accent' : 'border-border')}
               >
                 {p.name}
               </button>
@@ -173,7 +174,7 @@ function CareBoxPrototypePage() {
               <p className="font-display text-xl text-foreground">Preferences saved (prototype)</p>
               <p className="text-sm text-muted-foreground">Nothing was sent anywhere. This is what would be stored:</p>
               <pre className="overflow-x-auto rounded-xl bg-muted p-3 text-caption">{JSON.stringify(savedPrefs, null, 2)}</pre>
-              <button type="button" className="w-fit text-sm text-primary underline" onClick={() => setSavedPrefs(null)}>
+              <button type="button" className="min-h-9 w-fit text-sm text-primary underline" onClick={() => setSavedPrefs(null)}>
                 Start again
               </button>
             </div>
@@ -272,6 +273,7 @@ function CareBoxPrototypePage() {
             }}
             role={role}
             personalNote={selectedQueue.packageSlug === 'signature' ? 'Example personal note' : undefined}
+            preferences={EXAMPLE_PREFERENCES}
           />
         </div>
       )}

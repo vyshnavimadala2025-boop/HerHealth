@@ -153,7 +153,7 @@ Conventions:
   - `package_slug`, `package_version`;
   - `status` (check: `order_created`, `processing`, `packed`, `dispatched`, `delivered`, `failed`, `returned`, `replacement_required`, `cancelled`, `refunded`);
   - `address_snapshot jsonb` (recipient, phone, lines, city, state, pincode);
-  - `gift_message text` (≤ 240);
+  - `personal_note text` (≤ 240; Signature orders only, printed in the member's own box);
   - `currency`, `subtotal`, `discount`, `shipping`, `tax`, `total` (all server-computed);
   - `payment_ref` (nullable, add-on), `delivery_partner`, `tracking_ref`;
   - `idempotency_key uuid`, `created_at`.
@@ -164,7 +164,7 @@ Conventions:
   - money ≥ 0; `total = subtotal - discount + shipping + tax`.
 - **Indexes:** `(status, created_at)`, `(user_id, created_at desc)`.
 - **RLS:** owner `select` own orders (a view hides internal columns). No client writes. Staff access via role-checked RPCs; address masking applied per role inside the RPC.
-- **Retention:** statutory period for invoices and records (to be confirmed, doc 07 §7). On account deletion: pseudonymise (`user_id → null`, address and gift message replaced with a redaction marker, keeping pincode region for analytics if approved).
+- **Retention:** statutory period for invoices and records (to be confirmed, doc 07 §7). On account deletion: pseudonymise (`user_id → null`, address and personal note replaced with a redaction marker, keeping pincode region for analytics if approved).
 
 ### 3.10 `carebox_order_items`
 
@@ -261,7 +261,7 @@ All functions follow the 0021 hardening:
 | `carebox_addresses`, `carebox_preferences` | Delete (cascade). |
 | `carebox_staff_roles` | Delete (cascade). |
 | `carebox_entitlements` | Pseudonymise: `user_id → null` (FK `on delete set null`), keep source and period for audit. |
-| `carebox_orders` | Pseudonymise: `user_id → null`, redact address snapshot and gift message, keep items, totals and tax for the statutory period. **Needs legal confirmation** (doc 07 §7). |
+| `carebox_orders` | Pseudonymise: `user_id → null`, redact address snapshot and personal note, keep items, totals and tax for the statutory period. **Needs legal confirmation** (doc 07 §7). |
 | `carebox_delivery_events`, `carebox_order_items`, inventory | Keep (no personal data beyond the actor id of staff). |
 
 FKs to `auth.users` on business records must be `on delete set null`, **never** `restrict`. This avoids repeating finding SUB-3, where `subscription_events … on delete restrict` blocks account deletion.
