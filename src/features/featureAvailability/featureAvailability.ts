@@ -65,9 +65,11 @@ const FEATURE_AVAILABILITY: Readonly<Record<FeatureKey, FeatureAvailabilityState
    * SIRILA CareBox (physical care packages for eligible subscribers).
    * Disabled: Stage 2 UI prototype only (docs/product/carebox/). No CareBox
    * schema, entitlement issuance or orders exist, and it depends on the held
-   * subscription/payment migrations. No /carebox route is registered; the
-   * prototype is previewed at /design-system/carebox in development builds
-   * only, with illustrative data.
+   * subscription/payment migrations. Production builds register no CareBox
+   * route. In development builds only, the prototype is previewed with
+   * illustrative data at /carebox (member app), /admin/carebox (admin) and
+   * /design-system/carebox, all registered behind import.meta.env.DEV in
+   * App.tsx, independent of this flag.
    */
   carebox: 'disabled',
 })
