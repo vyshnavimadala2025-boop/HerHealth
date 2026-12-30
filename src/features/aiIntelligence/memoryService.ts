@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient'
+import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
 import type { AiMemoryItem } from '@/features/aiIntelligence/types'
 
 interface MemoryRow {
@@ -28,7 +29,10 @@ export async function listMemory(userId: string): Promise<AiMemoryItem[]> {
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
 
-  if (error) throw new Error('Unable to load what SIRILA remembers. Please try again.')
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw new Error('Unable to load what SIRILA remembers. Please try again.')
+  }
   return (data ?? []).map(mapMemory)
 }
 

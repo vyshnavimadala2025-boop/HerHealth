@@ -45,6 +45,14 @@ function AiSymptomJournalPage() {
         </div>
       )}
 
+      {status === 'unavailable' && (
+        <EmptyState
+          icon={NotebookText}
+          title="Your symptom journal isn’t available yet"
+          description="Entries you save from SIRILA Intelligence will appear here once it’s available."
+        />
+      )}
+
       {status === 'error' && (
         <EmptyState
           icon={NotebookText}

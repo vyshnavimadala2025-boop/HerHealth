@@ -32,7 +32,9 @@ function AiConversationPage() {
     useConversation(conversationId)
   const journal = useAiSymptomJournal()
 
-  if (loadStatus === 'not_found') {
+  // 'unavailable': the conversation tables aren't in this database (RQ-05).
+  // /ai explains that calmly, so send the visitor there like a missing chat.
+  if (loadStatus === 'not_found' || loadStatus === 'unavailable') {
     return <Navigate to="/ai" replace />
   }
 

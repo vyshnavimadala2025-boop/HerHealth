@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isFeatureUnavailableError } from '@/lib/supabaseErrors'
 import { useAuth } from '@/features/auth/useAuth'
 import {
   createConversation,
@@ -9,7 +10,8 @@ import {
 } from '@/features/aiIntelligence/conversationService'
 import type { AiCapability, AiConversation } from '@/features/aiIntelligence/types'
 
-type LoadStatus = 'loading' | 'ready' | 'error'
+/** 'unavailable': this database has no SIRILA Intelligence tables (RQ-05). */
+type LoadStatus = 'loading' | 'ready' | 'error' | 'unavailable'
 
 export function useConversations() {
   const { user } = useAuth()
@@ -23,8 +25,8 @@ export function useConversations() {
       const result = await listConversations(user.id)
       setConversations(result)
       setStatus('ready')
-    } catch {
-      setStatus('error')
+    } catch (error) {
+      setStatus(isFeatureUnavailableError(error) ? 'unavailable' : 'error')
     }
   }, [user])
 

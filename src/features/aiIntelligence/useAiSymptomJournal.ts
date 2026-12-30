@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isFeatureUnavailableError } from '@/lib/supabaseErrors'
 import { useAuth } from '@/features/auth/useAuth'
 import {
   createJournalEntry,
@@ -8,7 +9,7 @@ import {
 } from '@/features/aiIntelligence/symptomJournalService'
 import type { AiSymptomJournalEntry } from '@/features/aiIntelligence/types'
 
-type LoadStatus = 'loading' | 'ready' | 'error'
+type LoadStatus = 'loading' | 'ready' | 'error' | 'unavailable'
 
 export function useAiSymptomJournal() {
   const { user } = useAuth()
@@ -21,8 +22,8 @@ export function useAiSymptomJournal() {
     try {
       setEntries(await listJournalEntries(user.id))
       setStatus('ready')
-    } catch {
-      setStatus('error')
+    } catch (error) {
+      setStatus(isFeatureUnavailableError(error) ? 'unavailable' : 'error')
     }
   }, [user])
 

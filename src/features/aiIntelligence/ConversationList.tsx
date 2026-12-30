@@ -20,7 +20,7 @@ import { AI_CAPABILITIES } from '@/features/aiIntelligence/constants'
 import type { AiConversation } from '@/features/aiIntelligence/types'
 
 interface ConversationListProps {
-  status: 'loading' | 'ready' | 'error'
+  status: 'loading' | 'ready' | 'error' | 'unavailable'
   conversations: AiConversation[]
   onRename: (id: string, title: string) => Promise<unknown>
   onArchive: (id: string) => Promise<unknown>
@@ -150,6 +150,18 @@ function ConversationList({
         <Skeleton className="h-14 w-full" />
         <Skeleton className="h-14 w-full" />
       </div>
+    )
+  }
+
+  // The conversation tables aren't in this database yet (RQ-05): nothing to
+  // load and nothing lost, so no error and no retry.
+  if (status === 'unavailable') {
+    return (
+      <EmptyState
+        icon={MessageCircle}
+        title="Saved conversations aren’t available yet"
+        description="They’ll appear here once SIRILA Intelligence is available."
+      />
     )
   }
 

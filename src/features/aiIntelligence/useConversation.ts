@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { isFeatureUnavailableError } from '@/lib/supabaseErrors'
 import { useAuth } from '@/features/auth/useAuth'
 import { getConversation, getMessages, sendMessage } from '@/features/aiIntelligence/conversationService'
 import { mockAiProvider } from '@/features/aiIntelligence/aiProviderAbstraction'
 import { getConsentState } from '@/features/aiIntelligence/consent'
 import type { AiConversation, AiMessage } from '@/features/aiIntelligence/types'
 
-type LoadStatus = 'loading' | 'ready' | 'error' | 'not_found'
+type LoadStatus = 'loading' | 'ready' | 'error' | 'not_found' | 'unavailable'
 type SendStatus = 'idle' | 'sending' | 'error'
 
 const FALLBACK_REPLY =
@@ -35,8 +36,8 @@ export function useConversation(conversationId: string | undefined) {
       setConversation(conversationResult)
       setMessages(messagesResult)
       setLoadStatus('ready')
-    } catch {
-      setLoadStatus('error')
+    } catch (error) {
+      setLoadStatus(isFeatureUnavailableError(error) ? 'unavailable' : 'error')
     }
   }, [conversationId])
 

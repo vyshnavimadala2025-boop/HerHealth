@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient'
+import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
 import type { AdminAiSafetyMetrics } from '@/features/admin/aiSafety/types'
 
 interface AdminAiSafetyMetricsRow {
@@ -22,10 +23,17 @@ interface AdminAiSafetyMetricsRow {
  * deliberately does not swallow — it propagates to the caller, same as
  * every other admin service function in this codebase (see
  * adminOverviewService.ts, adminFeedbackService.ts).
+ *
+ * The one exception: if the RPC doesn't exist in this database (0038 not
+ * applied, RQ-05), it throws FeatureUnavailableError so the card can say so
+ * calmly. A permission error is never treated that way.
  */
 export async function getAdminAiSafetyMetrics(): Promise<AdminAiSafetyMetrics> {
   const { data, error } = await supabase.rpc('admin_ai_safety_metrics').single<AdminAiSafetyMetricsRow>()
-  if (error) throw error
+  if (error) {
+    if (isMissingSchemaError(error)) throw new FeatureUnavailableError()
+    throw error
+  }
 
   return {
     totalEvents: data.total_events,
