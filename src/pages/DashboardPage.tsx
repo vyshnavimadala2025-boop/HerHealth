@@ -105,7 +105,7 @@ function DashboardPage() {
       />
 
       <details className="group rounded-xl border border-border">
-        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
           View recent check-ins
           <ChevronDown
             className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"

@@ -141,7 +141,7 @@ function PersonalTimeline({ status, entries, onRetry, goalsDataUnavailable = fal
                     aria-pressed={isActive}
                     onClick={() => toggleType(type)}
                     className={cn(
-                      'rounded-full border px-3 py-1 text-caption font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+                      'rounded-full border px-3 py-1 text-caption font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
                       isActive
                         ? 'border-primary bg-accent/40 text-foreground'
                         : 'border-border text-muted-foreground hover:text-foreground',

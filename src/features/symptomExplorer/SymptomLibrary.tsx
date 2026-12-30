@@ -79,7 +79,7 @@ function SymptomLibrary({ searchValue, onSearchChange, selected, onToggle }: Sym
                   onClick={() => onToggle(option.value)}
                   aria-pressed={isSelected}
                   className={cn(
-                    'flex flex-col gap-1.5 rounded-xl border p-3 text-left text-sm transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+                    'flex flex-col gap-1.5 rounded-xl border p-3 text-left text-sm transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
                     isSelected ? 'border-primary bg-accent/40' : 'border-border hover:bg-muted/50',
                   )}
                 >

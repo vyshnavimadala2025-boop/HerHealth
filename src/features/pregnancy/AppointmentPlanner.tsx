@@ -86,7 +86,7 @@ function AppointmentPlanner({ userId, status, appointments, onChanged }: Appoint
                 id="appointment-type"
                 value={type}
                 onChange={(event) => setType(event.target.value as AppointmentType)}
-                className="h-11 rounded-xl border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-11 rounded-xl border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
               >
                 {APPOINTMENT_TYPE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>

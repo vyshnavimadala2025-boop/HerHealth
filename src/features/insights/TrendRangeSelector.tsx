@@ -19,7 +19,7 @@ function TrendRangeSelector({ value, onChange }: TrendRangeSelectorProps) {
             aria-pressed={isActive}
             onClick={() => onChange(range.key)}
             className={cn(
-              'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 outline-none',
+              'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring outline-none',
               isActive
                 ? 'border-primary bg-accent/40 text-foreground'
                 : 'border-border text-muted-foreground hover:text-foreground',

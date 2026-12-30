@@ -64,7 +64,7 @@ function LifestyleFactors() {
             key={factor.key}
             className="group rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
           >
-            <summary className="flex cursor-pointer list-none items-start gap-3 marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <summary className="flex cursor-pointer list-none items-start gap-3 marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lavender text-lavender-foreground">
                 <factor.icon className="size-4" aria-hidden="true" />
               </div>

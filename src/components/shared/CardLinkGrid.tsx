@@ -62,7 +62,7 @@ function CardLinkGrid({ items, searchable = false, searchPlaceholder = 'Searchâ€
               to={item.href}
               className={cn(
                 'group flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0',
-                'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring',
               )}
             >
               <div className="flex items-center justify-between">

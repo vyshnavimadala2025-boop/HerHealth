@@ -217,7 +217,7 @@ function FeedbackDetailSheet({ feedbackId, onOpenChange, onSaved }: FeedbackDeta
                     id="feedback-status"
                     value={draftStatus}
                     onChange={(event) => setDraftStatus(event.target.value as FeedbackStatus)}
-                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     {FEEDBACK_STATUSES.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -233,7 +233,7 @@ function FeedbackDetailSheet({ feedbackId, onOpenChange, onSaved }: FeedbackDeta
                     id="feedback-priority"
                     value={draftPriority}
                     onChange={(event) => setDraftPriority(event.target.value as FeedbackPriority | '')}
-                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     <option value="">Unset</option>
                     {FEEDBACK_PRIORITIES.map((option) => (
@@ -251,7 +251,7 @@ function FeedbackDetailSheet({ feedbackId, onOpenChange, onSaved }: FeedbackDeta
                     id="feedback-category"
                     value={draftCategory}
                     onChange={(event) => setDraftCategory(event.target.value as FeedbackCategory | '')}
-                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     <option value="">Not specified</option>
                     {FEEDBACK_CATEGORIES.map((option) => (
@@ -394,7 +394,7 @@ function AdminFeedbackPage() {
             <select
               value={categoryFilter}
               onChange={(event) => setCategoryFilter(event.target.value as FeedbackCategoryFilter)}
-              className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
             >
               <option value="all">All</option>
               {FEEDBACK_CATEGORIES.map((option) => (
@@ -438,7 +438,7 @@ function AdminFeedbackPage() {
               <button
                 type="button"
                 onClick={() => setSelectedId(feedbackItem.id)}
-                className="flex w-full flex-col gap-2 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex-row sm:items-center sm:justify-between"
+                className="flex w-full flex-col gap-2 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex flex-1 flex-col gap-1.5">
                   <div className="flex flex-wrap items-center gap-2">

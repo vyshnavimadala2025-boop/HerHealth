@@ -53,7 +53,7 @@ interface CategoryDetailsProps {
 function CategoryDetails({ label, items, pathname }: CategoryDetailsProps) {
   return (
     <details className="group px-2">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
         {label}
         <ChevronDown
           className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
@@ -192,7 +192,7 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
               )}
 
               <details className="group px-2">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">
                   Support
                   <ChevronDown
                     className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180"

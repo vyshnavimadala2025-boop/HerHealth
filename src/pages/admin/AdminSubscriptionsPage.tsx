@@ -168,7 +168,7 @@ function AdminSubscriptionsPage() {
               id="subscriptions-sort"
               value={sort}
               onChange={(event) => setSort(event.target.value as SubscriptionsSort)}
-              className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="border-input h-9 rounded-lg border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring"
             >
               <option value="newest">Recently updated</option>
               <option value="oldest">Least recently updated</option>
