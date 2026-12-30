@@ -13,7 +13,7 @@ table, so this file is the record of order and status.
 | 1 | `0001` – `0027` (core: profiles, wellness modules, admin, feedback) | Verified on a disposable local database. **Not yet applied to hosted.** |
 | 2 | `0027a_core_hardening.sql` | Verified locally (622/622 checks). **Not yet applied to hosted.** |
 | 3 | `0027b_user_data_deletion.sql` | Verified locally (838/838 database checks, 14/14 prerequisite-guard checks, 10/10 concurrency checks; 55/55 + 61/61 local Supabase Auth/Storage checks, re-run after the IR-01 entry-point fix). **Not yet applied to hosted.** |
-| 3a | `0027c_activity_and_hydration.sql` | Added 30 Dec 2026 on owner approval. **Not yet verified locally. Not applied anywhere.** |
+| 3a | `0027c_activity_and_hydration.sql` | Added 30 Dec 2026 on owner approval. Verified the same day on a throwaway local database. **Not applied to the local stack or any hosted project.** |
 | 4 | `0028` onward | **Held.** Each block needs its own separate approval (AI and clinical safety, Visual Insight, Interaction Intelligence, subscriptions, payments). |
 
 Apply step 2 **only after 0027**, step 3 **only after 0027a**, step 3a **only after 0027b**, and all of them before anything from 0028 onward. 0027b checks the 0027a security state itself and refuses to run without it.
@@ -216,7 +216,18 @@ Tables for daily activity and water (platform-enhancement P1, doc 05): `activity
 
 ### Status and next steps
 
-- **Not verified.** Before applying anywhere: run it on a disposable local database after 0001–0027b, then re-run it (it should be idempotent). Check two-account isolation, that `anon` is denied, and that `delete_my_wellness_data()` removes rows from all three tables.
+- **Verified 30 Dec 2026 on a throwaway database.** This was a separate `supabase/postgres:17.12.0.012` container (the image the local stack uses), removed afterwards. **Not applied to the local stack or any hosted project.**
+  - **Applying:** 0001–0027b applied in order without errors. 0027c then applied cleanly, and a second run also succeeded (idempotent).
+  - **Prerequisite guard:** on an empty database, 0027c stopped with its prerequisite message and created nothing.
+  - **24 behaviour checks passed:**
+    - **Isolation:** two-account isolation; inserting for another user is blocked; another user's rows can't be updated.
+    - **Rows:** manual and device rows can coexist for one date; upsert on (user, date, source) updates in place, and missing values stay null.
+    - **Constraints:** the unique and check constraints reject empty rows, negative steps, unknown sources, dates more than a day ahead, 41 glasses, and step goals under 500.
+    - **Trigger:** the `updated_at` trigger refreshes the timestamp.
+    - **Access:** `anon` is denied on all three tables; `authenticated` can't call `_purge_user_wellness_data` directly.
+    - **Deletion:** `delete_my_wellness_data()` removes only the caller's rows from all three tables. The shared purge used by account deletion reports and removes them. Rows cascade when the auth user is deleted.
+  - **Columns:** they match what the web service and the mobile sync write.
+  - **Test-harness note:** the bare image's `auth.uid()` reads only `request.jwt.claim.sub`, so the tests set that as well as `request.jwt.claims`. The running stack's auth service installs the fuller version.
 - Shares the 0027a/0027b Supabase CLI filename caveat.
 - After applying: add the three tables to the web export, add an "Activity & water" deletion category, and make `/activity` a normal route.
 

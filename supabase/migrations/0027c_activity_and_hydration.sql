@@ -3,8 +3,9 @@
 -- This repo does not run migrations automatically and never uses the service-role key.
 --
 -- STATUS: approved by the owner to be added to the repo (30 Dec 2026).
--- NOT VERIFIED and NOT APPLIED anywhere (local or hosted). Verify on a
--- disposable local database before applying (see supabase/MIGRATIONS.md).
+-- VERIFIED 30 Dec 2026 on a throwaway local database (supabase/postgres
+-- 17.12.0.012) after 0001–0027b; see supabase/MIGRATIONS.md. NOT APPLIED to
+-- the local Supabase stack or to any hosted project.
 --
 -- Order: depends only on 0001–0027, 0027a and 0027b. It does not depend on,
 -- and must not be applied together with, the held 0028–0054. The name sorts
