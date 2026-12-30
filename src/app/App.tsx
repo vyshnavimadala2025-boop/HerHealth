@@ -91,9 +91,18 @@ const AiSymptomJournalPage = lazy(() => import('@/pages/ai/AiSymptomJournalPage'
 const AiConversationPage = lazy(() => import('@/pages/ai/AiConversationPage'))
 const VisualInsightPage = lazy(() => import('@/features/visualInsight/VisualInsightPage'))
 
+// Development builds only: warns when the dev server targets a non-local
+// Supabase (see scripts/dev-local.sh). Null in production, so not bundled.
+const DevSupabaseTargetBanner = import.meta.env.DEV ? lazy(() => import('@/features/devSafety/DevSupabaseTargetBanner')) : null
+
 function App() {
   return (
     <>
+      {DevSupabaseTargetBanner && (
+        <Suspense fallback={null}>
+          <DevSupabaseTargetBanner url={import.meta.env.VITE_SUPABASE_URL} />
+        </Suspense>
+      )}
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route element={<AppShell variant="public" />}>
