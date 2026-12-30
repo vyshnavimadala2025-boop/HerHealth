@@ -190,6 +190,14 @@ function MobileNav({ variant, theme = 'light' }: MobileNavProps) {
                   </Link>
                 </SheetClose>
               )}
+              {import.meta.env.DEV && (
+                <SheetClose asChild>
+                  <Link to="/carebox" className={TOP_LINK_CLASS}>
+                    CareBox
+                    <span className="ml-1.5 rounded-full border border-current/40 px-1.5 py-px text-[0.65rem] text-muted-foreground leading-tight font-medium tracking-wide uppercase">Preview</span>
+                  </Link>
+                </SheetClose>
+              )}
 
               <details className="group px-2">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg py-2 text-sm font-medium text-foreground marker:content-none focus-visible:ring-3 focus-visible:ring-ring">

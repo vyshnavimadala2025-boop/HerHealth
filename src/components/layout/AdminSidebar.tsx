@@ -50,6 +50,11 @@ function AdminSidebar({ onNavigate }: AdminSidebarProps) {
             >
               <item.icon className="size-4" aria-hidden="true" />
               {item.name}
+              {item.preview && (
+                <Badge variant="outline" className="ml-auto text-[0.65rem] text-muted-foreground">
+                  Preview
+                </Badge>
+              )}
             </NavLink>
           ) : (
             <div

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ChevronDown, ClipboardList, Compass, HeartPulse } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { useDashboardData } from '@/features/checkins/useDashboardData'
@@ -17,6 +17,9 @@ import SubscriptionDashboardTile from '@/features/subscription/SubscriptionDashb
 import InteractionIntelligenceDashboardTile from '@/features/interactionIntelligence/InteractionIntelligenceDashboardTile'
 import { isFeatureVisible } from '@/features/featureAvailability/featureAvailability'
 import AmbientOrb from '@/components/shared/AmbientOrb'
+
+// Dev-only CareBox preview entry: removed from production builds.
+const CareBoxPreviewEntry = import.meta.env.DEV ? lazy(() => import('@/features/carebox/preview/CareBoxPreviewEntry')) : null
 
 type LoadStatus = 'loading' | 'ready' | 'error'
 
@@ -157,6 +160,11 @@ function DashboardPage() {
           />
           {showInteractionIntelligence && <InteractionIntelligenceDashboardTile />}
           {showSubscription && <SubscriptionDashboardTile />}
+          {CareBoxPreviewEntry && (
+            <Suspense fallback={null}>
+              <CareBoxPreviewEntry variant="dashboard" />
+            </Suspense>
+          )}
         </div>
       </section>
 

@@ -9,6 +9,7 @@ import { heroNavLinkClass } from '@/components/layout/navLinkClass'
 import { useAuth } from '@/features/auth/useAuth'
 import { SIRILA_CHAT_VISIBLE } from '@/features/aiIntelligence/constants'
 import SirilaLogo from '@/components/brand/SirilaLogo'
+import { cn } from '@/lib/utils'
 
 /**
  * Authenticated-app navbar. Renders nothing while auth status is
@@ -63,6 +64,16 @@ function AuthenticatedNav() {
           {SIRILA_CHAT_VISIBLE && (
             <NavLink to="/ai" className={heroNavLinkClass}>
               SIRILA Intelligence
+            </NavLink>
+          )}
+          {import.meta.env.DEV && (
+            <NavLink to="/carebox" className={(state) => cn(heroNavLinkClass(state), 'whitespace-nowrap')}>
+              CareBox
+              {/* Visible tag only where the bar has room; screen readers always hear it. */}
+              <span className="ml-1.5 hidden rounded-full border border-current/40 px-1.5 py-px text-[0.65rem] leading-tight font-medium tracking-wide uppercase xl:inline-block">
+                Preview
+              </span>
+              <span className="sr-only xl:hidden"> (preview)</span>
             </NavLink>
           )}
           <SupportMenu />

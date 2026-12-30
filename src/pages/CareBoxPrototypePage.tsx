@@ -46,18 +46,37 @@ const ADMIN_SCREENS = [
 ] as const
 
 type Screen = (typeof MEMBER_SCREENS)[number][0] | (typeof ADMIN_SCREENS)[number][0]
-const ALL = [...MEMBER_SCREENS, ...ADMIN_SCREENS].map(([k]) => k) as Screen[]
+
+/**
+ * Which screens a route shows:
+ * - `all`: /design-system/carebox, member and admin screens together
+ * - `member`: /carebox, inside the member AppShell
+ * - `admin`: /admin/carebox, inside the AdminShell
+ */
+export type CareBoxPreviewMode = 'all' | 'member' | 'admin'
+
+const SCREENS_FOR: Record<CareBoxPreviewMode, readonly Screen[]> = {
+  all: [...MEMBER_SCREENS, ...ADMIN_SCREENS].map(([k]) => k),
+  member: MEMBER_SCREENS.map(([k]) => k),
+  admin: ADMIN_SCREENS.map(([k]) => k),
+}
+
+interface CareBoxPrototypePageProps {
+  mode?: CareBoxPreviewMode
+}
 
 /**
  * SIRILA CareBox — Stage 2 UI prototype (docs/product/carebox/10 §2).
- * Development builds only (route registered behind import.meta.env.DEV).
- * Illustrative data, no backend calls, no prices. CareBox itself stays
- * 'disabled' in featureAvailability.ts and no /carebox route exists.
+ * Development builds only: every route that renders it (/design-system/carebox,
+ * /carebox, /admin/carebox) is registered behind import.meta.env.DEV, so
+ * production builds contain none of it. Illustrative data, no backend
+ * calls, no prices. CareBox itself stays 'disabled' in featureAvailability.ts.
  */
-function CareBoxPrototypePage() {
+function CareBoxPrototypePage({ mode = 'all' }: CareBoxPrototypePageProps) {
   const [params, setParams] = useSearchParams()
   const raw = params.get('screen') as Screen | null
-  const screen: Screen = raw && ALL.includes(raw) ? raw : 'landing'
+  const allowed = SCREENS_FOR[mode]
+  const screen: Screen = raw && allowed.includes(raw) ? raw : allowed[0]
   const go = (next: Screen) => setParams({ screen: next }, { replace: false })
   const [packageSlug, setPackageSlug] = useState<PackageSlug>('comfort')
   const [savedPrefs, setSavedPrefs] = useState<CareBoxPreferences | null>(null)
@@ -96,26 +115,36 @@ function CareBoxPrototypePage() {
   return (
     // A <div>, not <main>: the AppShell already provides the page's single main landmark.
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <Link to="/design-system" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Design system
-      </Link>
+      {mode === 'all' && (
+        <Link to="/design-system" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Design system
+        </Link>
+      )}
 
       <div role="note" className="flex flex-wrap items-start gap-3 rounded-2xl border border-attention bg-attention/40 p-4 text-sm text-attention-foreground">
         <FlaskConical className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        <div>
-          <p className="font-medium">CareBox prototype · Illustrative example — not real data</p>
-          <p>
-            No backend, no prices, no real products or people. Feature flag: <code>carebox</code> ={' '}
-            <code>{getFeatureAvailability('carebox')}</code>; payments: <code>{getFeatureAvailability('payments')}</code>.
-            Development builds only.
+        <div className="flex flex-col gap-1">
+          <p className="font-medium">
+            Illustrative preview · CareBox is {getFeatureAvailability('carebox')} · payments are {getFeatureAvailability('payments')}
           </p>
+          <p>
+            Illustrative example — not real data: no backend, no prices, no real products or people. Nothing you do
+            here is saved or sent.
+            Shown in development builds only.
+          </p>
+          {mode === 'all' && (
+            <p>
+              Also in the app: <Link to="/carebox" className="font-medium underline">member view</Link> ·{' '}
+              <Link to="/admin/carebox" className="font-medium underline">admin view</Link>
+            </p>
+          )}
         </div>
       </div>
 
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
-        {nav('Member experience', MEMBER_SCREENS)}
-        {nav('Admin', ADMIN_SCREENS)}
+        {mode !== 'admin' && nav(mode === 'all' ? 'Member experience' : 'CareBox screens', MEMBER_SCREENS)}
+        {mode !== 'member' && nav(mode === 'all' ? 'Admin' : 'CareBox admin screens', ADMIN_SCREENS)}
       </div>
 
       {isAdmin && (

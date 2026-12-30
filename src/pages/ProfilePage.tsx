@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import ProfileInfoForm from '@/features/account/ProfileInfoForm'
 import ChangePasswordForm from '@/features/account/ChangePasswordForm'
 import AccountSection from '@/features/account/AccountSection'
@@ -8,6 +8,9 @@ import PrivacyBadge from '@/components/shared/PrivacyBadge'
 import AiConsentSettings from '@/features/aiIntelligence/AiConsentSettings'
 import { FEATURE_SIRILA_CHAT } from '@/features/aiIntelligence/constants'
 import AppearanceSettings from '@/features/theme/AppearanceSettings'
+
+// Dev-only CareBox preview entry: removed from production builds.
+const CareBoxPreviewEntry = import.meta.env.DEV ? lazy(() => import('@/features/carebox/preview/CareBoxPreviewEntry')) : null
 
 function ProfilePage() {
   // Remounts the profile summary after wellness data is deleted, so the reset
@@ -33,6 +36,11 @@ function ProfilePage() {
       <div id="privacy" className="flex scroll-mt-24 flex-col gap-6">
         <DataPrivacySection onWellnessDataDeleted={() => setProfileVersion((v) => v + 1)} />
         {FEATURE_SIRILA_CHAT && <AiConsentSettings />}
+        {CareBoxPreviewEntry && (
+          <Suspense fallback={null}>
+            <CareBoxPreviewEntry variant="profile" />
+          </Suspense>
+        )}
       </div>
     </main>
   )

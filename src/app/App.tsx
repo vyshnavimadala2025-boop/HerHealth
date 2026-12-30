@@ -108,7 +108,7 @@ function App() {
         <Route element={<AppShell variant="public" />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/design-system" element={<DesignSystemPage />} />
-          {CareBoxPrototypePage && <Route path="/design-system/carebox" element={<CareBoxPrototypePage />} />}
+          {CareBoxPrototypePage && <Route path="/design-system/carebox" element={<CareBoxPrototypePage mode="all" />} />}
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
@@ -214,6 +214,8 @@ function App() {
               <Route path="/release-notes" element={<ReleaseNotesPage />} />
               <Route path="/feedback" element={<FeedbackPage />} />
               <Route path="/coming-soon/:slug" element={<ComingSoonPage />} />
+              {/* CareBox member preview: development builds only, illustrative data (flag stays 'disabled'). */}
+              {CareBoxPrototypePage && <Route path="/carebox" element={<CareBoxPrototypePage mode="member" />} />}
 
               {/*
                 SIRILA Intelligence — conversational chat is
@@ -258,6 +260,8 @@ function App() {
                 </Route>
                 <Route path="/admin/users/:userId" element={<AdminUserDetailPage />} />
                 <Route path="/admin/feature-usage" element={<AdminFeatureUsagePage />} />
+                {/* CareBox admin preview: development builds only, illustrative data. */}
+                {CareBoxPrototypePage && <Route path="/admin/carebox" element={<CareBoxPrototypePage mode="admin" />} />}
                 <Route path="/admin/activity" element={<AdminActivityPage />} />
                 <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
                 <Route path="/admin/health" element={<AdminPlatformHealthPage />} />

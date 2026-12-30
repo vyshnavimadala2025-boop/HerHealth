@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   CreditCard,
+  Gift,
   LayoutDashboard,
   MessageSquareHeart,
   Receipt,
@@ -28,6 +29,8 @@ export interface AdminNavItem {
   end?: boolean
   /** Only listed while this feature is visible in the central feature-availability config. */
   requiresFeature?: FeatureKey
+  /** Shows a small "Preview" tag: a development-only prototype with illustrative data. */
+  preview?: boolean
 }
 
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
@@ -39,6 +42,8 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { key: 'feedback', name: 'Feedback', icon: MessageSquareHeart, href: '/admin/feedback' },
   { key: 'feature-usage', name: 'Feature Usage', icon: BarChart3, href: '/admin/feature-usage' },
   { key: 'platform-health', name: 'Platform Health', icon: ServerCog, href: '/admin/health' },
+  // CareBox admin prototype: development builds only (removed from production builds).
+  ...(import.meta.env.DEV ? [{ key: 'carebox', name: 'CareBox', icon: Gift, href: '/admin/carebox', preview: true }] : []),
   { key: 'settings', name: 'Settings', icon: Settings, href: '/admin/settings' },
 ]
 
