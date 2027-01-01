@@ -15,6 +15,14 @@ chain.then = (resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown)
 
 vi.mock('@/lib/supabaseClient', () => ({ supabase: { from: vi.fn(() => chain) } }))
 
+// These tests cover the data path, which only runs while the feature is enabled.
+const flags = { aiEnabled: true }
+vi.mock('@/features/featureAvailability/featureAvailability', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/featureAvailability/featureAvailability')>()),
+  isFeatureEnabled: (feature: string) => (feature === 'aiConversation' ? flags.aiEnabled : false),
+}))
+const { supabase } = await import('@/lib/supabaseClient')
+
 const { listConversations, getConversation, getMessages } = await import('@/features/aiIntelligence/conversationService')
 const { listMemory } = await import('@/features/aiIntelligence/memoryService')
 const { listJournalEntries } = await import('@/features/aiIntelligence/symptomJournalService')
@@ -31,6 +39,16 @@ const calls: Array<[string, () => Promise<unknown>]> = [
 beforeEach(() => {
   result.data = null
   result.error = null
+  flags.aiEnabled = true
+  vi.mocked(supabase.from).mockClear()
+})
+
+describe('AI services while SIRILA Intelligence is not enabled', () => {
+  it.each(calls)('%s throws FeatureUnavailableError without querying the database', async (_name, call) => {
+    flags.aiEnabled = false
+    await expect(call()).rejects.toBeInstanceOf(FeatureUnavailableError)
+    expect(supabase.from).not.toHaveBeenCalled()
+  })
 })
 
 describe('AI services when the tables are missing (RQ-05)', () => {

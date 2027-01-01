@@ -4,8 +4,10 @@
  *
  * In this repo that happens when held migrations (0028+, such as the SIRILA
  * Intelligence tables and admin_ai_safety_metrics) haven't been applied
- * (RQ-05). Once they're applied, the same calls succeed and pages show real
- * data with no code change.
+ * (RQ-05). Once they're applied and the feature is enabled in
+ * featureAvailability.ts, the same calls succeed and pages show real data.
+ * (SIRILA Intelligence reads are also skipped entirely while the feature
+ * isn't enabled: see features/aiIntelligence/aiReadGuard.ts.)
  *
  * Codes:
  * - PGRST202: PostgREST can't find the function (HTTP 404)

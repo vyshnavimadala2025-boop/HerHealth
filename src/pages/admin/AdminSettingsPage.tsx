@@ -190,8 +190,8 @@ function AdminSettingsPage() {
           )}
           {aiSafety.status === 'unavailable' && (
             <p className="rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted-foreground">
-              Not available in this environment: the AI safety-event log (migration 0038) isn’t installed in this
-              database, so there are no counts to show. This isn’t an error.
+              Not available in this environment: SIRILA Intelligence isn’t switched on, or its AI safety-event log
+              (migration 0038) isn’t installed in this database, so there are no counts to show. This isn’t an error.
             </p>
           )}
           {aiSafety.status === 'error' && (

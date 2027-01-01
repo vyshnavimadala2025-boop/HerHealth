@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabaseClient'
 import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
+import { assertAiReadsEnabled } from '@/features/aiIntelligence/aiReadGuard'
 import type { AiSymptomJournalEntry, AiSymptomSeverity } from '@/features/aiIntelligence/types'
 
 interface JournalRow {
@@ -40,6 +41,7 @@ function mapJournalEntry(row: JournalRow): AiSymptomJournalEntry {
 }
 
 export async function listJournalEntries(userId: string): Promise<AiSymptomJournalEntry[]> {
+  assertAiReadsEnabled()
   const { data, error } = await supabase
     .from('ai_symptom_journal_entries')
     .select(JOURNAL_COLUMNS)

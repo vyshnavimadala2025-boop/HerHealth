@@ -1,4 +1,5 @@
 import { CalendarHeart, Droplet, Footprints, Moon, Smile, Waves, Zap } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Skeleton from '@/components/shared/Skeleton'
 import { ENERGY_LEVEL_OPTIONS, MOOD_OPTIONS, type CheckIn } from '@/features/checkins/types'
 import type { CyclePhaseEstimate } from '@/features/hormoneBalance/hormoneCalculations'
@@ -9,11 +10,12 @@ function labelFor(options: readonly { value: string; label: string }[], value: s
 }
 
 /**
- * Only Energy, Mood, and Cycle Phase are backed by real SIRILA data
- * (daily check-ins and period records). Sleep, Stress, Hydration, and
- * Movement have no existing tracked field anywhere in the schema, so per
- * this feature's presentation-layer-only scope they're shown honestly as
- * "not yet tracked" rather than filled with invented numbers.
+ * Energy, Mood, and Cycle Phase come from today's check-in and period
+ * records. Sleep, Stress, and Hydration are logged in their own trackers
+ * (Sleep Tracker, Stress & Recovery, Nutrition Companion) but aren't read
+ * on this page yet, so their cards say so and link to where they're
+ * logged. Movement has no released tracker, so it says it isn't available
+ * yet. Nothing is filled with invented numbers.
  */
 export function buildTodayHormoneWellnessCards(
   todayCheckIn: CheckIn | null,
@@ -42,8 +44,9 @@ export function buildTodayHormoneWellnessCards(
       key: 'sleep',
       icon: Moon,
       label: 'Sleep',
-      value: 'Not yet tracked',
-      caption: 'Sleep tracking isn’t available yet',
+      value: 'Not shown here yet',
+      caption: 'Logged in Sleep Tracker',
+      link: { to: '/sleep-intelligence', label: 'Open Sleep Tracker' },
       accentClassName: 'bg-muted text-muted-foreground',
       tracked: false,
     },
@@ -51,8 +54,9 @@ export function buildTodayHormoneWellnessCards(
       key: 'stress',
       icon: Waves,
       label: 'Stress',
-      value: 'Not yet tracked',
-      caption: 'Stress tracking isn’t available yet',
+      value: 'Not shown here yet',
+      caption: 'Logged in Stress & Recovery',
+      link: { to: '/stress-recovery', label: 'Open Stress & Recovery' },
       accentClassName: 'bg-muted text-muted-foreground',
       tracked: false,
     },
@@ -60,8 +64,9 @@ export function buildTodayHormoneWellnessCards(
       key: 'hydration',
       icon: Droplet,
       label: 'Hydration',
-      value: 'Not yet tracked',
-      caption: 'Hydration tracking isn’t available yet',
+      value: 'Not shown here yet',
+      caption: 'Water is logged in Nutrition Companion',
+      link: { to: '/nutrition-companion', label: 'Open Nutrition Companion' },
       accentClassName: 'bg-muted text-muted-foreground',
       tracked: false,
     },
@@ -69,7 +74,7 @@ export function buildTodayHormoneWellnessCards(
       key: 'movement',
       icon: Footprints,
       label: 'Movement',
-      value: 'Not yet tracked',
+      value: 'Not tracked yet',
       caption: 'Movement tracking isn’t available yet',
       accentClassName: 'bg-muted text-muted-foreground',
       tracked: false,
@@ -116,6 +121,14 @@ function TodayHormoneWellness({ status, cards }: TodayHormoneWellnessProps) {
             <p className="text-caption font-medium tracking-wide text-muted-foreground uppercase">{card.label}</p>
             <p className="text-sm font-medium text-foreground">{card.value}</p>
             <p className="text-caption text-muted-foreground">{card.caption}</p>
+            {card.link && (
+              <Link
+                to={card.link.to}
+                className="mt-1 inline-block rounded-sm text-caption font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {card.link.label}
+              </Link>
+            )}
           </div>
         </div>
       ))}

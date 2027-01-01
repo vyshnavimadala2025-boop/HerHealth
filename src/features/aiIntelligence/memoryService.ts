@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabaseClient'
 import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
+import { assertAiReadsEnabled } from '@/features/aiIntelligence/aiReadGuard'
 import type { AiMemoryItem } from '@/features/aiIntelligence/types'
 
 interface MemoryRow {
@@ -23,6 +24,7 @@ function mapMemory(row: MemoryRow): AiMemoryItem {
 }
 
 export async function listMemory(userId: string): Promise<AiMemoryItem[]> {
+  assertAiReadsEnabled()
   const { data, error } = await supabase
     .from('ai_memory')
     .select(MEMORY_COLUMNS)

@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabaseClient'
 import { FeatureUnavailableError, isMissingSchemaError } from '@/lib/supabaseErrors'
+import { assertAiReadsEnabled } from '@/features/aiIntelligence/aiReadGuard'
 import { assertFeatureEnabled } from '@/features/featureAvailability/featureAvailability'
 import type {
   AiCapability,
@@ -57,6 +58,7 @@ function mapMessage(row: MessageRow): AiMessage {
 }
 
 export async function listConversations(userId: string): Promise<AiConversation[]> {
+  assertAiReadsEnabled()
   const { data, error } = await supabase
     .from('ai_conversations')
     .select(CONVERSATION_COLUMNS)
@@ -88,6 +90,7 @@ export async function createConversation(
 }
 
 export async function getConversation(conversationId: string): Promise<AiConversation | null> {
+  assertAiReadsEnabled()
   const { data, error } = await supabase
     .from('ai_conversations')
     .select(CONVERSATION_COLUMNS)
@@ -135,6 +138,7 @@ export async function deleteConversation(conversationId: string): Promise<void> 
 }
 
 export async function getMessages(conversationId: string): Promise<AiMessage[]> {
+  assertAiReadsEnabled()
   const { data, error } = await supabase
     .from('ai_messages')
     .select(MESSAGE_COLUMNS)

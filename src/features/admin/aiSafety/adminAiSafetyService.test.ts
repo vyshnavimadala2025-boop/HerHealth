@@ -34,12 +34,28 @@ vi.mock('@/lib/supabaseClient', () => ({
   supabase: { rpc: (...args: unknown[]) => rpcMock(...args) },
 }))
 
+// The RPC is only called while SIRILA Intelligence is enabled; most tests cover that path.
+const flags = { aiEnabled: true }
+vi.mock('@/features/featureAvailability/featureAvailability', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/featureAvailability/featureAvailability')>()),
+  isFeatureEnabled: (feature: string) => (feature === 'aiConversation' ? flags.aiEnabled : false),
+}))
+
 const { getAdminAiSafetyMetrics } = await import('@/features/admin/aiSafety/adminAiSafetyService')
 const { FeatureUnavailableError } = await import('@/lib/supabaseErrors')
 
 beforeEach(() => {
   rpcMock.mockClear()
   singleMock.mockReset()
+  flags.aiEnabled = true
+})
+
+describe('getAdminAiSafetyMetrics while SIRILA Intelligence is not enabled', () => {
+  it('throws FeatureUnavailableError without calling the RPC', async () => {
+    flags.aiEnabled = false
+    await expect(getAdminAiSafetyMetrics()).rejects.toBeInstanceOf(FeatureUnavailableError)
+    expect(rpcMock).not.toHaveBeenCalled()
+  })
 })
 
 describe('getAdminAiSafetyMetrics', () => {
